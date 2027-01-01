@@ -1,0 +1,96 @@
+{
+  "id": "ep05-usa",
+  "number": 6,
+  "nextEpisodeId": "ep06-mexico",
+  "title": {
+    "fr": "Arc USA : New York & Miami",
+    "en": "USA Arc: New York & Miami",
+    "es": "Arco EE. UU.: Nueva York y Miami",
+    "it": "Arco USA: New York e Miami",
+    "ar": "فصل أمريكا: نيويورك وميامي"
+  },
+  "scenes": {
+    "usa_manhattan": {
+      "chapter": { "fr": "USA · Scène 1 · Manhattan", "en": "USA · Scene 1 · Manhattan", "es": "EE. UU. · Escena 1 · Manhattan", "it": "USA · Scena 1 · Manhattan", "ar": "أمريكا · المشهد 1 · مانهاتن" },
+      "location": { "fr": "New York — Penthouse de Manhattan", "en": "New York — Manhattan Penthouse", "es": "Nueva York — Ático en Manhattan", "it": "New York — Attico a Manhattan", "ar": "نيويورك — بنتهاوس مانهاتن" },
+      "title": { "fr": "L'empire financier Moretti-Vance", "en": "The Moretti-Vance financial empire", "es": "El imperio Moretti-Vance", "it": "L'impero Moretti-Vance", "ar": "إمبراطورية موريتي-فانس المالية" },
+      "media": { "referenceTag": "USA · MANHATTAN", "image": "./assets/world/decors/decor_usa_manhattan.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "vincent_moretti",
+          "speaker": { "fr": "Vincent Moretti", "en": "Vincent Moretti", "es": "Vincent Moretti", "it": "Vincent Moretti", "ar": "فينسنت موريتي" },
+          "text": {
+            "fr": "{playerName}, Elena Vance gère nos fonds depuis Miami. Entre Wall Street et la Marina, nos comptes financent tout l'Atlantique. Tu signes ou tu affrontes l'agent Marcus Cole ?",
+            "en": "{playerName}, Elena Vance runs our funds out of Miami. Between Wall Street and the Marina, we fund the Atlantic. Sign on or deal with Agent Marcus Cole?",
+            "es": "{playerName}, Elena Vance dirige nuestros fondos desde Miami. ¿Firmas o te unes al agente Marcus Cole?",
+            "it": "{playerName}, Elena Vance gestisce i nostri fondi da Miami. Firmi o ti affidi all'agente Marcus Cole?",
+            "ar": "{playerName}، تدير إيلينا فانس أموالنا من ميامي. هل توقّع معنا أم تواجه العميل الفيدرالي ماركوس كول؟"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "usa_back_cole",
+          "label": { "fr": "Copier les clés d'Elena Vance pour l'agent Marcus Cole (+220 €, +8 Équilibre)", "en": "Copy Elena Vance's ledgers for Agent Marcus Cole (+€220, +8 Balance)", "es": "Entregar registros a Marcus Cole (+220 €, +8 Equilibrio)", "it": "Consegnare i registri a Marcus Cole (+220 €, +8 Equilibrio)", "ar": "تسليم سجلات إيلينا للعميل ماركوس كول (+220 €، +8 توازن)" },
+          "effects": { "money": 220, "worldBalance": 8, "familyStatus": { "marcus_cole": "allied", "vincent_moretti": "enemy", "elena_vance": "wary" } },
+          "nextScene": "usa_miami"
+        },
+        {
+          "id": "usa_deal_moretti",
+          "label": { "fr": "Sceller un fonds offshore avec Vincent Moretti (+380 €, -9 Équilibre)", "en": "Seal an offshore fund with Vincent Moretti (+€380, -9 Balance)", "es": "Sellar fondo offshore con Moretti (+380 €, -9 Equilibrio)", "it": "Siglare un fondo offshore con Moretti (+380 €, -9 Equilibrio)", "ar": "تأسيس صندوق سري مع فينسنت موريتي (+380 €، -9 توازن)" },
+          "effects": { "money": 380, "worldBalance": -9, "familyStatus": { "vincent_moretti": "allied", "elena_vance": "allied", "marcus_cole": "enemy" } },
+          "nextScene": "usa_miami"
+        }
+      ]
+    },
+    "usa_miami": {
+      "chapter": { "fr": "USA · Scène 2 · Marina de Miami", "en": "USA · Scene 2 · Miami Marina", "es": "EE. UU. · Escena 2 · Miami", "it": "USA · Scena 2 · Miami", "ar": "أمريكا · المشهد 2 · مرسى ميامي" },
+      "location": { "fr": "Miami — Marina de Nuit", "en": "Miami — Marina at Night", "es": "Miami — Marina Nocturna", "it": "Miami — Marina di Notte", "ar": "ميامي — المرسى ليلاً" },
+      "title": { "fr": "Le yacht vers le Mexique", "en": "The yacht bound for Mexico", "es": "El yate hacia México", "it": "Lo yacht verso il Messico", "ar": "اليخت المتجه إلى المكسيك" },
+      "media": { "referenceTag": "USA · MIAMI", "image": "./assets/world/decors/decor_usa_miami.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "marcus_cole",
+          "speaker": { "fr": "Marcus Cole (FBI)", "en": "Marcus Cole (FBI)", "es": "Marcus Cole (FBI)", "it": "Marcus Cole (FBI)", "ar": "ماركوس كول (FBI)" },
+          "text": {
+            "fr": "Elena Vance a déjà transféré les liquidités au Clan Salazar au Mexique. On saute la frontière ce soir.",
+            "en": "Elena Vance already wired the cash to the Salazar Clan in Mexico. We cross the border tonight.",
+            "es": "Elena Vance ya envió el dinero al Clan Salazar en México. Cruzamos la frontera esta noche.",
+            "it": "Elena Vance ha già spostato i fondi al Clan Salazar in Messico. Passiamo il confine stasera.",
+            "ar": "حوّلت إيلينا فانس الأموال بالفعل إلى عشيرة سالازار في المكسيك. سنعبر الحدود الليلة."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "usa_finish",
+          "label": { "fr": "Partir sur la piste du Mexique", "en": "Head onto the Mexico trail", "es": "Seguir la pista hacia México", "it": "Seguire la pista verso il Messico", "ar": "متابعة الخيط نحو المكسيك" },
+          "effects": { "energy": -5 },
+          "nextScene": "usa_ending"
+        }
+      ]
+    },
+    "usa_ending": {
+      "isEnding": true,
+      "nextEpisodeId": "ep06-mexico",
+      "chapter": { "fr": "Fin de l'Arc USA", "en": "End of USA Arc", "es": "Fin del Arco EE. UU.", "it": "Fine Arco USA", "ar": "نهاية فصل أمريكا" },
+      "location": { "fr": "Miami — Cap au Sud", "en": "Miami — Heading South", "es": "Miami — Rumbo al Sur", "it": "Miami — Rotta a Sud", "ar": "ميامي — نحو الجنوب" },
+      "title": { "fr": "Direction le Mexique", "en": "Next: Mexico", "es": "Siguiente: México", "it": "Prossima tappa: Messico", "ar": "الوجهة التالية: المكسيك" },
+      "media": { "referenceTag": "USA · FIN", "image": "./assets/decors/decor_usa_miami_fin.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "narrator",
+          "speaker": { "fr": "Narrateur", "en": "Narrator", "es": "Narrador", "it": "Narratore", "ar": "الراوي" },
+          "text": {
+            "fr": "De Manhattan à Miami, les virements de la Famille Moretti-Vance portent la signature codée du Conseil d'Obsidienne — et le nom de {rivalName} apparaît en marge. Vous rassurez {partnerName} d'un message chiffré avant de filer vers le Mexique.",
+            "en": "From Manhattan to Miami, Moretti-Vance wire transfers bear the Obsidian Council's cipher — with {rivalName}'s name in the margin. You send {partnerName} a coded message before crossing into Mexico.",
+            "es": "De Manhattan a Miami, los giros llevan la firma del Consejo de Obsidiana y el nombre de {rivalName}. Envías una señal a {partnerName} antes de partir hacia México.",
+            "it": "Da Manhattan a Miami, i bonifici portano il sigillo del Consiglio d'Ossidiana e il nome di {rivalName}. Rassicuri {partnerName} prima di partire per il Messico.",
+            "ar": "من مانهاتن إلى ميامي، تحمل التحويلات بصمة مجلس الأوبسيديان واسم {rivalName} في الهامش. تطمئن {partnerName} برسالة مشفرة قبل التوجه إلى المكسيك."
+          }
+        }
+      ],
+      "choices": []
+    }
+  }
+}

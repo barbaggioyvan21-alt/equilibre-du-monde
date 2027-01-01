@@ -1,0 +1,96 @@
+{
+  "id": "ep08-east",
+  "number": 9,
+  "nextEpisodeId": "ep09-interpol",
+  "title": {
+    "fr": "Arc Europe de l'Est : Syndicat Volkov",
+    "en": "Eastern Europe Arc: Volkov Syndicate",
+    "es": "Arco Europa del Este: Sindicato Volkov",
+    "it": "Arco Europa dell'Est: Sindacato Volkov",
+    "ar": "فصل شرق أوروبا: نقابة فولكوف"
+  },
+  "scenes": {
+    "east_snow": {
+      "chapter": { "fr": "Europe Est · Scène 1 · Entrepôt sous la Neige", "en": "East Europe · Scene 1 · Snow Warehouse", "es": "Europa Este · Escena 1 · Nieve", "it": "Est Europa · Scena 1 · Neve", "ar": "شرق أوروبا · المشهد 1 · المستودع المثلج" },
+      "location": { "fr": "Europe de l'Est — Entrepôt sous la Neige", "en": "Eastern Europe — Snowbound Warehouse", "es": "Europa del Este — Almacén Nevado", "it": "Europa dell'Est — Magazzino Innevato", "ar": "شرق أوروبا — مستودع تحت الثلج" },
+      "title": { "fr": "L'ultimatum de Viktor Volkov", "en": "Viktor Volkov's ultimatum", "es": "El ultimátum de Viktor Volkov", "it": "L'ultimatum di Viktor Volkov", "ar": "إنذار فيكتور فولكوف" },
+      "media": { "referenceTag": "EUROPE EST · NEIGE", "image": "./assets/world/decors/decor_east_snow.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "viktor_volkov",
+          "speaker": { "fr": "Viktor Volkov", "en": "Viktor Volkov", "es": "Viktor Volkov", "it": "Viktor Volkov", "ar": "فيكتور فولكوف" },
+          "text": {
+            "fr": "{playerName}, Alexei Sokolov tient la porte. Katya Morozova détient le serveur central dans notre club souterrain. Choisis ton camp avant qu'Interpol n'arrive.",
+            "en": "{playerName}, Alexei Sokolov guards the gate. Katya Morozova holds the master server in our underground club. Choose before Interpol arrives.",
+            "es": "{playerName}, Alexei Sokolov vigila la puerta. Katya Morozova guarda el servidor en el club subterráneo.",
+            "it": "{playerName}, Alexei Sokolov presidia l'ingresso. Katya Morozova custodisce il server nel club sotterraneo.",
+            "ar": "{playerName}، يحرس أليكسي سوكولوف البوابة بينما تحتفظ كاتيا موروزوفا بالخادم الرئيسي في النادي السري."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "east_extract_katya",
+          "label": { "fr": "Extraire Katya Morozova et les preuves du club souterrain (+230 €, +9 Équilibre)", "en": "Extract Katya Morozova and the club's evidence (+€230, +9 Balance)", "es": "Extraer a Katya Morozova y las pruebas (+230 €, +9 Equilibrio)", "it": "Estrarre Katya Morozova e le prove (+230 €, +9 Equilibrio)", "ar": "إخراج كاتيا موروزوفا والأدلة من النادي السري (+230 €، +9 توازن)" },
+          "effects": { "money": 230, "worldBalance": 9, "familyStatus": { "katya_morozova": "protected", "viktor_volkov": "enemy", "alexei_sokolov": "enemy" } },
+          "nextScene": "east_club"
+        },
+        {
+          "id": "east_ally_volkov",
+          "label": { "fr": "Sceller l'alliance armée avec Viktor Volkov et Alexei Sokolov (+420 €, -10 Équilibre)", "en": "Seal the armed pact with Viktor Volkov & Alexei Sokolov (+€420, -10 Balance)", "es": "Sellar alianza con Viktor Volkov (+420 €, -10 Equilibrio)", "it": "Siglare il patto con Viktor Volkov (+420 €, -10 Equilibrio)", "ar": "توقيع التحالف المسلح مع فيكتور فولكوف (+420 €، -10 توازن)" },
+          "effects": { "money": 420, "worldBalance": -10, "familyStatus": { "viktor_volkov": "allied", "alexei_sokolov": "allied" } },
+          "nextScene": "east_club"
+        }
+      ]
+    },
+    "east_club": {
+      "chapter": { "fr": "Europe Est · Scène 2 · Club Souterrain", "en": "East Europe · Scene 2 · Underground Club", "es": "Europa Este · Escena 2 · Club", "it": "Est Europa · Scena 2 · Club", "ar": "شرق أوروبا · المشهد 2 · النادي السري" },
+      "location": { "fr": "Europe de l'Est — Club Privé Souterrain", "en": "Eastern Europe — Underground Private Club", "es": "Europa del Este — Club Privado", "it": "Europa dell'Est — Club Privato", "ar": "شرق أوروبا — النادي الخاص تحت الأرض" },
+      "title": { "fr": "Le dossier de Katya Morozova", "en": "Katya Morozova's dossier", "es": "El dossier de Katya Morozova", "it": "Il dossier di Katya Morozova", "ar": "ملف كاتيا موروزوفا" },
+      "media": { "referenceTag": "EUROPE EST · CLUB", "image": "./assets/world/decors/decor_east_club.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "katya_morozova",
+          "speaker": { "fr": "Katya Morozova", "en": "Katya Morozova", "es": "Katya Morozova", "it": "Katya Morozova", "ar": "كاتيا موروزوفا" },
+          "text": {
+            "fr": "Claire Delacroix et l'Agent David Park viennent de déclencher l'alerte rouge au QG d'Interpol. Le final mondial commence maintenant.",
+            "en": "Claire Delacroix and Agent David Park just triggered a Red Notice at Interpol HQ. The global finale begins now.",
+            "es": "Claire Delacroix y el Agente David Park activaron la alerta roja en Interpol. Comienza el final mundial.",
+            "it": "Claire Delacroix e l'Agente David Park hanno lanciato l'allerta rossa all'Interpol. Inizia il finale.",
+            "ar": "أطلقت كلير دولاكروا والعميل ديفيد بارك الإنذار الأحمر في مقر الإنتربول. الختام العالمي يبدأ الآن."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "east_finish",
+          "label": { "fr": "Rejoindre la Salle de Crise Interpol (Final Mondial)", "en": "Enter Interpol Crisis Room (Global Finale)", "es": "Entrar en la Sala de Crisis de Interpol", "it": "Entrare nella Sala Crisi Interpol", "ar": "دخول غرفة أزمات الإنتربول (الختام العالمي)" },
+          "effects": { "energy": -5 },
+          "nextScene": "east_ending"
+        }
+      ]
+    },
+    "east_ending": {
+      "isEnding": true,
+      "nextEpisodeId": "ep09-interpol",
+      "chapter": { "fr": "Fin de l'Arc Europe de l'Est", "en": "End of Eastern Europe Arc", "es": "Fin del Arco Europa del Este", "it": "Fine Arco Est Europa", "ar": "نهاية فصل شرق أوروبا" },
+      "location": { "fr": "Europe — Cap sur Interpol", "en": "Europe — Heading to Interpol HQ", "es": "Europa — Rumbo a Interpol", "it": "Europa — Verso l'Interpol", "ar": "أوروبا — نحو مقر الإنتربول" },
+      "title": { "fr": "Final Mondial : Interpol", "en": "Global Finale: Interpol", "es": "Final Mundial: Interpol", "it": "Finale Mondiale: Interpol", "ar": "الختام العالمي: الإنتربول" },
+      "media": { "referenceTag": "EUROPE EST · FIN", "image": "./assets/decors/decor_east_club_fin.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "narrator",
+          "speaker": { "fr": "Narrateur", "en": "Narrator", "es": "Narrador", "it": "Narratore", "ar": "الراوي" },
+          "text": {
+            "fr": "Les serveurs du Syndicat Volkov assemblent la dernière pièce du puzzle du Conseil d'Obsidienne. Entre le passé de Marseille avec {rivalName} et la sécurité de {partnerName}, tout converge vers la Salle de Crise d'Interpol.",
+            "en": "Volkov Syndicate servers lock in the final piece of the Obsidian Council puzzle. Between your Marseille past with {rivalName} and {partnerName}'s safety, everything converges on the Interpol Crisis Room.",
+            "es": "Los servidores de Volkov completan el rompecabezas del Consejo de Obsidiana. Entre {rivalName} y la seguridad de {partnerName}, todo converge en la Sala de Crisis de Interpol.",
+            "it": "I server di Volkov completano il puzzle del Consiglio d'Ossidiana. Tra {rivalName} e la sicurezza di {partnerName}, tutto converge nella Sala Crisi dell'Interpol.",
+            "ar": "تُكمل خوادم نقابة فولكوف القطعة الأخيرة من لغز مجلس الأوبسيديان. بين ماضيك مع {rivalName} وسلامة {partnerName}، يتجه كل شيء إلى غرفة أزمات الإنتربول."
+          }
+        }
+      ],
+      "choices": []
+    }
+  }
+}

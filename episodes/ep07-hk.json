@@ -1,0 +1,96 @@
+{
+  "id": "ep07-hk",
+  "number": 8,
+  "nextEpisodeId": "ep08-east",
+  "title": {
+    "fr": "Arc Hong Kong & Macao : Lotus d'Or",
+    "en": "Hong Kong & Macau Arc: Golden Lotus",
+    "es": "Arco Hong Kong y Macao: Loto de Oro",
+    "it": "Arco Hong Kong e Macao: Loto d'Oro",
+    "ar": "فصل هونغ كونغ وماكاو: اللوتس الذهبي"
+  },
+  "scenes": {
+    "hk_macao": {
+      "chapter": { "fr": "Macao · Scène 1 · Salon VIP", "en": "Macau · Scene 1 · VIP Salon", "es": "Macao · Escena 1 · Salón VIP", "it": "Macao · Scena 1 · Salone VIP", "ar": "ماكاو · المشهد 1 · الصالون الخاص" },
+      "location": { "fr": "Macao — Salon VIP du Casino", "en": "Macau — Casino VIP Salon", "es": "Macao — Salón VIP", "it": "Macao — Salone VIP", "ar": "ماكاو — الصالون الخاص" },
+      "title": { "fr": "La table de Maître Wei Chen", "en": "Master Wei Chen's table", "es": "La mesa del Maestro Wei Chen", "it": "Il tavolo del Maestro Wei Chen", "ar": "طاولة المعلم وي تشين" },
+      "media": { "referenceTag": "MACAO · VIP", "image": "./assets/world/decors/decor_hk_macao.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "wei_chen",
+          "speaker": { "fr": "Maître Wei Chen", "en": "Master Wei Chen", "es": "Maestro Wei Chen", "it": "Maestro Wei Chen", "ar": "المعلم وي تشين" },
+          "text": {
+            "fr": "{playerName}, Mei-Lin Zhao blanchit ici les jetons de trois continents. Pendant ce temps, Jian Wu charge le cargo final au port de Hong Kong.",
+            "en": "{playerName}, Mei-Lin Zhao washes chips from three continents here while Jian Wu loads the final freighter at Hong Kong port.",
+            "es": "{playerName}, Mei-Lin Zhao blanquea fichas de tres continentes mientras Jian Wu carga en Hong Kong.",
+            "it": "{playerName}, Mei-Lin Zhao ricicla fiches da tre continenti mentre Jian Wu carica a Hong Kong.",
+            "ar": "{playerName}، تغسل مي-لين تشاو أموال ثلاث قارات هنا بينما يشحن جيان وو السفينة الأخيرة في ميناء هونغ كونغ."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "hk_flip_meilin",
+          "label": { "fr": "Protéger Mei-Lin Zhao contre les registres du Lotus d'Or (+210 €, +8 Équilibre)", "en": "Protect Mei-Lin Zhao in exchange for Golden Lotus ledgers (+€210, +8 Balance)", "es": "Proteger a Mei-Lin Zhao por los registros (+210 €, +8 Equilibrio)", "it": "Proteggere Mei-Lin Zhao per i registri (+210 €, +8 Equilibrio)", "ar": "حماية مي-لين تشاو مقابل سجلات اللوتس الذهبي (+210 €، +8 توازن)" },
+          "effects": { "money": 210, "worldBalance": 8, "familyStatus": { "meilin_zhao": "protected", "wei_chen": "enemy" } },
+          "nextScene": "hk_port"
+        },
+        {
+          "id": "hk_deal_weichen",
+          "label": { "fr": "Prendre une part sur le salon VIP de Maître Wei Chen (+390 €, -9 Équilibre)", "en": "Take a cut from Master Wei Chen's VIP salon (+€390, -9 Balance)", "es": "Tomar comisión del salón VIP (+390 €, -9 Equilibrio)", "it": "Prendere una quota dal salone VIP (+390 €, -9 Equilibrio)", "ar": "أخذ حصة من الصالون الخاص للمعلم وي تشين (+390 €، -9 توازن)" },
+          "effects": { "money": 390, "worldBalance": -9, "familyStatus": { "wei_chen": "allied", "jian_wu": "allied" } },
+          "nextScene": "hk_port"
+        }
+      ]
+    },
+    "hk_port": {
+      "chapter": { "fr": "Hong Kong · Scène 2 · Port à Conteneurs", "en": "Hong Kong · Scene 2 · Container Port", "es": "Hong Kong · Escena 2 · Puerto", "it": "Hong Kong · Scena 2 · Porto", "ar": "هونغ كونغ · المشهد 2 · ميناء الحاويات" },
+      "location": { "fr": "Hong Kong — Port à Conteneurs", "en": "Hong Kong — Container Terminal", "es": "Hong Kong — Terminal Portuaria", "it": "Hong Kong — Terminal Container", "ar": "هونغ كونغ — محطة الحاويات" },
+      "title": { "fr": "Le manifeste de Jian Wu", "en": "Jian Wu's manifest", "es": "El manifiesto de Jian Wu", "it": "Il manifesto di Jian Wu", "ar": "بيان الشحن لدى جيان وو" },
+      "media": { "referenceTag": "HONG KONG · PORT", "image": "./assets/world/decors/decor_hk_port.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "jian_wu",
+          "speaker": { "fr": "Jian Wu", "en": "Jian Wu", "es": "Jian Wu", "it": "Jian Wu", "ar": "جيان وو" },
+          "text": {
+            "fr": "Le dernier conteneur part par rail vers les entrepôts enneigés de Viktor Volkov en Europe de l'Est.",
+            "en": "The final container leaves by rail for Viktor Volkov's snowbound warehouses in Eastern Europe.",
+            "es": "El último contenedor parte por tren hacia los almacenes de Viktor Volkov en Europa del Este.",
+            "it": "L'ultimo container parte per i magazzini innevati di Viktor Volkov nell'Est Europa.",
+            "ar": "تغادر الحاوية الأخيرة بالقطار نحو مستودعات فيكتور فولكوف المثلجة في شرق أوروبا."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "hk_finish",
+          "label": { "fr": "Suivre la cargaison vers l'Europe de l'Est", "en": "Follow the shipment to Eastern Europe", "es": "Seguir la carga hacia Europa del Este", "it": "Seguire il carico verso l'Est Europa", "ar": "متابعة الشحنة نحو شرق أوروبا" },
+          "effects": { "energy": -5 },
+          "nextScene": "hk_ending"
+        }
+      ]
+    },
+    "hk_ending": {
+      "isEnding": true,
+      "nextEpisodeId": "ep08-east",
+      "chapter": { "fr": "Fin de l'Arc Hong Kong", "en": "End of Hong Kong Arc", "es": "Fin del Arco Hong Kong", "it": "Fine Arco Hong Kong", "ar": "نهاية فصل هونغ كونغ" },
+      "location": { "fr": "Hong Kong — Nuit sur la Baie", "en": "Hong Kong — Night Harbor", "es": "Hong Kong — Bahía Nocturna", "it": "Hong Kong — Baia Notturna", "ar": "هونغ كونغ — الخليج ليلاً" },
+      "title": { "fr": "Cap sur l'Europe de l'Est", "en": "Next: Eastern Europe", "es": "Siguiente: Europa del Este", "it": "Prossima tappa: Europa dell'Est", "ar": "الوجهة التالية: شرق أوروبا" },
+      "media": { "referenceTag": "HONG KONG · FIN", "image": "./assets/decors/decor_hk_port_fin.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "narrator",
+          "speaker": { "fr": "Narrateur", "en": "Narrator", "es": "Narrador", "it": "Narratore", "ar": "الراوي" },
+          "text": {
+            "fr": "À Macao, les registres du Lotus d'Or confirment que le Conseil d'Obsidienne a mis {partnerName} sous surveillance pour vous faire plier. Un indice lié à {rivalName} pointe désormais vers l'Europe de l'Est et le Syndicat Volkov.",
+            "en": "In Macau, Golden Lotus ledgers confirm the Obsidian Council placed {partnerName} under surveillance to break you. A clue tied to {rivalName} now points to Eastern Europe and the Volkov Syndicate.",
+            "es": "En Macao, los registros confirman que el Consejo de Obsidiana vigila a {partnerName}. Una pista ligada a {rivalName} apunta ahora a Europa del Este y al Sindicato Volkov.",
+            "it": "A Macao, i registri confermano che il Consiglio d'Ossidiana sorveglia {partnerName}. Un indizio legato a {rivalName} punta verso l'Est Europa e il Sindacato Volkov.",
+            "ar": "في ماكاو، تؤكد السجلات أن مجلس الأوبسيديان يراقب {partnerName} للضغط عليك. ويشير دليل مرتبط بـ {rivalName} الآن نحو شرق أوروبا ونقابة فولكوف."
+          }
+        }
+      ],
+      "choices": []
+    }
+  }
+}

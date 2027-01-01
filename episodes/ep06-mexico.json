@@ -1,0 +1,96 @@
+{
+  "id": "ep06-mexico",
+  "number": 7,
+  "nextEpisodeId": "ep07-hk",
+  "title": {
+    "fr": "Arc Mexique : Route du Nord",
+    "en": "Mexico Arc: Northern Route",
+    "es": "Arco México: Ruta del Norte",
+    "it": "Arco Messico: Rotta Nord",
+    "ar": "فصل المكسيك: طريق الشمال"
+  },
+  "scenes": {
+    "mex_desert": {
+      "chapter": { "fr": "Mexique · Scène 1 · Route du Désert", "en": "Mexico · Scene 1 · Desert Road", "es": "México · Escena 1 · Desierto", "it": "Messico · Scena 1 · Deserto", "ar": "المكسيك · المشهد 1 · طريق الصحراء" },
+      "location": { "fr": "Mexique — Route du Désert", "en": "Mexico — Desert Highway", "es": "México — Carretera del Desierto", "it": "Messico — Strada nel Deserto", "ar": "المكسيك — طريق الصحراء" },
+      "title": { "fr": "Le convoi d'Hector Salazar", "en": "Hector Salazar's convoy", "es": "El convoy de Hector Salazar", "it": "Il convoglio di Hector Salazar", "ar": "قافلة هيكتور سالازار" },
+      "media": { "referenceTag": "MEXIQUE · DÉSERT", "image": "./assets/world/decors/decor_mex_desert.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "hector_salazar",
+          "speaker": { "fr": "Hector Salazar", "en": "Hector Salazar", "es": "Hector Salazar", "it": "Hector Salazar", "ar": "هيكتور سالازار" },
+          "text": {
+            "fr": "{playerName}, Diego Vargas t'a amené jusqu'à moi. Ma sœur Carmen t'attend à l'Hacienda pour boucler le transfert vers Macao.",
+            "en": "{playerName}, Diego Vargas brought you to me. My sister Carmen waits at the Hacienda to close the Macau transfer.",
+            "es": "{playerName}, Diego Vargas te trajo hasta mí. Mi hermana Carmen te espera en la Hacienda.",
+            "it": "{playerName}, Diego Vargas ti ha portato da me. Mia sorella Carmen ti aspetta all'Hacienda.",
+            "ar": "{playerName}، أحضرك دييغو فارغاس إليّ. شقيقتي كارمن تنتظرك في المزرعة لإغلاق تحويل ماكاو."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "mex_turn_diego",
+          "label": { "fr": "Convaincre Diego Vargas de livrer les coordonnées à Interpol (+190 €, +8 Équilibre)", "en": "Convince Diego Vargas to share coordinates with Interpol (+€190, +8 Balance)", "es": "Convencer a Diego Vargas de avisar a Interpol (+190 €, +8 Equilibrio)", "it": "Convincere Diego Vargas ad avvisare l'Interpol (+190 €, +8 Equilibrio)", "ar": "إقناع دييغو فارغاس بإرسال الإحداثيات للإنتربول (+190 €، +8 توازن)" },
+          "effects": { "money": 190, "worldBalance": 8, "familyStatus": { "diego_vargas": "protected", "hector_salazar": "enemy" } },
+          "nextScene": "mex_hacienda"
+        },
+        {
+          "id": "mex_escort_salazar",
+          "label": { "fr": "Escorter le convoi d'Hector jusqu'à l'Hacienda (+340 €, -8 Équilibre)", "en": "Escort Hector's convoy to the Hacienda (+€340, -8 Balance)", "es": "Escoltar el convoy hasta la Hacienda (+340 €, -8 Equilibrio)", "it": "Scortare il convoglio all'Hacienda (+340 €, -8 Equilibrio)", "ar": "مرافقة قافلة هيكتور إلى المزرعة (+340 €، -8 توازن)" },
+          "effects": { "money": 340, "worldBalance": -8, "familyStatus": { "hector_salazar": "allied", "carmen_salazar": "allied" } },
+          "nextScene": "mex_hacienda"
+        }
+      ]
+    },
+    "mex_hacienda": {
+      "chapter": { "fr": "Mexique · Scène 2 · Hacienda de Nuit", "en": "Mexico · Scene 2 · Hacienda at Night", "es": "México · Escena 2 · Hacienda", "it": "Messico · Scena 2 · Hacienda", "ar": "المكسيك · المشهد 2 · المزرعة ليلاً" },
+      "location": { "fr": "Mexique — Hacienda de Nuit", "en": "Mexico — Hacienda at Night", "es": "México — Hacienda de Noche", "it": "Messico — Hacienda di Notte", "ar": "المكسيك — المزرعة ليلاً" },
+      "title": { "fr": "Les comptes de Carmen Salazar", "en": "Carmen Salazar's ledger", "es": "Las cuentas de Carmen Salazar", "it": "I conti di Carmen Salazar", "ar": "حسابات كارمن سالازار" },
+      "media": { "referenceTag": "MEXIQUE · HACIENDA", "image": "./assets/world/decors/decor_mex_hacienda.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "carmen_salazar",
+          "speaker": { "fr": "Carmen Salazar", "en": "Carmen Salazar", "es": "Carmen Salazar", "it": "Carmen Salazar", "ar": "كارمن سالازار" },
+          "text": {
+            "fr": "Tous nos bénéfices partent ce soir vers Maître Wei Chen et la Triade du Lotus d'Or à Macao.",
+            "en": "All our profits fly tonight to Master Wei Chen and the Golden Lotus Triad in Macau.",
+            "es": "Todos nuestros beneficios viajan esta noche hacia el Maestro Wei Chen en Macao.",
+            "it": "Tutti i nostri profitti volano stasera dal Maestro Wei Chen a Macao.",
+            "ar": "تنتقل كل أرباحنا الليلة إلى المعلم وي تشين وعصابة اللوتس الذهبي في ماكاو."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "mex_finish",
+          "label": { "fr": "Embarquer vers Hong Kong & Macao", "en": "Fly to Hong Kong & Macau", "es": "Volar hacia Hong Kong y Macao", "it": "Volare verso Hong Kong e Macao", "ar": "السفر إلى هونغ كونغ وماكاو" },
+          "effects": { "energy": -5 },
+          "nextScene": "mex_ending"
+        }
+      ]
+    },
+    "mex_ending": {
+      "isEnding": true,
+      "nextEpisodeId": "ep07-hk",
+      "chapter": { "fr": "Fin de l'Arc Mexique", "en": "End of Mexico Arc", "es": "Fin del Arco México", "it": "Fine Arco Messico", "ar": "نهاية فصل المكسيك" },
+      "location": { "fr": "Mexique — Aube sur le Désert", "en": "Mexico — Dawn over the Desert", "es": "México — Amanecer", "it": "Messico — Alba sul Deserto", "ar": "المكسيك — الفجر فوق الصحراء" },
+      "title": { "fr": "Direction Hong Kong & Macao", "en": "Next: Hong Kong & Macau", "es": "Siguiente: Hong Kong y Macao", "it": "Prossima tappa: Hong Kong", "ar": "الوجهة التالية: هونغ كونغ وماكاو" },
+      "media": { "referenceTag": "MEXIQUE · FIN", "image": "./assets/decors/decor_mex_hacienda_fin.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "narrator",
+          "speaker": { "fr": "Narrateur", "en": "Narrator", "es": "Narrador", "it": "Narratore", "ar": "الراوي" },
+          "text": {
+            "fr": "La Route du Nord a livré une nouvelle pièce du puzzle : le cartel finance les opérations du Conseil d'Obsidienne sous le regard de {rivalName}. {partnerName} vous supplie de rentrer, mais la piste traverse déjà le Pacifique vers Hong Kong et Macao.",
+            "en": "The Northern Route yielded another puzzle piece: the cartel funds Obsidian Council ops under {rivalName}'s watch. {partnerName} begs you to come home, yet the trail already crosses the Pacific to Hong Kong and Macau.",
+            "es": "La Ruta del Norte revela otra pieza del Consejo de Obsidiana bajo la sombra de {rivalName}. {partnerName} te pide volver, pero la pista cruza el Pacífico hacia Hong Kong y Macao.",
+            "it": "La Rotta Nord svela un altro tassello del Consiglio d'Ossidiana sotto l'ombra di {rivalName}. {partnerName} ti chiede di tornare, ma la pista porta a Hong Kong e Macao.",
+            "ar": "كشف طريق الشمال قطعة جديدة من لغز مجلس الأوبسيديان تحت ظل {rivalName}. يتوسل إليك {partnerName} للعودة، لكن الخيط يعبر المحيط نحو هونغ كونغ وماكاو."
+          }
+        }
+      ],
+      "choices": []
+    }
+  }
+}

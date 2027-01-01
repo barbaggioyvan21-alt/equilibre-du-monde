@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'Équilibre du Monde — Film Interactif · Trilogie Complète</title>
+  <meta name="description" content="Film interactif géopolitique en 3 saisons : de Marseille à Genève, choisissez votre héros, votre camp (Bien ou Mal) et débloquez l'une des 4 vraies fins." />
+  <meta name="theme-color" content="#090b10" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://barbaggioyvan21-alt.github.io/equilibre-du-monde/" />
+  <meta property="og:title" content="L'Équilibre du Monde — Film Interactif (Trilogie Complète)" />
+  <meta property="og:description" content="3 saisons, 13 épisodes, 4 vraies fins. De Marseille à Naples, Tokyo, New York, Macao et Genève : chaque décision façonne l'équilibre mondial." />
+  <meta property="og:image" content="https://barbaggioyvan21-alt.github.io/equilibre-du-monde/assets/decors/decor_marseille_panorama_nuit.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="L'Équilibre du Monde — Film Interactif" />
+  <meta name="twitter:description" content="Trilogie complète en 3 saisons : choisissez votre héros, votre camp et vos décisions." />
+  <meta name="twitter:image" content="https://barbaggioyvan21-alt.github.io/equilibre-du-monde/assets/decors/decor_marseille_panorama_nuit.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23090b10' stroke='%23f59e0b' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%233b82f6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles/main.css?v=17" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Permanent Header & Survival HUD -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <button id="btn-home" class="brand-title" type="button" title="Menu Principal">
+          <span class="brand-dot"></span>
+          <span data-i18n="gameTitle">L'Équilibre du Monde</span>
+        </button>
+        <span id="hud-episode-badge" class="episode-badge hidden"></span>
+      </div>
+
+      <!-- Survival HUD (visible during gameplay) -->
+      <div id="survival-hud" class="survival-hud hidden" aria-label="Barre de survie">
+        <div class="hud-pill hud-camp" id="hud-camp">
+          <img id="hud-camp-avatar" class="hud-avatar hidden" src="" alt="" />
+          <div class="hud-camp-text">
+            <span class="hud-label" data-i18n="hudCamp">Camp</span>
+            <strong id="hud-camp-value">—</strong>
+          </div>
+          <button id="btn-hud-import-photo" class="hud-photo-btn" type="button" title="Importer ma photo" aria-label="Importer ma photo">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <input id="hud-photo-input" type="file" accept="image/*" class="hidden" />
+        </div>
+        <div class="hud-pill hud-money">
+          <span class="hud-label" data-i18n="hudMoney">Argent</span>
+          <strong id="hud-money-value">0 €</strong>
+        </div>
+        <div class="hud-pill hud-bills">
+          <span class="hud-label" data-i18n="hudBills">Loyer / Factures</span>
+          <strong id="hud-bills-value">0 €</strong>
+        </div>
+        <div class="hud-pill hud-energy">
+          <div class="hud-energy-header">
+            <span class="hud-label" data-i18n="hudEnergy">Faim / Énergie</span>
+            <strong id="hud-energy-value">100%</strong>
+          </div>
+          <div class="energy-track">
+            <div id="hud-energy-bar" class="energy-fill" style="width: 100%"></div>
+          </div>
+        </div>
+        <div class="hud-pill hud-balance">
+          <span class="hud-label" data-i18n="hudBalance">Équilibre</span>
+          <div class="balance-track" title="Bien / Mal">
+            <div id="hud-balance-marker" class="balance-marker" style="left: 50%"></div>
+          </div>
+        </div>
+        <div class="hud-pill hud-reputation" id="hud-reputation">
+          <span class="hud-label" data-i18n="hudReputation">Réputation</span>
+          <strong id="hud-reputation-value">—</strong>
+        </div>
+      </div>
+
+      <!-- Language Selector & Controls -->
+      <div class="top-controls">
+        <button id="btn-film-mode" class="btn-ghost btn-audio-ctrl btn-film-mode" type="button" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="8" x2="22" y2="8"/><line x1="8" y1="4" x2="6" y2="8"/><line x1="16" y1="4" x2="14" y2="8"/><polygon points="10 11 16 14 10 17 10 11" fill="currentColor" stroke="none"/></svg>
+          <span id="film-mode-label">Mode Film : OFF</span>
+        </button>
+        <button id="btn-sound-toggle" class="btn-ghost btn-audio-ctrl" type="button" aria-pressed="true">
+          <svg id="icon-sound-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="icon-sound-off" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <span id="sound-toggle-label">Son ON</span>
+        </button>
+        <button id="btn-replay-voice" class="btn-ghost btn-audio-ctrl hidden" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span data-i18n="replayAudio">Réécouter</span>
+        </button>
+        <label class="sr-only" for="lang-select" data-i18n="language">Langue</label>
+        <select id="lang-select" class="lang-select" aria-label="Langue">
+          <option value="fr">FR</option>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="it">IT</option>
+          <option value="ar">AR</option>
+        </select>
+        <button id="btn-help-nav" class="btn-ghost" type="button" data-i18n="helpNav">Aide</button>
+        <button id="btn-families-nav" class="btn-ghost" type="button" data-i18n="familiesNav">Familles</button>
+        <button id="btn-dossier-nav" class="btn-ghost hidden" type="button" data-i18n="countryDossier">Dossier Pays</button>
+        <button id="btn-worldmap-nav" class="btn-ghost hidden" type="button" data-i18n="worldMap">Carte du Monde</button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Stage -->
+    <main id="stage" class="stage">
+      <!-- VIEW 1: TITLE & 4 SAVE SLOTS -->
+      <section id="view-menu" class="view view-menu">
+        <div class="menu-hero">
+          <p class="eyebrow" data-i18n="trilogyEyebrow">TRILOGIE COMPLÈTE · 3 SAISONS</p>
+          <h1 class="hero-title" data-i18n="gameTitle">L'Équilibre du Monde</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Marseille, Naples et le monde sur le fil. 4 destins croisés, 4 emplacements de sauvegarde. Chaque décision façonne le futur.
+          </p>
+        </div>
+
+        <div class="seasons-deck seasons-deck-trilogy" id="seasons-deck">
+          <article class="season-card season-card-1">
+            <div class="season-card-top">
+              <span class="season-pill season-pill-free" data-i18n="season1Badge">SAISON 1 · GRATUITE</span>
+              <span class="season-card-title" data-i18n="season1Name">Saison 1 — L'Étincelle</span>
+            </div>
+            <p class="season-card-route" data-i18n="season1Route">Marseille → Naples → Mer Rouge → Tokyo · 4 épisodes</p>
+            <div class="season-card-actions">
+              <button id="btn-watch-season1" class="btn-primary btn-season1-film" type="button" data-i18n="watchSeason1Start">
+                Regarder toute la Saison 1 depuis le début (Épisode 1)
+              </button>
+              <button id="btn-home-trailer" class="btn-ghost btn-trailer" type="button">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span data-i18n="watchTrailer">Bande-annonce</span>
+              </button>
+              <button id="btn-home-help" class="btn-ghost" type="button" data-i18n="helpOpenBtn">
+                Aide &amp; Tutoriel (1/4)
+              </button>
+            </div>
+          </article>
+
+          <article class="season-card season-card-2">
+            <div class="season-card-top">
+              <span class="season-pill season-pill-premium" data-i18n="season2Badge">SAISON 2 · PREMIUM</span>
+              <span class="season-pill season-pill-unlocked" data-i18n="season2CreatorUnlocked">Accès lancement · Trilogie ouverte</span>
+            </div>
+            <div class="season-card-title-row">
+              <span class="season-card-title" data-i18n="season2Name">Saison 2 — La Toile Mondiale</span>
+            </div>
+            <p class="season-card-route" data-i18n="season2Route">Corse → USA → Mexique → Hong Kong → Europe Est → Interpol · 6 pays</p>
+            <div class="season-card-actions">
+              <button id="btn-play-season2" class="btn-primary btn-season2-premium" type="button" data-i18n="playSeason2Start">
+                Jouer la Saison 2 · La Toile Mondiale
+              </button>
+              <button id="btn-watch-season2" class="btn-ghost" type="button" data-i18n="watchSeason2Start">
+                Mode Film · Saison 2
+              </button>
+            </div>
+          </article>
+
+          <article class="season-card season-card-3">
+            <div class="season-card-top">
+              <span class="season-pill season-pill-finale" data-i18n="season3Badge">SAISON 3 · FINALE</span>
+              <span class="season-card-title" data-i18n="season3Name">Saison 3 — L'Équilibre Final</span>
+            </div>
+            <p class="season-card-route" data-i18n="season3Route">Retour de Flamme → Sommet d’Obsidienne → Nouveau Monde · 4 Fins</p>
+            <div class="season-card-actions">
+              <button id="btn-play-season3" class="btn-primary btn-season3-finale" type="button" data-i18n="playSeason3Start">
+                Lancer la Saison 3 — L'Équilibre Final
+              </button>
+              <button id="btn-watch-season3" class="btn-ghost" type="button" data-i18n="watchSeason3Start">
+                Mode Film · Saison 3
+              </button>
+              <button id="btn-film-continue-save" class="btn-ghost hidden" type="button" data-i18n="filmContinueSave">
+                Continuer ma partie en Mode Film
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="slots-grid" id="slots-grid">
+          <!-- Rendered by app.js: Partie 1 à 4 -->
+        </div>
+
+        <div class="menu-footer-note">
+          <span data-i18n="autosaveNote">Sauvegarde automatique active · 4 emplacements indépendants</span>
+        </div>
+      </section>
+
+      <!-- VIEW 2: UNIVERSAL CHARACTER CREATOR -->
+      <section id="view-camp" class="view view-camp hidden">
+        <div class="camp-header">
+          <p class="eyebrow" id="camp-slot-label">PARTIE 1</p>
+          <h2 data-i18n="creatorTitle">Créateur de personnage universel</h2>
+          <p class="camp-warning" data-i18n="chooseCampWarning">
+            Ce choix est irréversible pour cet emplacement. Les 3 autres personnages agissent automatiquement en coulisses et croisent votre route.
+          </p>
+        </div>
+
+        <div id="creator-container" class="creator-container">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <div class="camp-actions">
+          <button id="btn-camp-back" class="btn-ghost" type="button" data-i18n="backToSlots">Retour aux emplacements</button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: FULL-BLEED CINEMA SCREEN & INTERACTIVE CHOICES -->
+      <section id="view-cinema" class="view view-cinema hidden">
+        <!-- Hollywood Cinema Title Card (2s black fade, click to skip) -->
+        <div id="cinema-title-card" class="cinema-title-card hidden" role="status" aria-live="polite">
+          <div class="title-card-inner">
+            <p id="title-card-eyebrow" class="eyebrow">SAISON 1 · ÉPISODE 1</p>
+            <h2 id="title-card-heading" class="title-card-heading">Marseille</h2>
+            <span id="title-card-skip" class="title-card-skip" data-i18n="titleCardSkip">Cliquer pour passer</span>
+          </div>
+        </div>
+        <div class="cinema-container">
+          <div class="cinema-viewport" id="cinema-viewport">
+            <!-- Video Layer (MP4 from Higgsfield) -->
+            <video id="scene-video" class="cinema-media hidden" playsinline preload="metadata"></video>
+            <!-- Audio Layer (optional MP3 voiceover) -->
+            <audio id="scene-audio" class="hidden" preload="metadata"></audio>
+            <!-- Image Layer (PNG/JPG from Higgsfield or fallback) -->
+            <img id="scene-image" class="cinema-media hidden" alt="" />
+            <!-- Cinema Character Busts Layer (static scenes only, never on video) -->
+            <div id="scene-cast-stage" class="scene-cast-stage hidden" aria-hidden="true">
+              <div id="cast-left" class="cast-figure cast-left">
+                <img id="cast-left-img" class="cast-img" src="" alt="" />
+                <span class="cast-name-badge">
+                  <span id="cast-left-name" class="cast-name-text"></span>
+                  <span class="voice-wave-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                </span>
+              </div>
+              <div id="cast-right" class="cast-figure cast-right">
+                <img id="cast-right-img" class="cast-img" src="" alt="" />
+                <span class="cast-name-badge">
+                  <span id="cast-right-name" class="cast-name-text"></span>
+                  <span class="voice-wave-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                </span>
+              </div>
+            </div>
+            <!-- Stylized SVG Backdrop Layer (0 credits) -->
+            <div id="scene-svg-layer" class="cinema-media hidden"></div>
+            <!-- Atmospheric Fallback when media not yet downloaded -->
+            <div id="scene-placeholder" class="cinema-placeholder">
+              <div class="placeholder-inner">
+                <span class="placeholder-ref" id="placeholder-ref">@marseille</span>
+                <h3 id="placeholder-title">Marseille — Crépuscule</h3>
+                <p id="placeholder-hint" data-i18n="mediaPendingHint">
+                  Scène prête pour le rendu image/vidéo Higgsfield (16:9)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Lower Deck: Meta, Dialogue, Rival Note, Actions & Choices (NEVER over the image) -->
+          <div class="cinema-lower-deck">
+            <div class="cinema-meta-strip">
+              <span id="scene-location" class="scene-pill">Marseille</span>
+              <span id="scene-chapter" class="scene-pill muted">Scène 1</span>
+              <div id="rival-toast" class="rival-inline hidden">
+                <span class="rival-dot"></span>
+                <span id="rival-toast-text"></span>
+              </div>
+              <div class="video-controls" id="video-controls">
+                <button id="btn-cc-toggle" class="dub-pill-btn cc-btn hidden" type="button" aria-pressed="true">CC</button>
+                <button id="btn-dub-toggle" class="dub-pill-btn hidden" type="button">Doublage</button>
+                <button id="btn-replay" class="icon-btn hidden" type="button" title="Rejouer" aria-label="Rejouer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                </button>
+                <button id="btn-mute" class="icon-btn hidden" type="button" title="Son" aria-label="Son">
+                  <svg id="icon-mute-on" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  <svg id="icon-mute-off" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="voice-pack-notice" class="voice-pack-notice hidden" role="status"></div>
+
+            <!-- Synchronized Cinema Subtitles (below the image, never covering it) -->
+            <div class="subtitle-band is-empty" id="subtitle-band">
+              <div class="subtitle-pill">
+                <div class="subtitle-header-row">
+                  <img id="subtitle-avatar" class="subtitle-avatar hidden" src="" alt="" />
+                  <div id="subtitle-speaker" class="subtitle-speaker"></div>
+                  <span id="subtitle-role-badge" class="role-badge hidden"></span>
+                </div>
+                <p id="subtitle-text" class="subtitle-text"></p>
+              </div>
+            </div>
+
+            <!-- Narrative Impact Feedback Banner & Quick Field Actions -->
+            <div id="delta-bar" class="delta-bar hidden"></div>
+            <div id="life-action-strip" class="life-action-strip hidden"></div>
+
+            <!-- Timed 3-Decision Job/Field Trial Overlay -->
+            <div id="trial-overlay" class="trial-overlay hidden"></div>
+
+            <!-- 2 to 4 Clickable Choices -->
+            <div id="choices-panel" class="choices-panel" role="group" aria-label="Choix">
+              <!-- Choice buttons rendered by app.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: INTERACTIVE WORLD MAP (END OF EPISODE & SERIES HUB) -->
+      <section id="view-worldmap" class="view view-worldmap hidden">
+        <div class="worldmap-header">
+          <div>
+            <p class="eyebrow" data-i18n="trilogyEyebrow">TRILOGIE COMPLÈTE · 3 SAISONS</p>
+            <h2 data-i18n="worldMapTitle">L'Équilibre du Monde</h2>
+          </div>
+          <div class="worldmap-stats" id="worldmap-stats"></div>
+        </div>
+
+        <div class="worldmap-layout">
+          <div class="map-canvas" id="map-canvas">
+            <!-- Interactive SVG World Map injected by worldMap.js -->
+          </div>
+          <aside class="map-dossier" id="map-dossier">
+            <!-- Selected zone dossier -->
+          </aside>
+        </div>
+
+        <div class="worldmap-footer">
+          <button id="btn-map-return" class="btn-ghost" type="button" data-i18n="returnToGame">Retour</button>
+        </div>
+      </section>
+
+      <!-- VIEW 5: DEATH / LIFE SUMMARY SCREEN -->
+      <section id="view-death" class="view view-death hidden"></section>
+
+      <!-- VIEW 6: WORLD PRESS / BREAKING NEWS FLASH -->
+      <section id="view-newspaper" class="view view-newspaper hidden"></section>
+
+      <!-- VIEW 6B: PREVIOUSLY ON RECAP (START OF SEASON 2 & 3) -->
+      <section id="view-recap" class="view view-recap hidden"></section>
+
+      <!-- VIEW 7: SEASON & TRILOGY FINALE STATISTICS -->
+      <section id="view-season-stats" class="view view-season-stats hidden"></section>
+    </main>
+
+    <!-- In-Game Country Dossier Modal (Past / Present / Future) -->
+    <div id="country-dossier-modal" class="dossier-modal hidden" role="dialog" aria-modal="true" aria-labelledby="dossier-modal-title">
+      <div class="dossier-modal-card">
+        <div class="dossier-modal-header">
+          <div>
+            <p class="eyebrow" data-i18n="countryDossier">Dossier Pays</p>
+            <h2 id="dossier-modal-title">Marseille</h2>
+          </div>
+          <button id="btn-dossier-close" class="btn-ghost" type="button" data-i18n="close">Fermer</button>
+        </div>
+        <div id="dossier-modal-countries" class="dossier-country-pills"></div>
+        <div id="dossier-modal-body" class="dossier-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Global World Families Dossier Modal (9 Territories) -->
+    <div id="families-modal" class="dossier-modal hidden" role="dialog" aria-modal="true" aria-labelledby="families-modal-title">
+      <div class="dossier-modal-card families-modal-card">
+        <div class="dossier-modal-header">
+          <div>
+            <p class="eyebrow" data-i18n="familiesModalEyebrow">DOSSIER MONDIAL DES FAMILLES</p>
+            <h2 id="families-modal-title">Héros &amp; Proches</h2>
+          </div>
+          <button id="btn-families-close" class="btn-ghost" type="button" data-i18n="close">Fermer</button>
+        </div>
+        <div id="families-modal-tabs" class="dossier-country-pills families-tabs"></div>
+        <div id="families-modal-body" class="families-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Official Trailer Modal (Seedance 2.5 Draft 480p with fictional Leo & native French audio) -->
+    <div id="trailer-modal" class="dossier-modal hidden" role="dialog" aria-modal="true" aria-labelledby="trailer-modal-title">
+      <div class="dossier-modal-card trailer-modal-card">
+        <div class="dossier-modal-header">
+          <div>
+            <p class="eyebrow" data-i18n="trilogyEyebrow">TRILOGIE COMPLÈTE · 3 SAISONS</p>
+            <h2 id="trailer-modal-title" data-i18n="trailerTitle">L'Équilibre du Monde — Marseille</h2>
+            <p class="trailer-note" data-i18n="trailerOriginalNote">
+              Scène originale (Léo &amp; Karim) — En jeu, choisissez librement votre héros et votre camp (Bien ou Mal).
+            </p>
+          </div>
+          <button id="btn-trailer-close" class="btn-ghost" type="button" data-i18n="close">Fermer</button>
+        </div>
+        <div class="trailer-video-wrap">
+          <video id="trailer-video" class="trailer-video" controls playsinline preload="metadata" poster="./assets/decors/decor_marseille_panorama_nuit.jpg" src="./assets/videos/ep01_scene1_standoff.mp4?v=2"></video>
+        </div>
+      </div>
+    </div>
+
+    <!-- Safe Season Launch Modal (never silently overwrites an existing save) -->
+    <div id="season-start-modal" class="dossier-modal hidden" role="dialog" aria-modal="true" aria-labelledby="season-start-modal-title">
+      <div class="dossier-modal-card season-start-modal-card">
+        <div class="dossier-modal-header">
+          <div>
+            <p class="eyebrow" data-i18n="seasonStartModalEyebrow">PROGRESSION EXISTANTE DÉTECTÉE</p>
+            <h2 id="season-start-modal-title" data-i18n="seasonStartModalTitle">Comment voulez-vous lancer cette saison ?</h2>
+          </div>
+          <button id="btn-season-start-close" class="btn-ghost" type="button" data-i18n="close">Fermer</button>
+        </div>
+        <p id="season-start-modal-desc" class="dossier-brief" data-i18n="seasonStartModalDesc">
+          Une partie est déjà enregistrée. Choisissez sans risquer de perdre votre progression.
+        </p>
+        <div id="season-start-modal-actions" class="season-start-actions"></div>
+      </div>
+    </div>
+
+    <!-- Help & Interactive Tutorial Modal (1/4 -> 4/4, Web Speech, Print) -->
+    <div id="help-modal" class="dossier-modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+      <div class="dossier-modal-card help-modal-card">
+        <div class="dossier-modal-header">
+          <div>
+            <p class="eyebrow" data-i18n="helpEyebrow">AIDE &amp; TUTORIEL INTERACTIF</p>
+            <h2 id="help-modal-title" data-i18n="helpTitle">Guide du Joueur</h2>
+          </div>
+          <button id="btn-help-close" class="btn-ghost" type="button" data-i18n="close">Fermer</button>
+        </div>
+        <div id="help-modal-body" class="help-modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js?v=17"></script>
+</body>
+</html>

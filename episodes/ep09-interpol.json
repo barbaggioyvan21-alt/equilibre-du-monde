@@ -1,0 +1,72 @@
+{
+  "id": "ep09-interpol",
+  "season": 2,
+  "number": 6,
+  "nextEpisodeId": "ep10-backlash",
+  "title": {
+    "fr": "Final Mondial : Salle de Crise Interpol",
+    "en": "Global Finale: Interpol Crisis Room",
+    "es": "Final Mundial: Sala de Crisis Interpol",
+    "it": "Finale Mondiale: Sala Crisi Interpol",
+    "ar": "الختام العالمي: غرفة أزمات الإنتربول"
+  },
+  "scenes": {
+    "interpol_hq": {
+      "chapter": { "fr": "Interpol · Final Mondial", "en": "Interpol · Global Finale", "es": "Interpol · Final Mundial", "it": "Interpol · Finale Mondiale", "ar": "الإنتربول · الختام العالمي" },
+      "location": { "fr": "Lyon — Salle de Crise Interpol", "en": "Lyon — Interpol Crisis Room", "es": "Lyon — Sala de Crisis Interpol", "it": "Lione — Sala Crisi Interpol", "ar": "ليون — غرفة أزمات الإنتربول" },
+      "title": { "fr": "Le verdict de Claire Delacroix & David Park", "en": "Claire Delacroix & David Park's verdict", "es": "El veredicto de Claire Delacroix y David Park", "it": "Il verdetto di Claire Delacroix e David Park", "ar": "حكم كلير دولاكروا وديفيد بارك" },
+      "media": { "referenceTag": "INTERPOL · QG", "image": "./assets/world/decors/decor_interpol_hq.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "claire_delacroix",
+          "speaker": { "fr": "Claire Delacroix (Interpol)", "en": "Claire Delacroix (Interpol)", "es": "Claire Delacroix (Interpol)", "it": "Claire Delacroix (Interpol)", "ar": "كلير دولاكروا (الإنتربول)" },
+          "text": {
+            "fr": "{playerName}, l'Agent David Park a relié tous les clans sur l'écran géant. Un ordre lance les mandats d'arrêt mondiaux contre le Conseil d'Obsidienne ; l'autre efface toutes les preuves.",
+            "en": "{playerName}, Agent David Park mapped every family on the main screen. One order triggers global warrants against the Obsidian Council; the other erases all evidence.",
+            "es": "{playerName}, el Agente David Park conectó a todos los clanes. Una orden lanza arrestos mundiales; la otra borra las pruebas.",
+            "it": "{playerName}, l'Agente David Park ha collegato tutti i clan. Un ordine lancia i mandati mondiali; l'altro cancella tutto.",
+            "ar": "{playerName}، ربط العميل ديفيد بارك كل العائلات على الشاشة الكبرى. أمر واحد يُطلق مذكرات التوقيف العالمية ضد مجلس الأوبسيديان، والآخر يمحو كل الأدلة."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "interpol_global_warrants",
+          "label": { "fr": "Lancer les mandats mondiaux avec Claire Delacroix & David Park (+400 €, +15 Équilibre)", "en": "Launch global warrants with Claire Delacroix & David Park (+€400, +15 Balance)", "es": "Lanzar órdenes mundiales con Interpol (+400 €, +15 Equilibrio)", "it": "Lanciare i mandati mondiali con l'Interpol (+400 €, +15 Equilibrio)", "ar": "إطلاق مذكرات التوقيف العالمية مع الإنتربول (+400 €، +15 توازن)" },
+          "effects": { "money": 400, "worldBalance": 15, "familyStatus": { "claire_delacroix": "allied", "david_park": "allied", "vincent_moretti": "arrested", "viktor_volkov": "arrested" } },
+          "nextScene": "interpol_finale"
+        },
+        {
+          "id": "interpol_wipe_grid",
+          "label": { "fr": "Effacer le réseau Interpol et prendre la tête de l'ombre (+600 €, -15 Équilibre)", "en": "Wipe the Interpol grid and rule from the shadows (+€600, -15 Balance)", "es": "Borrar la red de Interpol y dominar en la sombra (+600 €, -15 Equilibrio)", "it": "Cancellare la rete Interpol e guidare l'ombra (+600 €, -15 Equilibrio)", "ar": "محو شبكة الإنتربول والسيطرة من الظل (+600 €، -15 توازن)" },
+          "effects": { "money": 600, "worldBalance": -15, "familyStatus": { "claire_delacroix": "betrayed", "david_park": "enemy" } },
+          "nextScene": "interpol_finale"
+        }
+      ]
+    },
+    "interpol_finale": {
+      "isEnding": true,
+      "isSeasonFinale": true,
+      "seasonNumber": 2,
+      "nextEpisodeId": "ep10-backlash",
+      "chapter": { "fr": "Cliffhanger · Fin de la Saison 2", "en": "Cliffhanger · End of Season 2", "es": "Cliffhanger · Fin de la Temporada 2", "it": "Cliffhanger · Fine Stagione 2", "ar": "نهاية مشوّقة · ختام الموسم الثاني" },
+      "location": { "fr": "Salle de Crise Interpol — Dossier Secret", "en": "Interpol Crisis Room — Secret File", "es": "Sala de Crisis Interpol — Archivo Secreto", "it": "Sala Crisi Interpol — Fascicolo Segreto", "ar": "غرفة أزمات الإنتربول — الملف السري" },
+      "title": { "fr": "L'alerte Obsidienne — Cap sur la Saison 3", "en": "The Obsidian Alert — Onward to Season 3", "es": "La Alerta Obsidiana — Rumbo a la Temporada 3", "it": "Allerta Ossidiana — Verso la Stagione 3", "ar": "إنذار الأوبسيديان — نحو الموسم الثالث" },
+      "media": { "referenceTag": "SAISON 2 · CLIFFHANGER", "image": "./assets/decors/decor_interpol_verdict.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "david_park",
+          "speaker": { "fr": "Agent David Park (Interpol)", "en": "Agent David Park (Interpol)", "es": "Agente David Park (Interpol)", "it": "Agente David Park (Interpol)", "ar": "العميل ديفيد بارك (الإنتربول)" },
+          "text": {
+            "fr": "{playerName}, arrêtez tout ! Un dossier secret vient de tomber : {rivalName}, votre ami d'enfance de Marseille, est relié au sommet du Conseil d'Obsidienne — et leurs hommes encerclent {partnerName} en ce moment même !",
+            "en": "{playerName}, stop everything! A classified file just broke: {rivalName}, your childhood friend from Marseille, is tied to the top of the Obsidian Council — and their men are closing in on {partnerName} right now!",
+            "es": "{playerName}, ¡detén todo! Un archivo secreto prueba que {rivalName} está ligado a la cúpula del Consejo de Obsidiana — ¡y {partnerName} corre peligro ahora mismo!",
+            "it": "{playerName}, ferma tutto! Un fascicolo segreto prova che {rivalName} è legato al vertice del Consiglio d'Ossidiana — e {partnerName} è in pericolo proprio ora!",
+            "ar": "{playerName}، أوقف كل شيء! كشف ملف سري للتو أن {rivalName} مرتبط بقمة مجلس الأوبسيديان — وأن رجالهم يحاصرون {partnerName} في هذه اللحظة!"
+          }
+        }
+      ],
+      "choices": []
+    }
+  }
+}

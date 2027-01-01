@@ -1,0 +1,76 @@
+{
+  "id": "crisis-redsea",
+  "number": 3,
+  "nextEpisodeId": "ep03-tokyo",
+  "title": {
+    "fr": "Épisode 3 : Zone de Crise (Mer Rouge)",
+    "en": "Episode 3: Crisis Zone (Red Sea)",
+    "es": "Episodio 3: Zona de Crisis (Mar Rojo)",
+    "it": "Episodio 3: Zona di Crisi (Mar Rosso)",
+    "ar": "الحلقة 3: منطقة الأزمة (البحر الأحمر)"
+  },
+  "scenes": {
+    "redsea_intro": {
+      "chapter": { "fr": "Scène 1 · Détroit de Bab-el-Mandeb", "en": "Scene 1 · Bab el-Mandeb Strait", "es": "Escena 1 · Estrecho de Bab el-Mandeb", "it": "Scena 1 · Stretto di Bab el-Mandeb", "ar": "المشهد 1 · مضيق باب المندب" },
+      "location": { "fr": "Mer Rouge — Pont du Cargo", "en": "Red Sea — Cargo Ship Deck", "es": "Mar Rojo — Cubierta del Carguero", "it": "Mar Rosso — Ponte del Cargo", "ar": "البحر الأحمر — سطح سفينة الشحن" },
+      "title": { "fr": "Le cargo détourné de Naples", "en": "The diverted cargo ship from Naples", "es": "El carguero desviado de Nápoles", "it": "Il cargo dirottato da Napoli", "ar": "السفينة المحوّلة من نابولي" },
+      "media": { "referenceTag": "MER ROUGE · CARGO", "image": "./assets/decors/decor_mer_rouge.jpg" },
+      "rivalEvent": {
+        "fr": "{rivalName} tente de détourner le transpondeur satellite vers un port fantôme.",
+        "en": "{rivalName} tries to spoof the satellite transponder toward a ghost port.",
+        "es": "{rivalName} intenta desviar el transpondedor hacia un puerto fantasma.",
+        "it": "{rivalName} tenta di deviare il transponder verso un porto fantasma.",
+        "ar": "يحاول {rivalName} تحويل جهاز التتبع نحو ميناء سري."
+      },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "malik",
+          "speaker": { "fr": "Malik (Informateur)", "en": "Malik (Informant)", "es": "Malik (Informante)", "it": "Malik (Informatore)", "ar": "مالك (مخبر)" },
+          "text": {
+            "fr": "{playerName}, le cargo parti de Naples coupe son radar en pleine Mer Rouge. À bord : des médicaments d'urgence et des serveurs chiffrés destinés à Tokyo.",
+            "en": "{playerName}, the Naples freighter just went dark in the Red Sea. Aboard: emergency medicine and encrypted servers bound for Tokyo.",
+            "es": "{playerName}, el carguero de Nápoles apagó su radar en el Mar Rojo. Lleva medicinas y servidores cifrados hacia Tokio.",
+            "it": "{playerName}, il cargo da Napoli ha spento il radar nel Mar Rosso. A bordo: farmaci d'emergenza e server diretti a Tokyo.",
+            "ar": "{playerName}، أطفأت سفينة نابولي رادارها في البحر الأحمر. على متنها أدوية طارئة وخوادم مشفّرة متجهة إلى طوكيو."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "rs_escort_corridor",
+          "label": { "fr": "Sécuriser le couloir humanitaire et saisir les serveurs (+210 €, +8 Équilibre)", "en": "Secure the humanitarian corridor and seize the servers (+€210, +8 Balance)", "es": "Asegurar el corredor humanitario e incautar servidores (+210 €)", "it": "Mettere in sicurezza il corridoio umanitario (+210 €)", "ar": "تأمين الممر الإنساني ومصادرة الخوادم (+210 €)" },
+          "effects": { "money": 210, "energy": -12, "worldBalance": 8 },
+          "nextScene": "ep03_ending"
+        },
+        {
+          "id": "rs_divert_freight",
+          "label": { "fr": "Négocier le passage clandestin et encaisser le fret (+340 €, -9 Équilibre)", "en": "Negotiate illicit passage and collect the freight cut (+€340, -9 Balance)", "es": "Negociar el paso clandestino y cobrar el flete (+340 €)", "it": "Negoziare il passaggio clandestino e incassare (+340 €)", "ar": "التفاوض على العبور السري وقبض العمولة (+340 €)" },
+          "effects": { "money": 340, "energy": -12, "worldBalance": -9 },
+          "nextScene": "ep03_ending"
+        }
+      ]
+    },
+    "ep03_ending": {
+      "isEnding": true,
+      "nextEpisodeId": "ep03-tokyo",
+      "chapter": { "fr": "Fin de l'Épisode 3", "en": "End of Episode 3", "es": "Fin del Episodio 3", "it": "Fine dell'Episodio 3", "ar": "نهاية الحلقة 3" },
+      "location": { "fr": "Mer Rouge — Horizon de Nuit", "en": "Red Sea — Night Horizon", "es": "Mar Rojo — Horizonte Nocturno", "it": "Mar Rosso — Orizzonte Notturno", "ar": "البحر الأحمر — أفق الليل" },
+      "title": { "fr": "Dernière escale : Tokyo", "en": "Final Stop: Tokyo", "es": "Última escala: Tokio", "it": "Ultima tappa: Tokyo", "ar": "المحطة الأخيرة: طوكيو" },
+      "media": { "referenceTag": "MER ROUGE · FIN", "image": "./assets/decors/decor_mer_rouge_passerelle.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "narrator",
+          "speaker": { "fr": "Narrateur", "en": "Narrator", "es": "Narrador", "it": "Narratore", "ar": "الراوي" },
+          "text": {
+            "fr": "La crise de la Mer Rouge se propage aux marchés mondiaux. Tous les fils convergent désormais vers le final de la Saison 1 à Tokyo.",
+            "en": "The Red Sea crisis ripples through global markets. Every thread now converges on the Season 1 finale in Tokyo.",
+            "es": "La crisis del Mar Rojo sacude los mercados. Todos los hilos convergen en el final de la Temporada 1 en Tokio.",
+            "it": "La crisi del Mar Rosso scuote i mercati. Tutti i fili convergono sul finale della Stagione 1 a Tokyo.",
+            "ar": "تصل أزمة البحر الأحمر إلى الأسواق العالمية. تتجه كل الخيوط الآن نحو ختام الموسم الأول في طوكيو."
+          }
+        }
+      ],
+      "choices": []
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "id": "ep02-corse",
+  "season": 2,
+  "number": 1,
+  "nextEpisodeId": "ep05-usa",
+  "title": {
+    "fr": "Arc Corse : L'Île sous Tension",
+    "en": "Corsica Arc: Island Under Siege",
+    "es": "Arco Córcega: La Isla en Tensión",
+    "it": "Arco Corsica: L'Isola sotto Tensione",
+    "ar": "فصل كورسيكا: الجزيرة تحت التوتر"
+  },
+  "scenes": {
+    "corse_port": {
+      "chapter": { "fr": "Corse · Scène 1 · Vieux Port", "en": "Corsica · Scene 1 · Old Port", "es": "Córcega · Escena 1 · Puerto Viejo", "it": "Corsica · Scena 1 · Porto Vecchio", "ar": "كورسيكا · المشهد 1 · الميناء القديم" },
+      "location": { "fr": "Corse — Vieux Port de Nuit", "en": "Corsica — Old Port at Night", "es": "Córcega — Puerto Viejo de Noche", "it": "Corsica — Porto Vecchio di Notte", "ar": "كورسيكا — الميناء القديم ليلاً" },
+      "title": { "fr": "Don Matteo Santoni contrôle la traversée", "en": "Don Matteo Santoni controls the crossing", "es": "Don Matteo Santoni controla el puerto", "it": "Don Matteo Santoni controlla il porto", "ar": "دون ماتيو سانتوني يسيطر على العبور" },
+      "media": { "referenceTag": "CORSE · PORT", "image": "./assets/world/decors/decor_corse_port.jpg" },
+      "rivalEvent": {
+        "fr": "Dario Santoni surveille le ferry de Marseille tandis que la Juge Hélène Orsini prépare un mandat.",
+        "en": "Dario Santoni watches the Marseille ferry while Judge Hélène Orsini drafts a warrant.",
+        "es": "Dario Santoni vigila el ferry mientras la Jueza Hélène Orsini prepara una orden.",
+        "it": "Dario Santoni sorveglia il traghetto mentre il Giudice Hélène Orsini prepara un mandato.",
+        "ar": "يراقب داريو سانتوني العبارة بينما تجهّز القاضية هيلين أورسيني مذكرة توقيف."
+      },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "don_matteo",
+          "speaker": { "fr": "Don Matteo Santoni", "en": "Don Matteo Santoni", "es": "Don Matteo Santoni", "it": "Don Matteo Santoni", "ar": "دون ماتيو سانتوني" },
+          "text": {
+            "fr": "{playerName}, aucun navire ne quitte Marseille pour Naples sans passer par nos eaux. Choisis : respecte les Santoni-Valli ou réponds devant le maquis.",
+            "en": "{playerName}, no vessel sails from Marseille to Naples without crossing our waters. Respect the Santoni-Valli or answer to the maquis.",
+            "es": "{playerName}, ningún barco sale hacia Nápoles sin cruzar nuestras aguas. Respeta a los Santoni-Valli.",
+            "it": "{playerName}, nessuna nave va a Napoli senza passare dalle nostre acque. Rispetta i Santoni-Valli.",
+            "ar": "{playerName}، لا سفينة تغادر نحو نابولي دون عبور مياهنا. احترم عائلة سانتوني وإلا واجهت الجبل."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "corse_meet_marcelli",
+          "label": { "fr": "Refuser l'accord et prévenir le Capitaine Marcelli (+140 €, +6 Équilibre)", "en": "Refuse the deal and alert Captain Marcelli (+€140, +6 Balance)", "es": "Rechazar y avisar al Capitán Marcelli (+140 €, +6 Equilibrio)", "it": "Rifiutare e avvisare il Capitano Marcelli (+140 €, +6 Equilibrio)", "ar": "رفض الصفقة وإبلاغ القائد مارسيلي (+140 €، +6 توازن)" },
+          "effects": { "money": 140, "energy": -10, "worldBalance": 6, "familyStatus": { "don_matteo": "enemy", "marcelli": "allied" } },
+          "nextScene": "corse_maquis"
+        },
+        {
+          "id": "corse_pact_santoni",
+          "label": { "fr": "Payer le droit de passage à Dario Santoni (+220 €, -6 Équilibre)", "en": "Pay passage tribute to Dario Santoni (+€220, -6 Balance)", "es": "Pactar el paso con Dario Santoni (+220 €, -6 Equilibrio)", "it": "Pattare il passaggio con Dario Santoni (+220 €, -6 Equilibrio)", "ar": "الاتفاق مع داريو سانتوني على المرور (+220 €، -6 توازن)" },
+          "effects": { "money": 220, "energy": -8, "worldBalance": -6, "familyStatus": { "don_matteo": "allied", "dario_santoni": "allied" } },
+          "nextScene": "corse_maquis"
+        }
+      ]
+    },
+    "corse_maquis": {
+      "chapter": { "fr": "Corse · Scène 2 · Route du Maquis", "en": "Corsica · Scene 2 · Maquis Road", "es": "Córcega · Escena 2 · Maquis", "it": "Corsica · Scena 2 · Maquis", "ar": "كورسيكا · المشهد 2 · طريق الجبل" },
+      "location": { "fr": "Corse — Route du Maquis au Crépuscule", "en": "Corsica — Maquis Road at Dusk", "es": "Córcega — Carretera del Maquis", "it": "Corsica — Strada del Maquis", "ar": "كورسيكا — طريق الجبل عند الغسق" },
+      "title": { "fr": "Embuscade du clan Rocca-Nera", "en": "Ambush by the Rocca-Nera clan", "es": "Emboscada del clan Rocca-Nera", "it": "Imboscata del clan Rocca-Nera", "ar": "كمين عشيرة روكا-نيرا" },
+      "media": { "referenceTag": "CORSE · MAQUIS", "image": "./assets/world/decors/decor_corse_maquis.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "lisandru_rocca",
+          "speaker": { "fr": "Lisandru Rocca", "en": "Lisandru Rocca", "es": "Lisandru Rocca", "it": "Lisandru Rocca", "ar": "ليساندرو روكا" },
+          "text": {
+            "fr": "Vittoria a intercepté les comptes de la villa Santoni. Aide-nous à les faire tomber ou laisse Maître Clara Bellini tout étouffer.",
+            "en": "Vittoria intercepted the Santoni villa ledgers. Help us bring them down or let attorney Clara Bellini bury it all.",
+            "es": "Vittoria interceptó las cuentas de la villa Santoni. Ayúdanos a hundirlos.",
+            "it": "Vittoria ha intercettato i conti della villa Santoni. Aiutaci a farli cadere.",
+            "ar": "اعترضت فيتوريا حسابات فيلا سانتوني. ساعدنا في إسقاطهم أو اترك المحامية كلارا تخفي كل شيء."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "corse_go_villa",
+          "label": { "fr": "Aller négocier avec Maître Clara Bellini à la villa sur la falaise (+180 €)", "en": "Negotiate with Clara Bellini at the cliffside villa (+€180)", "es": "Negociar con Clara Bellini en la villa (+180 €)", "it": "Trattare con Clara Bellini alla villa (+180 €)", "ar": "التفاوض مع المحامية كلارا في الفيلا (+180 €)" },
+          "effects": { "money": 180, "worldBalance": -3, "familyStatus": { "clara_bellini": "allied", "vittoria_rocca": "wary" } },
+          "nextScene": "corse_villa"
+        },
+        {
+          "id": "corse_protect_vittoria",
+          "label": { "fr": "Protéger Vittoria Rocca jusqu'au village perché (+5 Équilibre)", "en": "Escort Vittoria Rocca safely to the hilltop village (+5 Balance)", "es": "Proteger a Vittoria Rocca hasta el pueblo (+5 Equilibrio)", "it": "Scortare Vittoria Rocca al borgo (+5 Equilibrio)", "ar": "حماية فيتوريا روكا حتى القرية الجبلية (+5 توازن)" },
+          "effects": { "energy": -10, "worldBalance": 5, "familyStatus": { "vittoria_rocca": "protected", "lisandru_rocca": "allied" } },
+          "nextScene": "corse_village"
+        }
+      ]
+    },
+    "corse_villa": {
+      "chapter": { "fr": "Corse · Scène 3 · Villa sur la Falaise", "en": "Corsica · Scene 3 · Cliffside Villa", "es": "Córcega · Escena 3 · Villa", "it": "Corsica · Scena 3 · Villa", "ar": "كورسيكا · المشهد 3 · الفيلا الساحلية" },
+      "location": { "fr": "Corse — Villa sur la Falaise", "en": "Corsica — Cliffside Villa", "es": "Córcega — Villa en el Acantilado", "it": "Corsica — Villa sulla Scogliera", "ar": "كورسيكا — الفيلا فوق الجرف" },
+      "title": { "fr": "Les dossiers de Maître Clara Bellini", "en": "Attorney Clara Bellini's files", "es": "Los archivos de Clara Bellini", "it": "I fascicoli di Clara Bellini", "ar": "ملفات المحامية كلارا بيليني" },
+      "media": { "referenceTag": "CORSE · VILLA", "image": "./assets/world/decors/decor_corse_villa.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "clara_bellini",
+          "speaker": { "fr": "Maître Clara Bellini", "en": "Attorney Clara Bellini", "es": "Abogada Clara Bellini", "it": "Avv. Clara Bellini", "ar": "المحامية كلارا بيليني" },
+          "text": {
+            "fr": "La Juge Hélène Orsini veut mon coffre. Si tu livres cette clé au Palais de Justice, toute la Corse s'embrase.",
+            "en": "Judge Hélène Orsini wants my vault. Hand this key to the Courthouse and all of Corsica ignites.",
+            "es": "La Jueza Hélène Orsini quiere mi caja fuerte. Si la entregas, Córcega arderá.",
+            "it": "Il Giudice Hélène Orsini vuole la mia cassaforte. Se consegni la chiave scoppia il caos.",
+            "ar": "القاضية هيلين أورسيني تريد خزنتي. إن سلمت المفتاح للمحكمة فستشتعل كورسيكا."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "corse_to_tribunal",
+          "label": { "fr": "Remettre la clé à la Juge Hélène Orsini (+7 Équilibre)", "en": "Deliver the key to Judge Hélène Orsini (+7 Balance)", "es": "Entregar la llave a la Jueza Orsini (+7 Equilibrio)", "it": "Consegnare la chiave al Giudice Orsini (+7 Equilibrio)", "ar": "تسليم المفتاح للقاضية هيلين أورسيني (+7 توازن)" },
+          "effects": { "worldBalance": 7, "familyStatus": { "helene_orsini": "allied", "clara_bellini": "betrayed" } },
+          "nextScene": "corse_tribunal"
+        },
+        {
+          "id": "corse_to_village",
+          "label": { "fr": "Retrouver le Capitaine Marcelli sur la place du village (+120 €)", "en": "Meet Captain Marcelli at the village square (+€120)", "es": "Ver al Capitán Marcelli en la plaza (+120 €)", "it": "Incontrare il Capitano Marcelli in piazza (+120 €)", "ar": "لقاء القائد مارسيلي في ساحة القرية (+120 €)" },
+          "effects": { "money": 120, "familyStatus": { "marcelli": "allied" } },
+          "nextScene": "corse_village"
+        }
+      ]
+    },
+    "corse_village": {
+      "chapter": { "fr": "Corse · Scène 4 · Village Perché", "en": "Corsica · Scene 4 · Hilltop Village", "es": "Córcega · Escena 4 · Pueblo", "it": "Corsica · Scena 4 · Borgo", "ar": "كورسيكا · المشهد 4 · القرية الجبلية" },
+      "location": { "fr": "Corse — Place de Village Perché", "en": "Corsica — Hilltop Village Square", "es": "Córcega — Plaza del Pueblo", "it": "Corsica — Piazza del Borgo", "ar": "كورسيكا — ساحة القرية" },
+      "title": { "fr": "L'alerte du Capitaine Marcelli", "en": "Captain Marcelli's warning", "es": "La alerta del Capitán Marcelli", "it": "L'allarme del Capitano Marcelli", "ar": "تحذير القائد مارسيلي" },
+      "media": { "referenceTag": "CORSE · VILLAGE", "image": "./assets/world/decors/decor_corse_village.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "marcelli",
+          "speaker": { "fr": "Capitaine Marcelli", "en": "Captain Marcelli", "es": "Capitán Marcelli", "it": "Capitano Marcelli", "ar": "القائد مارسيلي" },
+          "text": {
+            "fr": "La Juge Orsini t'attend au Palais de Justice. Les comptes corses relient directement Tony Ferretti à Don Lorenzo Conti à Naples.",
+            "en": "Judge Orsini is waiting at the Courthouse. Corsican accounts link Tony Ferretti straight to Don Lorenzo Conti in Naples.",
+            "es": "La Jueza Orsini te espera. Las cuentas unen a Tony Ferretti con Don Lorenzo Conti en Nápoles.",
+            "it": "Il Giudice Orsini ti aspetta. I conti collegano Tony Ferretti a Don Lorenzo Conti a Napoli.",
+            "ar": "القاضية أورسيني بانتظارك في المحكمة. الحسابات تربط طوني فيريتي مباشرة بدون لورينزو كونتي في نابولي."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "corse_enter_tribunal",
+          "label": { "fr": "Rejoindre le Bureau de la Juge Hélène Orsini", "en": "Head to Judge Hélène Orsini's office", "es": "Ir al despacho de la Jueza Orsini", "it": "Andare nell'ufficio del Giudice Orsini", "ar": "التوجه إلى مكتب القاضية هيلين أورسيني" },
+          "effects": { "energy": -5 },
+          "nextScene": "corse_tribunal"
+        }
+      ]
+    },
+    "corse_tribunal": {
+      "chapter": { "fr": "Corse · Scène 5 · Palais de Justice", "en": "Corsica · Scene 5 · Courthouse", "es": "Córcega · Escena 5 · Juzgado", "it": "Corsica · Scena 5 · Tribunale", "ar": "كورسيكا · المشهد 5 · قصر العدل" },
+      "location": { "fr": "Corse — Bureau de la Juge Orsini", "en": "Corsica — Judge Orsini's Chambers", "es": "Córcega — Despacho de la Jueza", "it": "Corsica — Ufficio del Giudice", "ar": "كورسيكا — مكتب القاضية" },
+      "title": { "fr": "Le verdict insulaire", "en": "The island verdict", "es": "El veredicto insular", "it": "Il verdetto isolano", "ar": "حكم الجزيرة" },
+      "media": { "referenceTag": "CORSE · TRIBUNAL", "image": "./assets/world/decors/decor_corse_tribunal.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "helene_orsini",
+          "speaker": { "fr": "Juge Hélène Orsini", "en": "Judge Hélène Orsini", "es": "Jueza Hélène Orsini", "it": "Giudice Hélène Orsini", "ar": "القاضية هيلين أورسيني" },
+          "text": {
+            "fr": "{playerName}, je peux ordonner l'arrestation de Dario Santoni ce soir, ou laisser le convoi filer jusqu'à Naples pour remonter toute la pyramide.",
+            "en": "{playerName}, I can arrest Dario Santoni tonight, or let the convoy reach Naples to expose the entire pyramid.",
+            "es": "{playerName}, puedo arrestar a Dario Santoni hoy o seguir el convoy hasta Nápoles.",
+            "it": "{playerName}, posso arrestare Dario Santoni stasera o seguire il convoglio fino a Napoli.",
+            "ar": "{playerName}، يمكنني توقيف داريو سانتوني الليلة أو تتبع القافلة حتى نابولي لكشف الهرم بالكامل."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "corse_arrest_dario",
+          "label": { "fr": "Arrêter Dario Santoni immédiatement (+180 €, +8 Équilibre)", "en": "Arrest Dario Santoni immediately (+€180, +8 Balance)", "es": "Arrestar a Dario Santoni (+180 €, +8 Equilibrio)", "it": "Arrestare Dario Santoni (+180 €, +8 Equilibrio)", "ar": "توقيف داريو سانتوني فوراً (+180 €، +8 توازن)" },
+          "effects": { "money": 180, "worldBalance": 8, "familyStatus": { "dario_santoni": "arrested", "helene_orsini": "allied" } },
+          "nextScene": "corse_ending"
+        },
+        {
+          "id": "corse_let_convoy",
+          "label": { "fr": "Laisser passer le convoi vers Naples (+240 €, -6 Équilibre)", "en": "Let the convoy slip to Naples (+€240, -6 Balance)", "es": "Dejar pasar el convoy a Nápoles (+240 €, -6 Equilibrio)", "it": "Lasciar passare il convoglio (+240 €, -6 Equilibrio)", "ar": "ترك القافلة تعبر نحو نابولي (+240 €، -6 توازن)" },
+          "effects": { "money": 240, "worldBalance": -6, "familyStatus": { "don_matteo": "allied", "helene_orsini": "wary" } },
+          "nextScene": "corse_ending"
+        }
+      ]
+    },
+    "corse_ending": {
+      "isEnding": true,
+      "nextEpisodeId": "ep05-usa",
+      "chapter": { "fr": "Fin de l'Arc Corse · Saison 2", "en": "End of Corsica Arc · Season 2", "es": "Fin del Arco Córcega · Temporada 2", "it": "Fine Arco Corsica · Stagione 2", "ar": "نهاية فصل كورسيكا · الموسم 2" },
+      "location": { "fr": "Corse — Cap sur New York & Miami", "en": "Corsica — Heading to New York & Miami", "es": "Córcega — Rumbo a Nueva York y Miami", "it": "Corsica — Rotta su New York e Miami", "ar": "كورسيكا — نحو نيويورك وميامي" },
+      "title": { "fr": "La Toile Mondiale s'ouvre", "en": "The Global Web opens", "es": "Se abre la Red Mundial", "it": "La Rete Mondiale si apre", "ar": "الشبكة العالمية تنفتح" },
+      "media": { "referenceTag": "CORSE · FIN", "image": "./assets/decors/decor_corse_fin.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "narrator",
+          "speaker": { "fr": "Narrateur", "en": "Narrator", "es": "Narrador", "it": "Narratore", "ar": "الراوي" },
+          "text": {
+            "fr": "La Corse a parlé. Les dossiers des clans Santoni-Valli et Rocca-Nera révèlent un premier lien entre {rivalName}, votre ami d'enfance de Marseille, et le Conseil d'Obsidienne. Pendant que {partnerName} s'inquiète de votre silence, la piste mène à New York et Miami.",
+            "en": "Corsica has spoken. The Santoni-Valli and Rocca-Nera files uncover a first link between {rivalName}, your childhood friend from Marseille, and the Obsidian Council. While {partnerName} worries over your silence, the trail leads to New York and Miami.",
+            "es": "Córcega ha hablado. Los expedientes revelan el primer vínculo entre {rivalName}, tu amigo de Marsella, y el Consejo de Obsidiana. Mientras {partnerName} teme por ti, la pista lleva a Nueva York y Miami.",
+            "it": "La Corsica ha parlato. I fascicoli svelano il primo legame tra {rivalName}, il tuo amico di Marsiglia, e il Consiglio d'Ossidiana. Mentre {partnerName} teme per te, la pista porta a New York e Miami.",
+            "ar": "قالت كورسيكا كلمتها. تكشف الملفات أول رابط بين {rivalName}، صديق طفولتك في مرسيليا، ومجلس الأوبسيديان. وبينما يقلق {partnerName} عليك، يقود الخيط إلى نيويورك وميامي."
+          }
+        }
+      ],
+      "choices": []
+    }
+  }
+}

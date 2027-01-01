@@ -1,0 +1,38 @@
+{
+  "series": "L'Équilibre du Monde",
+  "seasons": [
+    {
+      "number": 1,
+      "id": "season-1",
+      "tier": "free",
+      "episodes": ["ep01-marseille", "ep02-naples", "crisis-redsea", "ep03-tokyo"]
+    },
+    {
+      "number": 2,
+      "id": "season-2",
+      "tier": "premium",
+      "episodes": ["ep02-corse", "ep05-usa", "ep06-mexico", "ep07-hk", "ep08-east", "ep09-interpol"]
+    },
+    {
+      "number": 3,
+      "id": "season-3",
+      "tier": "finale",
+      "episodes": ["ep10-backlash", "ep11-obsidian", "ep12-newworld"]
+    }
+  ],
+  "episodes": [
+    { "id": "ep01-marseille", "season": 1, "number": 1, "file": "ep01-marseille.json", "status": "available" },
+    { "id": "ep02-naples", "season": 1, "number": 2, "file": "ep02-naples.json", "status": "available" },
+    { "id": "crisis-redsea", "season": 1, "number": 3, "file": "crisis-redsea.json", "status": "available" },
+    { "id": "ep03-tokyo", "season": 1, "number": 4, "file": "ep03-tokyo.json", "status": "available" },
+    { "id": "ep02-corse", "season": 2, "number": 1, "file": "ep02-corse.json", "status": "available" },
+    { "id": "ep05-usa", "season": 2, "number": 2, "file": "ep05-usa.json", "status": "available" },
+    { "id": "ep06-mexico", "season": 2, "number": 3, "file": "ep06-mexico.json", "status": "available" },
+    { "id": "ep07-hk", "season": 2, "number": 4, "file": "ep07-hk.json", "status": "available" },
+    { "id": "ep08-east", "season": 2, "number": 5, "file": "ep08-east.json", "status": "available" },
+    { "id": "ep09-interpol", "season": 2, "number": 6, "file": "ep09-interpol.json", "status": "available" },
+    { "id": "ep10-backlash", "season": 3, "number": 1, "file": "ep10-backlash.json", "status": "available" },
+    { "id": "ep11-obsidian", "season": 3, "number": 2, "file": "ep11-obsidian.json", "status": "available" },
+    { "id": "ep12-newworld", "season": 3, "number": 3, "file": "ep12-newworld.json", "status": "available" }
+  ]
+}

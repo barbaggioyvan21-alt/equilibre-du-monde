@@ -1,0 +1,83 @@
+{
+  "id": "ep12-newworld",
+  "season": 3,
+  "number": 3,
+  "title": {
+    "fr": "Saison 3 · Ép. 3 : Le Nouveau Monde",
+    "en": "Season 3 · Ep. 3: The New World",
+    "es": "Temporada 3 · Ep. 3: El Nuevo Mundo",
+    "it": "Stagione 3 · Ep. 3: Il Nuovo Mondo",
+    "ar": "الموسم 3 · الحلقة 3: العالم الجديد"
+  },
+  "scenes": {
+    "s3_ep3_choice": {
+      "chapter": { "fr": "Saison 3 · Ép. 3 · L'Équilibre Final", "en": "Season 3 · Ep. 3 · The Final Balance", "es": "Temporada 3 · Ep. 3 · El Equilibrio Final", "it": "Stagione 3 · Ep. 3 · L'Equilibrio Finale", "ar": "الموسم 3 · الحلقة 3 · التوازن الأخير" },
+      "location": { "fr": "Aube sur le Monde — Choix Irréversible", "en": "Dawn over the World — Final Choice", "es": "Amanecer Mundial — Decisión Final", "it": "Alba sul Mondo — Scelta Irreversibile", "ar": "الفجر فوق العالم — القرار النهائي" },
+      "title": { "fr": "Le destin du Nouveau Monde", "en": "The fate of the New World", "es": "El destino del Nuevo Mundo", "it": "Il destino del Nuovo Mondo", "ar": "مصير العالم الجديد" },
+      "media": { "referenceTag": "SAISON 3 · FINAL", "image": "./assets/decors/decor_tokyo_aube.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "claire_delacroix",
+          "speaker": { "fr": "Claire Delacroix (Interpol)", "en": "Claire Delacroix (Interpol)", "es": "Claire Delacroix (Interpol)", "it": "Claire Delacroix (Interpol)", "ar": "كلير دولاكروا (الإنتربول)" },
+          "text": {
+            "fr": "{playerName}, le monde entier retient son souffle. Publier les archives fait tomber le Conseil devant l'humanité ; garder la clé vous couronne sur le trône ; détruire le système de l'intérieur vous efface à jamais avec {partnerName}. Quel monde choisissez-vous ?",
+            "en": "{playerName}, the entire world holds its breath. Publishing the archives brings the Council down before humanity; keeping the key crowns you on the throne; destroying the system from within lets you vanish forever with {partnerName}. Which world do you choose?",
+            "es": "{playerName}, el mundo contiene el aliento. Publicar los archivos derriba al Consejo; tomar la llave te corona en el trono; destruir el sistema desde dentro te permite desaparecer con {partnerName}. ¿Qué eliges?",
+            "it": "{playerName}, il mondo trattiene il respiro. Pubblicare gli archivi abbatte il Consiglio; tenere la chiave ti incorona; distruggere il sistema dall'interno ti fa sparire con {partnerName}. Cosa scegli?",
+            "ar": "{playerName}، العالم كله يحبس أنفاسه. نشر الأرشيف يُسقط المجلس أمام البشرية؛ الاحتفاظ بالمفتاح يتوّجك على العرش؛ وتدمير النظام من الداخل يمنحك حياة جديدة مع {partnerName}. أي عالم تختار؟"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "trilogy_end_justice",
+          "label": { "fr": "FIN 1 · LA JUSTICE : Diffuser les archives du Conseil au monde entier (+15 Équilibre)", "en": "ENDING 1 · JUSTICE: Broadcast the Council's archives to the whole world (+15 Balance)", "es": "FINAL 1 · LA JUSTICIA: Difundir los archivos del Consejo al mundo (+15 Equilibrio)", "it": "FINALE 1 · LA GIUSTIZIA: Diffondere gli archivi del Consiglio al mondo (+15 Equilibrio)", "ar": "النهاية 1 · العدالة: بث أرشيف المجلس للعالم بأسره (+15 توازن)" },
+          "effects": { "worldBalance": 15, "setFlags": { "finalChoice": "justice" } },
+          "nextScene": "s3_trilogy_finale"
+        },
+        {
+          "id": "trilogy_end_throne",
+          "label": { "fr": "FIN 2 · LE TRÔNE : Prendre seul la tête du réseau mondial (+1000 €, -15 Équilibre)", "en": "ENDING 2 · THE THRONE: Seize command of the global network alone (+€1000, -15 Balance)", "es": "FINAL 2 · EL TRONO: Tomar el control absoluto de la red mundial (+1000 €, -15 Equilibrio)", "it": "FINALE 2 · IL TRONO: Prendere da solo il comando della rete mondiale (+1000 €, -15 Equilibrio)", "ar": "النهاية 2 · العرش: تولي قيادة الشبكة العالمية بمفردك (+1000 €، -15 توازن)" },
+          "effects": { "money": 1000, "worldBalance": -15, "setFlags": { "finalChoice": "throne" } },
+          "nextScene": "s3_trilogy_finale"
+        },
+        {
+          "id": "trilogy_end_balance",
+          "label": { "fr": "FIN 3 · L'ÉQUILIBRE (Secrète) : Détruire le système de l'intérieur et disparaître avec {partnerName}", "en": "ENDING 3 · BALANCE (Secret): Destroy the system from within and vanish with {partnerName}", "es": "FINAL 3 · EL EQUILIBRIO (Secreta): Destruir el sistema desde dentro y desaparecer con {partnerName}", "it": "FINALE 3 · L'EQUILIBRIO (Segreto): Distruggere il sistema dall'interno e sparire con {partnerName}", "ar": "النهاية 3 · التوازن (سرّية): تدمير النظام من الداخل والاختفاء مع {partnerName}" },
+          "effects": { "romanceDelta": 20, "setFlags": { "finalChoice": "balance", "doubleAgent": true } },
+          "nextScene": "s3_trilogy_finale"
+        },
+        {
+          "id": "trilogy_end_fall",
+          "label": { "fr": "FIN 4 · LA CHUTE : Tout sacrifier dans un assaut désespéré (-30% Énergie)", "en": "ENDING 4 · THE FALL: Risk everything in a desperate last stand (-30% Energy)", "es": "FINAL 4 · LA CAÍDA: Arriesgarlo todo en un asalto desesperado (-30% Energía)", "it": "FINALE 4 · LA CADUTA: Rischiare tutto in un assalto disperato (-30% Energia)", "ar": "النهاية 4 · السقوط: المخاطرة بكل شيء في هجوم أخير يائس (-30% طاقة)" },
+          "effects": { "energy": -30, "setFlags": { "finalChoice": "fall" } },
+          "nextScene": "s3_trilogy_finale"
+        }
+      ]
+    },
+    "s3_trilogy_finale": {
+      "isEnding": true,
+      "isSeasonFinale": true,
+      "isTrilogyFinale": true,
+      "seasonNumber": 3,
+      "chapter": { "fr": "Fin de la Trilogie", "en": "End of the Trilogy", "es": "Fin de la Trilogía", "it": "Fine della Trilogia", "ar": "نهاية الثلاثية" },
+      "location": { "fr": "Le Nouveau Monde — Générique Final", "en": "The New World — Final Credits", "es": "El Nuevo Mundo — Créditos Finales", "it": "Il Nuovo Mondo — Titoli di Coda", "ar": "العالم الجديد — الختام النهائي" },
+      "title": { "fr": "L'Équilibre du Monde — Fin de la Trilogie", "en": "The Balance of the World — End of the Trilogy", "es": "El Equilibrio del Mundo — Fin de la Trilogía", "it": "L'Equilibrio del Mondo — Fine della Trilogia", "ar": "توازن العالم — نهاية الثلاثية" },
+      "media": { "referenceTag": "TRILOGIE · FIN", "image": "./assets/decors/decor_naples_baie_aube.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "narrator",
+          "speaker": { "fr": "Narrateur", "en": "Narrator", "es": "Narrador", "it": "Narratore", "ar": "الراوي" },
+          "text": {
+            "fr": "De la rue de Marseille jusqu'au Sommet d'Obsidienne, l'histoire de {playerName}, {rivalName} et {partnerName} s'achève ici. Ouvrez le Bilan d'une Vie pour découvrir votre Fin de la Trilogie.",
+            "en": "From the street in Marseille to the Obsidian Summit, the story of {playerName}, {rivalName}, and {partnerName} ends here. Open your Life Report to reveal your Trilogy Ending.",
+            "es": "Desde Marsella hasta la Cumbre de Obsidiana, la historia de {playerName}, {rivalName} y {partnerName} concluye aquí. Abre el Balance Final.",
+            "it": "Da Marsiglia al Vertice d'Ossidiana, la storia di {playerName}, {rivalName} e {partnerName} si conclude qui. Apri il Bilancio Finale.",
+            "ar": "من شوارع مرسيليا حتى قمة الأوبسيديان، تنتهي هنا قصة {playerName} و{rivalName} و{partnerName}. افتح حصيلة الحياة لاكتشاف نهاية الثلاثية."
+          }
+        }
+      ],
+      "choices": []
+    }
+  }
+}

@@ -1,0 +1,518 @@
+{
+  "id": "ep01-marseille",
+  "season": 1,
+  "number": 1,
+  "nextEpisodeId": "ep02-naples",
+  "title": {
+    "fr": "Épisode 1 : La Survie (Marseille)",
+    "en": "Episode 1: Survival (Marseille)",
+    "es": "Episodio 1: La Supervivencia (Marsella)",
+    "it": "Episodio 1: La Sopravvivenza (Marsiglia)",
+    "ar": "الحلقة 1: البقاء (مرسيليا)"
+  },
+  "scenes": {
+    "leo_intro": {
+      "chapter": { "fr": "Scène 1 · Le Face-à-Face", "en": "Scene 1 · The Standoff", "es": "Escena 1 · El Cara a Cara", "it": "Scena 1 · Il Faccia a Faccia", "ar": "المشهد 1 · المواجهة" },
+      "location": { "fr": "Marseille — Rue populaire", "en": "Marseille — Working-class street", "es": "Marsella — Calle popular", "it": "Marsiglia — Strada popolare", "ar": "مرسيليا — شارع شعبي" },
+      "title": { "fr": "Fin de garde sous les lampadaires", "en": "End of shift beneath the streetlamps", "es": "Fin de turno bajo las farolas", "it": "Fine turno sotto i lampioni", "ar": "نهاية المناوبة تحت المصابيح" },
+      "media": { "referenceTag": "@leo + @karim + @marseille", "image": "./assets/images/marseille.webp" },
+      "rivalEvent": {
+        "fr": "Elena ouvre un dossier financier sur le port tandis que Nadia prépare un virement offshore.",
+        "en": "Elena opens a harbor financial probe while Nadia prepares an offshore transfer.",
+        "es": "Elena abre una investigación portuaria mientras Nadia prepara una transferencia offshore.",
+        "it": "Elena apre un fascicolo sul porto mentre Nadia prepara un bonifico offshore.",
+        "ar": "تفتح إيلينا تحقيقاً مالياً حول الميناء بينما تجهّز نادية تحويلاً خارجياً."
+      },
+      "subtitles": [
+        {
+          "start": 3.5, "end": 8.0, "speakerId": "karim",
+          "audioTemplate": "./assets/audio/ep01_s1_karim_{lang}.mp3",
+          "speaker": { "fr": "Karim", "en": "Karim", "es": "Karim", "it": "Karim", "ar": "كريم" },
+          "text": {
+            "fr": "« L'usine est fermée, {playerName}. Ce soir on règle nos dettes, viens avec moi. »",
+            "en": "\"The factory is shut, {playerName}. Tonight we settle our debts — come with me.\"",
+            "es": "«La fábrica está cerrada, {playerName}. Esta noche saldamos nuestras deudas, ven conmigo.»",
+            "it": "«La fabbrica è chiusa, {playerName}. Stasera saldiamo i nostri debiti, vieni con me.»",
+            "ar": "«المصنع مغلق يا {playerName}. الليلة نسدّد ديوننا، تعال معي.»"
+          }
+        },
+        {
+          "start": 8.0, "end": 12.0, "speakerId": "leo",
+          "audioTemplate": "./assets/audio/ep01_s1_leo_{lang}.mp3",
+          "speaker": { "fr": "{playerName}", "en": "{playerName}", "es": "{playerName}", "it": "{playerName}", "ar": "{playerName}" },
+          "text": {
+            "fr": "« Pas comme ça, Karim. Je ne rentre pas là-dedans. »",
+            "en": "\"Not like this, Karim. I'm not getting into that.\"",
+            "es": "«Así no, Karim. Yo no me meto en eso.»",
+            "it": "«Non così, Karim. Non mi metto in mezzo a questa storia.»",
+            "ar": "«ليس بهذه الطريقة يا كريم. لن أدخل في هذا.»"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "leo_night_shift",
+          "label": { "fr": "Accepter la garde de nuit en urgence (+220 €, -25% Énergie)", "en": "Take the emergency night shift (+€220, -25% Energy)", "es": "Aceptar el turno nocturno urgente (+220 €, -25% Energía)", "it": "Accettare il turno di notte d'urgenza (+220 €, -25% Energia)", "ar": "قبول المناوبة الليلية الطارئة (+220 €، -25% طاقة)" },
+          "effects": { "money": 220, "energy": -25, "worldBalance": 4 },
+          "nextScene": "leo_clara_valenti"
+        },
+        {
+          "id": "leo_meet_elena",
+          "label": { "fr": "Transmettre tes soupçons sur le port à la magistrate Elena (+140 € prime, -15% Énergie)", "en": "Share your harbor leads with magistrate Elena (+€140 stipend, -15% Energy)", "es": "Compartir tus pistas del puerto con la magistrada Elena (+140 €, -15% Energía)", "it": "Condividere le piste del porto con la magistrata Elena (+140 €, -15% Energia)", "ar": "مشاركة خيوط الميناء مع القاضية إيلينا (+140 €، -15% طاقة)" },
+          "effects": { "money": 140, "energy": -15, "worldBalance": 6, "setFlags": { "alliedElena": true } },
+          "nextScene": "leo_clara_valenti"
+        },
+        {
+          "id": "leo_eat_first",
+          "label": { "fr": "Acheter un repas chaud à l'épicerie avant de repartir (-18 €, +22% Énergie)", "en": "Buy a hot meal at the corner grocery first (-€18, +22% Energy)", "es": "Comprar comida caliente antes de seguir (-18 €, +22% Energía)", "it": "Comprare un pasto caldo prima di ripartire (-18 €, +22% Energia)", "ar": "شراء وجبة ساخنة قبل المتابعة (-18 €، +22% طاقة)" },
+          "requires": { "minMoney": 18 },
+          "effects": { "money": -18, "energy": 22, "worldBalance": 1 },
+          "nextScene": "leo_clara_valenti"
+        }
+      ]
+    },
+    "leo_clara_valenti": {
+      "chapter": { "fr": "Scène 2 · La Fuite", "en": "Scene 2 · The Leak", "es": "Escena 2 · La Filtración", "it": "Scena 2 · La Fuga di Notizie", "ar": "المشهد 2 · التسريب" },
+      "location": { "fr": "Marseille — Appartement de Clara, Crépuscule", "en": "Marseille — Clara's Apartment, Dusk", "es": "Marsella — Apartamento de Clara, Atardecer", "it": "Marsiglia — Appartamento di Clara, Crepuscolo", "ar": "مرسيليا — شقة كلارا، عند الغسق" },
+      "title": { "fr": "Clara démasque le Juge Valenti", "en": "Clara exposes Judge Valenti", "es": "Clara señala al Juez Valenti", "it": "Clara smaschera il Giudice Valenti", "ar": "كلارا تكشف القاضي فالينتي" },
+      "media": { "referenceTag": "@leo + APPARTEMENT", "image": "./assets/decors/decor_marseille_appartement.jpg" },
+      "rivalEvent": {
+        "fr": "Karim sécurise un entrepôt sur les quais avec le financement de Nadia.",
+        "en": "Karim secures a dockside warehouse funded by Nadia.",
+        "es": "Karim asegura un almacén en los muelles financiado por Nadia.",
+        "it": "Karim mette al sicuro un magazzino sui moli finanziato da Nadia.",
+        "ar": "يؤمّن كريم مستودعاً في الأرصفة بتمويل من نادية."
+      },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "clara",
+          "speaker": { "fr": "Clara (Journaliste)", "en": "Clara (Journalist)", "es": "Clara (Periodista)", "it": "Clara (Giornalista)", "ar": "كلارا (صحفية)" },
+          "text": {
+            "fr": "{playerName}, le Juge Valenti classe sans suite toutes les saisies du port. J'ai les preuves d'un virement vers Naples. Tu témoignes avec Elena ou tu protèges ta prime ?",
+            "en": "{playerName}, Judge Valenti is burying every harbor seizure. I have proof of a transfer to Naples. Will you testify with Elena or protect your paycheck?",
+            "es": "{playerName}, el Juez Valenti archiva todas las incautaciones del puerto. Tengo pruebas de un giro a Nápoles. ¿Testificas con Elena?",
+            "it": "{playerName}, il Giudice Valenti archivia tutti i sequestri del porto. Ho le prove di un bonifico verso Napoli. Testimoni con Elena?",
+            "ar": "{playerName}، القاضي فالينتي يُغلق كل ملفات الميناء. لديّ دليل على تحويل إلى نابولي. هل تشهد مع إيلينا؟"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "leo_expose_valenti",
+          "label": { "fr": "Appuyer l'article de Clara et dénoncer Valenti (+190 € prime, -20% Énergie)", "en": "Back Clara's exposé and report Valenti (+€190 bonus, -20% Energy)", "es": "Apoyar a Clara y denunciar a Valenti (+190 €, -20% Energía)", "it": "Sostenere Clara e denunciare Valenti (+190 €, -20% Energia)", "ar": "دعم تحقيق كلارا والإبلاغ عن فالينتي (+190 €، -20% طاقة)" },
+          "effects": { "money": 190, "energy": -20, "worldBalance": 8, "setFlags": { "exposedValenti": true, "helpedClara": true } },
+          "nextScene": "leo_landlord_reckoning"
+        },
+        {
+          "id": "leo_take_hush",
+          "label": { "fr": "Rester silencieux contre une enveloppe de Valenti (+320 €, -10% Énergie)", "en": "Stay quiet and take Valenti's envelope (+€320, -10% Energy)", "es": "Guardar silencio a cambio del sobre de Valenti (+320 €, -10% Energía)", "it": "Restare in silenzio per la busta di Valenti (+320 €, -10% Energia)", "ar": "التزام الصمت مقابل ظرف من فالينتي (+320 €، -10% طاقة)" },
+          "effects": { "money": 320, "energy": -10, "worldBalance": -7 },
+          "nextScene": "leo_landlord_reckoning"
+        }
+      ]
+    },
+    "leo_landlord_reckoning": {
+      "chapter": { "fr": "Scène 3 · L'Échéance", "en": "Scene 3 · The Deadline", "es": "Escena 3 · El Plazo", "it": "Scena 3 · La Scadenza", "ar": "المشهد 3 · الموعد النهائي" },
+      "location": { "fr": "Marseille — Devant l'Immeuble de {playerName}", "en": "Marseille — Outside {playerName}'s Building", "es": "Marsella — Frente al Edificio de {playerName}", "it": "Marsiglia — Sotto Casa di {playerName}", "ar": "مرسيليا — أمام مبنى {playerName}" },
+      "title": { "fr": "M. Rossi exige son loyer", "en": "Mr. Rossi demands the rent", "es": "El Sr. Rossi exige el alquiler", "it": "Il signor Rossi esige l'affitto", "ar": "المالك روسي يطالب بالإيجار" },
+      "media": { "referenceTag": "@leo + PALIER", "image": "./assets/decors/decor_marseille_palier.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "landlord",
+          "speaker": { "fr": "M. Rossi (Propriétaire)", "en": "Mr. Rossi (Landlord)", "es": "Sr. Rossi (Propietario)", "it": "Sig. Rossi (Proprietario)", "ar": "السيد روسي (المالك)" },
+          "text": {
+            "fr": "420 € ce soir, {playerName}, sinon je change la serrure. Et j'ai vu une convocation pour Naples dans ta boîte aux lettres.",
+            "en": "€420 tonight, {playerName}, or I change the locks. And I saw a court summons for Naples in your mailbox.",
+            "es": "420 € esta noche, {playerName}, o cambio la cerradura. Además llegó una citación de Nápoles a tu buzón.",
+            "it": "420 € stasera, {playerName}, o cambio la serratura. E c'è una convocazione per Napoli nella tua cassetta.",
+            "ar": "420 يورو الليلة يا {playerName} وإلا سأغيّر القفل. وهناك استدعاء رسمي إلى نابولي في صندوق بريدك."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "leo_pay_bills",
+          "label": { "fr": "Régler le loyer et les factures (420 €)", "en": "Pay rent and bills in full (€420)", "es": "Pagar alquiler y facturas (420 €)", "it": "Pagare affitto e bollette (420 €)", "ar": "دفع الإيجار والفواتير بالكامل (420 €)" },
+          "requires": { "minMoney": 420 },
+          "effects": { "payBills": true, "worldBalance": 4, "energy": 10 },
+          "nextScene": "ep01_ending"
+        },
+        {
+          "id": "leo_delay_bills",
+          "label": { "fr": "Négocier un sursis et partir pour Naples (-12% Énergie)", "en": "Negotiate a grace period and head for Naples (-12% Energy)", "es": "Negociar una prórroga y partir a Nápoles (-12% Energía)", "it": "Negoziare una proroga e partire per Napoli (-12% Energia)", "ar": "التفاوض على مهلة والتوجه إلى نابولي (-12% طاقة)" },
+          "effects": { "energy": -12, "worldBalance": -2 },
+          "nextScene": "ep01_ending"
+        }
+      ]
+    },
+
+    "elena_intro": {
+      "chapter": { "fr": "Scène 1 · Le Dossier Interdit", "en": "Scene 1 · The Buried File", "es": "Escena 1 · El Expediente Prohibido", "it": "Scena 1 · Il Fascicolo Vietato", "ar": "المشهد 1 · الملف المحظور" },
+      "location": { "fr": "Marseille — Parquet Financier", "en": "Marseille — Financial Court", "es": "Marsella — Fiscalía Financiera", "it": "Marsiglia — Procura Finanziaria", "ar": "مرسيليا — النيابة المالية" },
+      "title": { "fr": "La signature de sa propre sœur", "en": "Her own sister's signature", "es": "La firma de su propia hermana", "it": "La firma della propria sorella", "ar": "توقيع شقيقتها على الحسابات" },
+      "media": { "referenceTag": "@elena + TRIBUNAL", "image": "./assets/decors/decor_marseille_tribunal.jpg", "audioTemplate": "./assets/audio/ep01_elena_01_{lang}.mp3" },
+      "rivalEvent": {
+        "fr": "Nadia efface un relevé bancaire depuis un café du Vieux-Port tandis que Léo refuse l'offre de Karim.",
+        "en": "Nadia scrubs a bank ledger from a Vieux-Port café while Léo refuses Karim's offer.",
+        "es": "Nadia borra un registro bancario mientras Léo rechaza la oferta de Karim.",
+        "it": "Nadia cancella un estratto conto mentre Léo rifiuta l'offerta di Karim.",
+        "ar": "تمحو نادية كشفاً بنكياً بينما يرفض ليو عرض كريم."
+      },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "elena",
+          "speaker": { "fr": "{playerName}", "en": "{playerName}", "es": "{playerName}", "it": "{playerName}", "ar": "{playerName}" },
+          "text": {
+            "fr": "460 € à avancer pour les soins de maman cette semaine. Et sur les comptes offshore du port, je viens de reconnaître l'écriture financière de ma sœur Nadia.",
+            "en": "€460 due for Mom's hospital care this week. And on the harbor's offshore ledgers, I just recognized my own sister Nadia's financial footprint.",
+            "es": "460 € para los cuidados de mamá esta semana. Y en las cuentas offshore del puerto acabo de reconocer la huella de mi hermana Nadia.",
+            "it": "460 € per le cure di mamma questa settimana. E sui conti offshore del porto ho appena riconosciuto la mano di mia sorella Nadia.",
+            "ar": "460 يورو لعلاج أمي هذا الأسبوع. وفي حسابات الميناء السرية تعرّفت للتو على بصمة شقيقتي نادية."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "elena_call_leo",
+          "label": { "fr": "Contacter Léo pour sécuriser les preuves du port (+180 € indemnité, -18% Énergie)", "en": "Team up with Léo to secure harbor evidence (+€180 stipend, -18% Energy)", "es": "Unirte a Léo para asegurar las pruebas (+180 €, -18% Energía)", "it": "Allearti con Léo per mettere al sicuro le prove (+180 €, -18% Energia)", "ar": "التعاون مع ليو لتأمين أدلة الميناء (+180 €، -18% طاقة)" },
+          "effects": { "money": 180, "energy": -18, "worldBalance": 6, "setFlags": { "alliedLeo": true } },
+          "nextScene": "elena_valenti_pressure"
+        },
+        {
+          "id": "elena_buy_malik_data",
+          "label": { "fr": "Payer le hacker Malik pour tracer la société écran de Naples (-45 €, +6 Équilibre)", "en": "Pay hacker Malik to trace the Naples shell company (-€45, +6 Balance)", "es": "Pagar al hacker Malik para rastrear la empresa de Nápoles (-45 €)", "it": "Pagare l'hacker Malik per tracciare la società di Napoli (-45 €)", "ar": "دفع مبلغ للهاكر مالك لتتبع الشركة الوهمية في نابولي (-45 €)" },
+          "requires": { "minMoney": 45 },
+          "effects": { "money": -45, "energy": -10, "worldBalance": 6, "setFlags": { "tracedNaples": true } },
+          "nextScene": "elena_valenti_pressure"
+        },
+        {
+          "id": "elena_visit_mother",
+          "label": { "fr": "Passer voir maman à la clinique et souffler (-20 €, +20% Énergie)", "en": "Visit Mom at the clinic and catch your breath (-€20, +20% Energy)", "es": "Visitar a mamá en la clínica y recuperar fuerzas (-20 €, +20% Energía)", "it": "Andare da mamma in clinica e riprendere fiato (-20 €, +20% Energia)", "ar": "زيارة أمي في العيادة واستعادة بعض الطاقة (-20 €، +20% طاقة)" },
+          "requires": { "minMoney": 20 },
+          "effects": { "money": -20, "energy": 20, "worldBalance": 2 },
+          "nextScene": "elena_valenti_pressure"
+        }
+      ]
+    },
+    "elena_valenti_pressure": {
+      "chapter": { "fr": "Scène 2 · Pression au Sommet", "en": "Scene 2 · Pressure from Above", "es": "Escena 2 · Presión Judicial", "it": "Scena 2 · Pressioni al Vertice", "ar": "المشهد 2 · ضغط من القمة" },
+      "location": { "fr": "Marseille — Bureau du Juge Valenti", "en": "Marseille — Judge Valenti's Chambers", "es": "Marsella — Despacho del Juez Valenti", "it": "Marsiglia — Ufficio del Giudice Valenti", "ar": "مرسيليا — مكتب القاضي فالينتي" },
+      "title": { "fr": "Le marché du Juge Valenti", "en": "Judge Valenti's bargain", "es": "El trato del Juez Valenti", "it": "Il patto del Giudice Valenti", "ar": "صفقة القاضي فالينتي" },
+      "media": { "referenceTag": "@elena + TRIBUNAL", "image": "./assets/decors/decor_marseille_bureau_juge.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "valenti",
+          "speaker": { "fr": "Juge Valenti (Corrompu)", "en": "Judge Valenti (Corrupt)", "es": "Juez Valenti (Corrupto)", "it": "Giudice Valenti (Corrotto)", "ar": "القاضي فالينتي (فاسد)" },
+          "text": {
+            "fr": "Classez le dossier des conteneurs, {playerName}. Votre clinique recevra 350 € d'aide discrète et le nom de votre sœur disparaîtra du procès-verbal.",
+            "en": "Drop the container file, {playerName}. Your mother's clinic gets €350 discreetly, and your sister's name vanishes from the record.",
+            "es": "Archiva el caso de los contenedores, {playerName}. La clínica de tu madre recibirá 350 € y el nombre de tu hermana desaparecerá.",
+            "it": "Archivia il fascicolo dei container, {playerName}. La clinica di tua madre riceverà 350 € e il nome di tua sorella sparirà.",
+            "ar": "أغلقي ملف الحاويات يا {playerName}. ستتلقى عيادة والدتك 350 يورو وسيختفي اسم شقيقتك من المحضر."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "elena_leak_clara",
+          "label": { "fr": "Refuser et livrer le dossier Valenti à la journaliste Clara (+220 € mission officielle, -20% Énergie)", "en": "Refuse and hand Valenti's file to journalist Clara (+€220 official grant, -20% Energy)", "es": "Rechazar y entregar el dossier a Clara (+220 €, -20% Energía)", "it": "Rifiutare e consegnare il fascicolo a Clara (+220 €, -20% Energia)", "ar": "الرفض وتسليم ملف فالينتي للصحفية كلارا (+220 €، -20% طاقة)" },
+          "effects": { "money": 220, "energy": -20, "worldBalance": 9, "setFlags": { "exposedValenti": true, "helpedClara": true } },
+          "nextScene": "elena_mother_bills"
+        },
+        {
+          "id": "elena_protect_nadia",
+          "label": { "fr": "Accepter le délai pour sauver maman et protéger Nadia (+350 €, -10% Énergie)", "en": "Accept the delay to pay for Mom and shield Nadia (+€350, -10% Energy)", "es": "Aceptar para pagar a mamá y proteger a Nadia (+350 €, -10% Energía)", "it": "Accettare per curare mamma e proteggere Nadia (+350 €, -10% Energia)", "ar": "القبول لعلاج أمي وحماية نادية (+350 €، -10% طاقة)" },
+          "effects": { "money": 350, "energy": -10, "worldBalance": -8, "setFlags": { "shieldedNadia": true } },
+          "nextScene": "elena_mother_bills"
+        }
+      ]
+    },
+    "elena_mother_bills": {
+      "chapter": { "fr": "Scène 3 · Les Soins", "en": "Scene 3 · Medical Care", "es": "Escena 3 · Los Cuidados", "it": "Scena 3 · Le Cure", "ar": "المشهد 3 · العلاج" },
+      "location": { "fr": "Marseille — Clinique Nord", "en": "Marseille — North Clinic", "es": "Marsella — Clínica Norte", "it": "Marsiglia — Clinica Nord", "ar": "مرسيليا — العيادة الشمالية" },
+      "title": { "fr": "Entre la loi et sa mère", "en": "Between the law and her mother", "es": "Entre la ley y su madre", "it": "Tra la legge e sua madre", "ar": "بين القانون ووالدتها" },
+      "media": { "referenceTag": "@elena + CLINIQUE", "image": "./assets/decors/decor_hopital_chambre.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "mother",
+          "speaker": { "fr": "Samira (La Mère)", "en": "Samira (Mother)", "es": "Samira (La Madre)", "it": "Samira (La Madre)", "ar": "سميرة (الأم)" },
+          "text": {
+            "fr": "Ne te détruis pas pour moi, {playerName}… Et essaie de ramener ta sœur avant que Naples ne l'engloutisse.",
+            "en": "Don't destroy yourself for me, {playerName}… And try to bring your sister back before Naples swallows her whole.",
+            "es": "No te destruyas por mí, {playerName}… E intenta traer de vuelta a tu hermana antes de que Nápoles la absorba.",
+            "it": "Non distruggerti per me, {playerName}… E prova a riportare indietro tua sorella prima che Napoli la inghiotta.",
+            "ar": "لا تدمّري نفسك لأجلي يا {playerName}… وحاولي إنقاذ شقيقتك قبل أن تبتلعها نابولي."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "elena_pay_clinic",
+          "label": { "fr": "Régler les soins de maman et le loyer (460 €)", "en": "Pay Mom's clinic bills and rent (€460)", "es": "Pagar la clínica de mamá y el alquiler (460 €)", "it": "Pagare la clinica di mamma e l'affitto (460 €)", "ar": "دفع تكاليف علاج أمي والإيجار (460 €)" },
+          "requires": { "minMoney": 460 },
+          "effects": { "payBills": true, "worldBalance": 4, "energy": 12, "setFlags": { "savedMother": true } },
+          "nextScene": "ep01_ending"
+        },
+        {
+          "id": "elena_installment",
+          "label": { "fr": "Demander un échelonnement et partir en mission à Naples (-10% Énergie)", "en": "Request an installment plan and depart for Naples (-10% Energy)", "es": "Pedir pago aplazado y viajar a Nápoles (-10% Energía)", "it": "Chiedere una rateizzazione e partire per Napoli (-10% Energia)", "ar": "طلب تقسيط الفاتورة والسفر إلى نابولي (-10% طاقة)" },
+          "effects": { "energy": -10, "worldBalance": 1 },
+          "nextScene": "ep01_ending"
+        }
+      ]
+    },
+
+    "karim_intro": {
+      "chapter": { "fr": "Scène 1 · Le Face-à-Face", "en": "Scene 1 · The Standoff", "es": "Escena 1 · El Cara a Cara", "it": "Scena 1 · Il Faccia a Faccia", "ar": "المشهد 1 · المواجهة" },
+      "location": { "fr": "Marseille — Rue populaire", "en": "Marseille — Working-class street", "es": "Marsella — Calle popular", "it": "Marsiglia — Strada popolare", "ar": "مرسيليا — شارع شعبي" },
+      "title": { "fr": "L'ombre entre deux lampadaires", "en": "Shadow between two streetlamps", "es": "La sombra entre dos farolas", "it": "L'ombra tra due lampioni", "ar": "الظل بين مصباحين" },
+      "media": { "referenceTag": "@leo + @karim + @marseille", "image": "./assets/images/marseille.webp" },
+      "rivalEvent": {
+        "fr": "Elena recoupe les comptes du port pendant que Nadia cherche un homme de terrain fiable.",
+        "en": "Elena audits harbor accounts while Nadia looks for a reliable street operator.",
+        "es": "Elena audita las cuentas del puerto mientras Nadia busca un operador fiable.",
+        "it": "Elena controlla i conti del porto mentre Nadia cerca un uomo fidato sul campo.",
+        "ar": "تراجع إيلينا حسابات الميناء بينما تبحث نادية عن رجل ميدان موثوق."
+      },
+      "subtitles": [
+        {
+          "start": 3.5, "end": 8.0, "speakerId": "karim",
+          "audioTemplate": "./assets/audio/ep01_s1_karim_{lang}.mp3",
+          "speaker": { "fr": "{playerName}", "en": "{playerName}", "es": "{playerName}", "it": "{playerName}", "ar": "{playerName}" },
+          "text": {
+            "fr": "« L'usine est fermée. Ce soir on règle nos dettes, viens avec moi. »",
+            "en": "\"The factory is shut. Tonight we settle our debts — come with me.\"",
+            "es": "«La fábrica está cerrada. Esta noche saldamos nuestras deudas, ven conmigo.»",
+            "it": "«La fabbrica è chiusa. Stasera saldiamo i nostri debiti, vieni con me.»",
+            "ar": "«المصنع مغلق. الليلة نسدّد ديوننا، تعال معي.»"
+          }
+        },
+        {
+          "start": 8.0, "end": 12.0, "speakerId": "leo",
+          "audioTemplate": "./assets/audio/ep01_s1_leo_{lang}.mp3",
+          "speaker": { "fr": "{rivalName}", "en": "{rivalName}", "es": "{rivalName}", "it": "{rivalName}", "ar": "{rivalName}" },
+          "text": {
+            "fr": "« Pas comme ça, {playerName}. Je ne rentre pas là-dedans. »",
+            "en": "\"Not like this, {playerName}. I'm not getting into that.\"",
+            "es": "«Así no, {playerName}. Yo no me meto en eso.»",
+            "it": "«Non così, {playerName}. Non mi metto in mezzo a questa storia.»",
+            "ar": "«ليس بهذه الطريقة يا {playerName}. لن أدخل في هذا.»"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "karim_take_drop",
+          "label": { "fr": "Prendre la livraison clandestine avec Malik (+260 €, -20% Énergie)", "en": "Take the illicit drop with Malik (+€260, -20% Energy)", "es": "Aceptar la entrega clandestina con Malik (+260 €, -20% Energía)", "it": "Accettare la consegna clandestina con Malik (+260 €, -20% Energia)", "ar": "استلام الشحنة السرية مع مالك (+260 €، -20% طاقة)" },
+          "effects": { "money": 260, "energy": -20, "worldBalance": -5, "setFlags": { "usedMalik": true } },
+          "nextScene": "karim_nadia_pact"
+        },
+        {
+          "id": "karim_eat_observe",
+          "label": { "fr": "Manger à l'épicerie et repérer les caméras de police (-15 €, +20% Énergie)", "en": "Grab food at the corner shop and scout cameras (-€15, +20% Energy)", "es": "Comer algo y localizar cámaras (-15 €, +20% Energía)", "it": "Mangiare al negozio e individuare le telecamere (-15 €, +20% Energia)", "ar": "الأكل في البقالة ورصد كاميرات الشرطة (-15 €، +20% طاقة)" },
+          "requires": { "minMoney": 15 },
+          "effects": { "money": -15, "energy": 20, "worldBalance": -1 },
+          "nextScene": "karim_nadia_pact"
+        }
+      ]
+    },
+    "karim_nadia_pact": {
+      "chapter": { "fr": "Scène 2 · L'Alliance", "en": "Scene 2 · The Alliance", "es": "Escena 2 · La Alianza", "it": "Scena 2 · L'Alleanza", "ar": "المشهد 2 · التحالف" },
+      "location": { "fr": "Marseille — Quai du Port, Nuit", "en": "Marseille — Harbor Pier, Night", "es": "Marsella — Muelle del Puerto, Noche", "it": "Marsiglia — Molo del Porto, Notte", "ar": "مرسيليا — رصيف الميناء، ليلاً" },
+      "title": { "fr": "Nadia et le billet pour Naples", "en": "Nadia and the ticket to Naples", "es": "Nadia y el billete a Nápoles", "it": "Nadia e il biglietto per Napoli", "ar": "نادية والتذكرة إلى نابولي" },
+      "media": { "referenceTag": "@karim + PORT", "image": "./assets/decors/decor_marseille_entrepot_nuit.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "nadia",
+          "speaker": { "fr": "Nadia (Stratège)", "en": "Nadia (Strategist)", "es": "Nadia (Estratega)", "it": "Nadia (Stratega)", "ar": "نادية (استراتيجية)" },
+          "text": {
+            "fr": "Don Salvatore cherche un homme de terrain à Naples. Je nettoie les fonds, tu sécurises les conteneurs. On prend la ligne entière ?",
+            "en": "Don Salvatore needs a street operator in Naples. I clean the money, you secure the containers. Do we take the whole route?",
+            "es": "Don Salvatore busca un hombre de terreno en Nápoles. Yo blanqueo los fondos y tú aseguras los contenedores.",
+            "it": "Don Salvatore cerca un uomo sul campo a Napoli. Io pulisco i fondi, tu gestisci i container. Prendiamo tutta la rotta?",
+            "ar": "دون سالفاتوري يبحث عن رجل ميدان في نابولي. أنا أغسل الأموال وأنت تؤمّن الحاويات. هل نسيطر على الخط بالكامل؟"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "karim_seize_route",
+          "label": { "fr": "S'allier à Nadia sur toute la ligne Marseille–Naples (+340 €, -25% Énergie)", "en": "Partner with Nadia on the Marseille–Naples route (+€340, -25% Energy)", "es": "Aliarte con Nadia en la ruta Marsella–Nápoles (+340 €, -25% Energía)", "it": "Allearti con Nadia sulla rotta Marsiglia–Napoli (+340 €, -25% Energia)", "ar": "التحالف مع نادية على خط مرسيليا–نابولي (+340 €، -25% طاقة)" },
+          "effects": { "money": 340, "energy": -25, "worldBalance": -9, "setFlags": { "alliedNadia": true, "seizedRoute": true } },
+          "nextScene": "karim_bills_reckoning"
+        },
+        {
+          "id": "karim_take_cut",
+          "label": { "fr": "Prendre une commission rapide et rester indépendant (+210 €, -12% Énergie)", "en": "Take a quick cut and stay independent (+€210, -12% Energy)", "es": "Tomar una comisión rápida y seguir independiente (+210 €, -12% Energía)", "it": "Prendere la commissione e restare indipendente (+210 €, -12% Energia)", "ar": "أخذ عمولة سريعة والبقاء مستقلاً (+210 €، -12% طاقة)" },
+          "effects": { "money": 210, "energy": -12, "worldBalance": -4 },
+          "nextScene": "karim_bills_reckoning"
+        }
+      ]
+    },
+    "karim_bills_reckoning": {
+      "chapter": { "fr": "Scène 3 · Départ à l'Aube", "en": "Scene 3 · Dawn Departure", "es": "Escena 3 · Salida al Alba", "it": "Scena 3 · Partenza all'Alba", "ar": "المشهد 3 · المغادرة فجراً" },
+      "location": { "fr": "Marseille — Rue Populaire, Nuit", "en": "Marseille — Working-Class Street, Night", "es": "Marsella — Calle Popular, Noche", "it": "Marsiglia — Via Popolare, Notte", "ar": "مرسيليا — الشارع الشعبي، ليلاً" },
+      "title": { "fr": "Liquider les dettes ou disparaître", "en": "Clear the debts or vanish", "es": "Saldar deudas o desaparecer", "it": "Saldare i debiti o sparire", "ar": "تسديد الديون أو الاختفاء" },
+      "media": { "referenceTag": "@karim + APPART", "image": "./assets/decors/decor_marseille_appart_karim.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "landlord",
+          "speaker": { "fr": "M. Rossi (Propriétaire)", "en": "Mr. Rossi (Landlord)", "es": "Sr. Rossi (Propietario)", "it": "Sig. Rossi (Proprietario)", "ar": "السيد روسي (المالك)" },
+          "text": {
+            "fr": "{playerName}, 420 € de loyer en retard. Si tu pars sans payer, je donne ton nom aux flics qui rôdent dans la rue.",
+            "en": "{playerName}, €420 overdue. Leave without paying and I hand your name to the cops patrolling the block.",
+            "es": "{playerName}, 420 € atrasados. Si te vas sin pagar, doy tu nombre a la policía.",
+            "it": "{playerName}, 420 € di arretrati. Se sparisci senza pagare, faccio il tuo nome alla polizia.",
+            "ar": "{playerName}، عليك 420 يورو متأخرة. إن غادرت دون دفع فسأعطي اسمك للشرطة."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "karim_pay_bills",
+          "label": { "fr": "Payer 420 € en liquide pour rester invisible", "en": "Pay €420 in cash to stay clean", "es": "Pagar 420 € en efectivo para no dejar rastro", "it": "Pagare 420 € in contanti per sparire pulito", "ar": "دفع 420 € نقداً للبقاء خفياً" },
+          "requires": { "minMoney": 420 },
+          "effects": { "payBills": true, "energy": 10 },
+          "nextScene": "ep01_ending"
+        },
+        {
+          "id": "karim_keep_cash",
+          "label": { "fr": "Garder tout le liquide et embarquer pour Naples (-10% Énergie)", "en": "Keep all cash and board the Naples boat (-10% Energy)", "es": "Guardar el efectivo y embarcar a Nápoles (-10% Energía)", "it": "Tenere i contanti e imbarcarsi per Napoli (-10% Energia)", "ar": "الاحتفاظ بالمال والإبحار نحو نابولي (-10% طاقة)" },
+          "effects": { "energy": -10, "worldBalance": -4 },
+          "nextScene": "ep01_ending"
+        }
+      ]
+    },
+
+    "nadia_intro": {
+      "chapter": { "fr": "Scène 1 · Argent Sale, Sang Propre", "en": "Scene 1 · Dirty Money, Clean Blood", "es": "Escena 1 · Dinero Sucio", "it": "Scena 1 · Denaro Sporco", "ar": "المشهد 1 · مال قذر وعائلة فقيرة" },
+      "location": { "fr": "Marseille — Quais du Vieux-Port", "en": "Marseille — Vieux-Port Quays", "es": "Marsella — Muelles del Puerto Viejo", "it": "Marsiglia — Banchina del Porto Vecchio", "ar": "مرسيليا — أرصفة الميناء القديم" },
+      "title": { "fr": "Blanchir pour sauver sa famille", "en": "Laundering to save her family", "es": "Blanquear para salvar a su familia", "it": "Riciclare per salvare la famiglia", "ar": "غسل الأموال لإنقاذ العائلة" },
+      "media": { "referenceTag": "@nadia + PORT", "image": "./assets/decors/decor_marseille_port.jpg", "audioTemplate": "./assets/audio/ep01_nadia_01_{lang}.mp3" },
+      "rivalEvent": {
+        "fr": "Votre sœur Elena vient de demander l'audit des sociétés écrans du port.",
+        "en": "Your sister Elena just ordered an audit of the harbor shell companies.",
+        "es": "Tu hermana Elena acaba de ordenar una auditoría de las empresas del puerto.",
+        "it": "Tua sorella Elena ha appena chiesto l'audit delle società del porto.",
+        "ar": "شقيقتك إيلينا أمرت للتو بتدقيق حسابات الشركات الوهمية في الميناء."
+      },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "nadia",
+          "speaker": { "fr": "{playerName}", "en": "{playerName}", "es": "{playerName}", "it": "{playerName}", "ar": "{playerName}" },
+          "text": {
+            "fr": "Elena croit que la justice va payer les 460 € de clinique de maman. Moi, j'ai trois sociétés écrans prêtes et le hacker Malik en ligne pour faire passer les fonds de Naples.",
+            "en": "Elena thinks justice will pay Mom's €460 clinic bill. I have three shell companies ready and hacker Malik online to route Naples money.",
+            "es": "Elena cree que la justicia pagará los 460 € de mamá. Yo tengo tres empresas pantalla listas con Malik.",
+            "it": "Elena crede che la giustizia pagherà i 460 € di mamma. Io ho tre società pronte con l'hacker Malik.",
+            "ar": "تظن إيلينا أن العدالة ستدفع 460 يورو لعلاج أمي. لديّ ثلاث شركات وهمية والهاكر مالك جاهز لتمرير أموال نابولي."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "nadia_hire_karim",
+          "label": { "fr": "Recruter Karim pour sécuriser le transfert physique (+250 €, -18% Énergie)", "en": "Recruit Karim to guard the physical transfer (+€250, -18% Energy)", "es": "Reclutar a Karim para proteger el traslado (+250 €, -18% Energía)", "it": "Reclutare Karim per proteggere il trasferimento (+250 €, -18% Energia)", "ar": "تجنيد كريم لتأمين نقل الأموال (+250 €، -18% طاقة)" },
+          "effects": { "money": 250, "energy": -18, "worldBalance": -6, "setFlags": { "alliedKarim": true } },
+          "nextScene": "nadia_malik_leak"
+        },
+        {
+          "id": "nadia_bribe_valenti",
+          "label": { "fr": "Acheter la protection du Juge Valenti pour bloquer Elena (+180 €, -10% Énergie)", "en": "Bribe Judge Valenti to stall Elena's audit (+€180, -10% Energy)", "es": "Sobornar al Juez Valenti para frenar a Elena (+180 €, -10% Energía)", "it": "Corrompere il Giudice Valenti per frenare Elena (+180 €, -10% Energia)", "ar": "رشوة القاضي فالينتي لتعطيل تحقيق إيلينا (+180 €، -10% طاقة)" },
+          "effects": { "money": 180, "energy": -10, "worldBalance": -7, "setFlags": { "boughtValenti": true } },
+          "nextScene": "nadia_malik_leak"
+        }
+      ]
+    },
+    "nadia_malik_leak": {
+      "chapter": { "fr": "Scène 2 · Double Jeu", "en": "Scene 2 · Double Game", "es": "Escena 2 · Doble Juego", "it": "Scena 2 · Doppio Gioco", "ar": "المشهد 2 · لعبة مزدوجة" },
+      "location": { "fr": "Marseille — Ruelle de l'Épicerie, Nuit", "en": "Marseille — Grocery Alley, Night", "es": "Marsella — Callejón de la Tienda, Noche", "it": "Marsiglia — Vicolo del Negozio, Notte", "ar": "مرسيليا — زقاق البقالة، ليلاً" },
+      "title": { "fr": "Malik joue sur deux tableaux", "en": "Malik plays both sides", "es": "Malik juega a dos bandas", "it": "Malik fa il doppio gioco", "ar": "مالك يلعب على الحبلين" },
+      "media": { "referenceTag": "@nadia + SERVEURS", "image": "./assets/decors/decor_marseille_serveurs.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "malik",
+          "speaker": { "fr": "Malik (Hacker)", "en": "Malik (Hacker)", "es": "Malik (Hacker)", "it": "Malik (Hacker)", "ar": "مالك (هاكر)" },
+          "text": {
+            "fr": "{playerName}, la journaliste Clara a mis la main sur un de tes virements ! Je peux brouiller sa piste vers Naples pour 240 € de commission ou détourner le soupçon sur un autre clan.",
+            "en": "{playerName}, journalist Clara grabbed one of your transfers! I can scramble her trail to Naples or pin it on a rival clan.",
+            "es": "{playerName}, la periodista Clara interceptó un giro tuyo. Puedo borrar el rastro hacia Nápoles o culpar a otro clan.",
+            "it": "{playerName}, la giornalista Clara ha intercettato un bonifico! Posso cancellare la traccia o incolpare un clan rivale.",
+            "ar": "{playerName}، الصحفية كلارا حصلت على أحد تحويلاتك! يمكنني محو الأثر نحو نابولي أو إلصاق التهمة بعائلة منافسة."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "nadia_frame_rival",
+          "label": { "fr": "Piéger le clan rival et encaisser le bonus de Don Salvatore (+310 €, -20% Énergie)", "en": "Frame the rival clan and claim Don Salvatore's bonus (+€310, -20% Energy)", "es": "Inculpar al clan rival y cobrar el bono de Don Salvatore (+310 €, -20% Energía)", "it": "Incastrare il clan rivale e incassare il bonus (+310 €, -20% Energia)", "ar": "توريط العصابة المنافسة وقبض مكافأة دون سالفاتوري (+310 €، -20% طاقة)" },
+          "effects": { "money": 310, "energy": -20, "worldBalance": -8, "setFlags": { "seizedRoute": true } },
+          "nextScene": "nadia_family_choice"
+        },
+        {
+          "id": "nadia_wipe_clean",
+          "label": { "fr": "Effacer proprement le serveur sans compromettre Elena (+160 €, -10% Énergie)", "en": "Wipe the server cleanly without endangering Elena (+€160, -10% Energy)", "es": "Borrar el servidor limpiamente sin poner en riesgo a Elena (+160 €, -10% Energía)", "it": "Pulire il server senza mettere nei guai Elena (+160 €, -10% Energia)", "ar": "مسح الخادم بنظافة دون تعريض إيلينا للخطر (+160 €، -10% طاقة)" },
+          "effects": { "money": 160, "energy": -10, "worldBalance": -2 },
+          "nextScene": "nadia_family_choice"
+        }
+      ]
+    },
+    "nadia_family_choice": {
+      "chapter": { "fr": "Scène 3 · L'Enveloppe Anonyme", "en": "Scene 3 · The Anonymous Envelope", "es": "Escena 3 · El Sobre Anónimo", "it": "Scena 3 · La Busta Anonima", "ar": "المشهد 3 · الظرف المجهول" },
+      "location": { "fr": "Marseille — Clinique Nord", "en": "Marseille — North Clinic", "es": "Marsella — Clínica Norte", "it": "Marsiglia — Clinica Nord", "ar": "مرسيليا — العيادة الشمالية" },
+      "title": { "fr": "Payer les soins dans l'ombre", "en": "Paying for care from the shadows", "es": "Pagar los cuidados en la sombra", "it": "Pagare le cure nell'ombra", "ar": "دفع العلاج من خلف الستار" },
+      "media": { "referenceTag": "@nadia + CLINIQUE", "image": "./assets/decors/decor_hopital_couloir_nuit.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "nadia",
+          "speaker": { "fr": "{playerName}", "en": "{playerName}", "es": "{playerName}", "it": "{playerName}", "ar": "{playerName}" },
+          "text": {
+            "fr": "Don Salvatore m'attend à Naples demain matin. Je règle les 460 € de maman anonymement ou je garde le capital pour prendre la tête des comptes ?",
+            "en": "Don Salvatore expects me in Naples tomorrow morning. Do I settle Mom's €460 anonymously or keep the capital to run the books?",
+            "es": "Don Salvatore me espera en Nápoles mañana. ¿Pago los 460 € de mamá anónimamente o guardo el capital?",
+            "it": "Don Salvatore mi aspetta a Napoli domani. Pago i 460 € di mamma in anonimo o tengo il capitale?",
+            "ar": "ينتظرني دون سالفاتوري في نابولي صباح الغد. هل أدفع 460 يورو لأمي بسرية أم أحتفظ برأس المال؟"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "nadia_pay_clinic",
+          "label": { "fr": "Payer anonymement les 460 € de soins de maman", "en": "Anonymously pay Mom's €460 clinic bill", "es": "Pagar anónimamente los 460 € de mamá", "it": "Pagare in anonimo i 460 € per mamma", "ar": "دفع 460 € لعلاج أمي بشكل سري" },
+          "requires": { "minMoney": 460 },
+          "effects": { "payBills": true, "energy": 12, "worldBalance": 2, "setFlags": { "savedMother": true } },
+          "nextScene": "ep01_ending"
+        },
+        {
+          "id": "nadia_invest_naples",
+          "label": { "fr": "Garder tout le capital pour l'opération de Naples (-10% Énergie)", "en": "Keep all capital for the Naples operation (-10% Energy)", "es": "Guardar el capital para Nápoles (-10% Energía)", "it": "Tenere il capitale per l'operazione di Napoli (-10% Energia)", "ar": "الاحتفاظ برأس المال لعملية نابولي (-10% طاقة)" },
+          "effects": { "energy": -10, "worldBalance": -5 },
+          "nextScene": "ep01_ending"
+        }
+      ]
+    },
+
+    "ep01_ending": {
+      "isEnding": true,
+      "nextEpisodeId": "ep02-naples",
+      "chapter": { "fr": "Fin de l'Épisode 1", "en": "End of Episode 1", "es": "Fin del Episodio 1", "it": "Fine dell'Episodio 1", "ar": "نهاية الحلقة 1" },
+      "location": { "fr": "Marseille — Rue au Crépuscule", "en": "Marseille — Street at Dusk", "es": "Marsella — Calle al Anochecer", "it": "Marsiglia — Strada al Crepuscolo", "ar": "مرسيليا — الشارع عند الغسق" },
+      "title": { "fr": "Cap sur Naples", "en": "Next Stop: Naples", "es": "Rumbo a Nápoles", "it": "Rotta verso Napoli", "ar": "الوجهة التالية: نابولي" },
+      "media": { "referenceTag": "@marseille + PANORAMA", "image": "./assets/decors/decor_marseille_panorama_nuit.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "narrator",
+          "speaker": { "fr": "Narrateur", "en": "Narrator", "es": "Narrador", "it": "Narratore", "ar": "الراوي" },
+          "text": {
+            "fr": "Marseille a basculé. Vos choix ont déjà remodelé le Futur du pays et ouvert la route vers l'Épisode 2 : Naples.",
+            "en": "Marseille has shifted. Your choices already reshaped the country's Future and unlocked Episode 2: Naples.",
+            "es": "Marsella ha cambiado. Tus decisiones ya moldearon el Futuro del país y abrieron el Episodio 2: Nápoles.",
+            "it": "Marsiglia è cambiata. Le tue scelte hanno già riscritto il Futuro del paese e aperto l'Episodio 2: Napoli.",
+            "ar": "تغيّرت مرسيليا. قراراتك أعادت بالفعل رسم مستقبل البلاد وفتحت الطريق نحو الحلقة 2: نابولي."
+          }
+        }
+      ],
+      "choices": []
+    }
+  }
+}

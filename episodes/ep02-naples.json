@@ -1,0 +1,298 @@
+{
+  "id": "ep02-naples",
+  "number": 2,
+  "title": {
+    "fr": "Épisode 2 : Routes Maritimes (Naples)",
+    "en": "Episode 2: Maritime Routes (Naples)",
+    "es": "Episodio 2: Rutas Marítimas (Nápoles)",
+    "it": "Episodio 2: Rotte Marittime (Napoli)",
+    "ar": "الحلقة 2: الطرق البحرية (نابولي)"
+  },
+  "scenes": {
+    "leo_naples_intro": {
+      "chapter": { "fr": "Scène 1 · Baie de Naples", "en": "Scene 1 · Bay of Naples", "es": "Escena 1 · Bahía de Nápoles", "it": "Scena 1 · Golfo di Napoli", "ar": "المشهد 1 · خليج نابولي" },
+      "location": { "fr": "Naples — Terminal Conteneurs", "en": "Naples — Container Terminal", "es": "Nápoles — Terminal de Contenedores", "it": "Napoli — Terminal Container", "ar": "نابولي — محطة الحاويات" },
+      "title": { "fr": "Le cargo parti de Marseille", "en": "The cargo ship from Marseille", "es": "El carguero llegado de Marsella", "it": "La nave cargo da Marsiglia", "ar": "سفينة الشحن القادمة من مرسيليا" },
+      "media": { "referenceTag": "NAPLES · PORT", "image": "./assets/decors/decor_naples.jpg" },
+      "rivalEvent": {
+        "fr": "Karim et Nadia négocient directement sur le quai 4 avec les hommes de Don Salvatore.",
+        "en": "Karim and Nadia negotiate directly on Pier 4 with Don Salvatore's men.",
+        "es": "Karim y Nadia negocian en el muelle 4 con los hombres de Don Salvatore.",
+        "it": "Karim e Nadia trattano al molo 4 con gli uomini di Don Salvatore.",
+        "ar": "يتفاوض كريم ونادية على الرصيف 4 مع رجال دون سالفاتوري."
+      },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "clara",
+          "speaker": { "fr": "Clara (Journaliste)", "en": "Clara (Journalist)", "es": "Clara (Periodista)", "it": "Clara (Giornalista)", "ar": "كلارا (صحفية)" },
+          "text": {
+            "fr": "{playerName}, le cargo marseillais accoste sous le Vésuve. Don Salvatore a payé les douanes, mais Elena attend ton signal pour lancer le mandat européen.",
+            "en": "{playerName}, the Marseille ship is docking beneath Vesuvius. Don Salvatore bribed customs, yet Elena awaits your signal for the European warrant.",
+            "es": "{playerName}, el barco de Marsella atraca bajo el Vesubio. Don Salvatore compró la aduana, pero Elena espera tu señal.",
+            "it": "{playerName}, la nave da Marsiglia attracca sotto il Vesuvio. Don Salvatore ha corrotto la dogana, ma Elena aspetta il tuo segnale.",
+            "ar": "{playerName}، السفينة القادمة من مرسيليا ترسو تحت جبل فيزوف. دون سالفاتوري رشا الجمارك، لكن إيلينا تنتظر إشارتك لإصدار المذكرة الأوروبية."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "nap_leo_raid",
+          "label": { "fr": "Lancer la saisie immédiate avec Elena (+220 €, -25% Énergie)", "en": "Launch the immediate raid with Elena (+€220, -25% Energy)", "es": "Lanzar la redada inmediata con Elena (+220 €, -25% Energía)", "it": "Lanciare il blitz immediato con Elena (+220 €, -25% Energia)", "ar": "شنّ المداهمة الفورية مع إيلينا (+220 €، -25% طاقة)" },
+          "effects": { "money": 220, "energy": -25, "worldBalance": 9, "setFlags": { "naplesRaid": true } },
+          "nextScene": "naples_climax_good"
+        },
+        {
+          "id": "nap_leo_track_malik",
+          "label": { "fr": "Laisser décharger et suivre Malik jusqu'au coffre de Tokyo (+150 €, -15% Énergie)", "en": "Let it unload and trail Malik to the Tokyo ledger (+€150, -15% Energy)", "es": "Seguir a Malik hasta la pista de Tokio (+150 €, -15% Energía)", "it": "Seguire Malik fino alla pista di Tokyo (+150 €, -15% Energia)", "ar": "تتبّع مالك حتى الوصول إلى خيوط طوكيو (+150 €، -15% طاقة)" },
+          "effects": { "money": 150, "energy": -15, "worldBalance": 5, "setFlags": { "tokyoLead": true } },
+          "nextScene": "naples_climax_good"
+        }
+      ]
+    },
+    "elena_naples_intro": {
+      "chapter": { "fr": "Scène 1 · Commission Européenne", "en": "Scene 1 · European Commission", "es": "Escena 1 · Comisión Europea", "it": "Scena 1 · Commissione Europea", "ar": "المشهد 1 · اللجنة الأوروبية" },
+      "location": { "fr": "Naples — Palais de Justice", "en": "Naples — Courthouse", "es": "Nápoles — Palacio de Justicia", "it": "Napoli — Palazzo di Giustizia", "ar": "نابولي — قصر العدل" },
+      "title": { "fr": "Face à sa sœur dans la baie", "en": "Facing her sister across the bay", "es": "Frente a su hermana en la bahía", "it": "Di fronte a sua sorella nel golfo", "ar": "مواجهة شقيقتها في الخليج" },
+      "media": { "referenceTag": "NAPLES · JUSTICE", "image": "./assets/decors/decor_naples_tribunal.jpg" },
+      "rivalEvent": {
+        "fr": "Nadia vient d'ouvrir une ligne de crédit offshore au nom de Don Salvatore.",
+        "en": "Nadia just opened an offshore credit line under Don Salvatore's network.",
+        "es": "Nadia acaba de abrir una línea offshore para Don Salvatore.",
+        "it": "Nadia ha appena aperto una linea offshore per Don Salvatore.",
+        "ar": "فتحت نادية للتو خط ائتمان سري لشبكة دون سالفاتوري."
+      },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "elena",
+          "speaker": { "fr": "{playerName}", "en": "{playerName}", "es": "{playerName}", "it": "{playerName}", "ar": "{playerName}" },
+          "text": {
+            "fr": "Les comptes gelés à Marseille mènent tous au port de Naples. Si je signe le gel international, je fais tomber Don Salvatore… mais j'inculpe aussi ma sœur Nadia.",
+            "en": "The Marseille accounts all lead to Naples harbor. Signing the international freeze brings down Don Salvatore… and indicts my sister Nadia.",
+            "es": "Las cuentas de Marsella llevan todas al puerto de Nápoles. Si firmo, cae Don Salvatore… pero también mi hermana Nadia.",
+            "it": "I conti di Marsiglia portano tutti al porto di Napoli. Se firmo cade Don Salvatore… ma incrimino mia sorella Nadia.",
+            "ar": "كل حسابات مرسيليا تقود إلى ميناء نابولي. إن وقّعت التجميد الدولي فسيسقط دون سالفاتوري… لكنني سأُدين شقيقتي نادية أيضاً."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "nap_elena_freeze_all",
+          "label": { "fr": "Signer le gel total sans exception (+200 €, -20% Énergie)", "en": "Sign the total asset freeze with no exceptions (+€200, -20% Energy)", "es": "Firmar el bloqueo total sin excepciones (+200 €, -20% Energía)", "it": "Firmare il congelamento totale senza eccezioni (+200 €, -20% Energia)", "ar": "توقيع التجميد الشامل دون استثناءات (+200 €، -20% طاقة)" },
+          "effects": { "money": 200, "energy": -20, "worldBalance": 10, "setFlags": { "naplesRaid": true } },
+          "nextScene": "naples_climax_good"
+        },
+        {
+          "id": "nap_elena_warn_nadia",
+          "label": { "fr": "Frapper Don Salvatore mais prévenir discrètement Nadia (+140 €, -15% Énergie)", "en": "Strike Don Salvatore while quietly warning Nadia (+€140, -15% Energy)", "es": "Golpear a Don Salvatore avisando en secreto a Nadia (+140 €, -15% Energía)", "it": "Colpire Don Salvatore avvisando in segreto Nadia (+140 €, -15% Energia)", "ar": "ملاحقة دون سالفاتوري مع تحذير نادية سراً (+140 €، -15% طاقة)" },
+          "effects": { "money": 140, "energy": -15, "worldBalance": 3 },
+          "nextScene": "naples_climax_good"
+        }
+      ]
+    },
+    "naples_climax_good": {
+      "chapter": { "fr": "Scène 2 · Le Verdict des Quais", "en": "Scene 2 · Verdict on the Docks", "es": "Escena 2 · Veredicto en los Muelles", "it": "Scena 2 · Verdetto sui Moli", "ar": "المشهد 2 · حسم الأرصفة" },
+      "location": { "fr": "Naples — Quai 4, Nuit", "en": "Naples — Pier 4, Night", "es": "Nápoles — Muelle 4, Noche", "it": "Napoli — Molo 4, Notte", "ar": "نابولي — الرصيف 4، ليلاً" },
+      "title": { "fr": "L'ombre de Don Salvatore", "en": "Don Salvatore's shadow", "es": "La sombra de Don Salvatore", "it": "L'ombra di Don Salvatore", "ar": "ظل دون سالفاتوري" },
+      "media": { "referenceTag": "NAPLES · CLIMAX", "image": "./assets/decors/decor_naples_quai_nuit.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "salvatore",
+          "speaker": { "fr": "Don Salvatore (Parrain)", "en": "Don Salvatore (Boss)", "es": "Don Salvatore (Padrino)", "it": "Don Salvatore (Padrino)", "ar": "دون سالفاتوري (العرّاب)" },
+          "text": {
+            "fr": "Vous croyez avoir arrêté la mer avec un mandat ? Les vrais virements sont déjà partis vers Tokyo et la Mer Rouge.",
+            "en": "You think a warrant stops the tide? The real money already sailed for Tokyo and the Red Sea.",
+            "es": "¿Crees que una orden detiene el mar? El verdadero dinero ya salió hacia Tokio y el Mar Rojo.",
+            "it": "Credi che un mandato fermi il mare? I veri soldi sono già partiti per Tokyo e il Mar Rosso.",
+            "ar": "أتظنون أن مذكرة توقف البحر؟ الأموال الحقيقية أبحرت بالفعل نحو طوكيو والبحر الأحمر."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "nap_good_finish",
+          "label": { "fr": "Publier les preuves internationales avec Clara (+120 €, +5 Équilibre)", "en": "Publish international evidence with Clara (+€120, +5 Balance)", "es": "Publicar las pruebas internacionales con Clara (+120 €)", "it": "Pubblicare le prove internazionali con Clara (+120 €)", "ar": "نشر الأدلة الدولية مع كلارا (+120 €)" },
+          "effects": { "money": 120, "worldBalance": 5 },
+          "nextScene": "naples_secret_flip"
+        },
+        {
+          "id": "nap_good_seal",
+          "label": { "fr": "Garder le dossier secret pour piéger Tokyo (+80 €, +3 Équilibre)", "en": "Keep the file sealed to trap Tokyo (+€80, +3 Balance)", "es": "Mantener el archivo secreto para atrapar Tokio (+80 €)", "it": "Tenere il fascicolo segreto per incastrare Tokyo (+80 €)", "ar": "إبقاء الملف سرياً للإيقاع بطوكيو (+80 €)" },
+          "effects": { "money": 80, "worldBalance": 3, "setFlags": { "tokyoLead": true } },
+          "nextScene": "naples_secret_flip"
+        }
+      ]
+    },
+
+    "karim_naples_intro": {
+      "chapter": { "fr": "Scène 1 · Le Parrain", "en": "Scene 1 · The Syndicate Boss", "es": "Escena 1 · El Padrino", "it": "Scena 1 · Il Padrino", "ar": "المشهد 1 · العرّاب" },
+      "location": { "fr": "Naples — Villa sur la Baie", "en": "Naples — Bayfront Villa", "es": "Nápoles — Villa sobre la Bahía", "it": "Napoli — Villa sul Golfo", "ar": "نابولي — فيلا مطلة على الخليج" },
+      "title": { "fr": "Audience chez Don Salvatore", "en": "Audience with Don Salvatore", "es": "Audiencia con Don Salvatore", "it": "Udienza da Don Salvatore", "ar": "لقاء دون سالفاتوري" },
+      "media": { "referenceTag": "NAPLES · VILLA", "image": "./assets/decors/decor_naples_villa.jpg" },
+      "rivalEvent": {
+        "fr": "Léo et Elena coordonnent une brigade franco-italienne sur le terminal nord.",
+        "en": "Léo and Elena coordinate a Franco-Italian task force at the north terminal.",
+        "es": "Léo y Elena coordinan un operativo franco-italiano en la terminal norte.",
+        "it": "Léo ed Elena coordinano una squadra italo-francese al terminal nord.",
+        "ar": "ينسّق ليو وإيلينا فرقة فرنسية إيطالية في المحطة الشمالية."
+      },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "salvatore",
+          "speaker": { "fr": "Don Salvatore (Parrain)", "en": "Don Salvatore (Boss)", "es": "Don Salvatore (Padrino)", "it": "Don Salvatore (Padrino)", "ar": "دون سالفاتوري (العرّاب)" },
+          "text": {
+            "fr": "Bienvenue à Naples, {playerName}. Si tu fais sortir trois conteneurs ce soir malgré les flics de Marseille, tu deviens mon lieutenant sur toute la Méditerranée.",
+            "en": "Welcome to Naples, {playerName}. Move three containers tonight past the Marseille cops, and you become my lieutenant across the Mediterranean.",
+            "es": "Bienvenido a Nápoles, {playerName}. Saca tres contenedores esta noche y serás mi lugarteniente en el Mediterráneo.",
+            "it": "Benvenuto a Napoli, {playerName}. Fai uscire tre container stasera e diventi il mio luogotenente nel Mediterraneo.",
+            "ar": "مرحباً بك في نابولي يا {playerName}. أخرج ثلاث حاويات الليلة رغم شرطة مرسيليا وستصبح ذراعي اليمنى في المتوسط."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "nap_karim_pact",
+          "label": { "fr": "Sceller le pacte avec Don Salvatore (+380 €, -25% Énergie)", "en": "Seal the pact with Don Salvatore (+€380, -25% Energy)", "es": "Sellar el pacto con Don Salvatore (+380 €, -25% Energía)", "it": "Siglare il patto con Don Salvatore (+380 €, -25% Energia)", "ar": "توقيع الحلف مع دون سالفاتوري (+380 €، -25% طاقة)" },
+          "effects": { "money": 380, "energy": -25, "worldBalance": -10, "setFlags": { "salvatorePact": true } },
+          "nextScene": "naples_climax_evil"
+        },
+        {
+          "id": "nap_karim_double",
+          "label": { "fr": "Détourner un conteneur avec Malik pour bâtir ton propre clan (+450 €, -30% Énergie)", "en": "Hijack a container with Malik to start your own crew (+€450, -30% Energy)", "es": "Desviar un contenedor con Malik para tu propio clan (+450 €, -30% Energía)", "it": "Dirottare un container con Malik per il tuo clan (+450 €, -30% Energia)", "ar": "تحويل حاوية مع مالك لبناء شبكتك الخاصة (+450 €، -30% طاقة)" },
+          "effects": { "money": 450, "energy": -30, "worldBalance": -12, "setFlags": { "salvatorePact": true } },
+          "nextScene": "naples_climax_evil"
+        }
+      ]
+    },
+    "nadia_naples_intro": {
+      "chapter": { "fr": "Scène 1 · Architecture Offshore", "en": "Scene 1 · Offshore Architecture", "es": "Escena 1 · Arquitectura Offshore", "it": "Scena 1 · Architettura Offshore", "ar": "المشهد 1 · الهندسة المالية" },
+      "location": { "fr": "Naples — Quai Privé du Port", "en": "Naples — Private Harbor Pier", "es": "Nápoles — Muelle Privado del Puerto", "it": "Napoli — Molo Privato del Porto", "ar": "نابولي — الرصيف الخاص بالميناء" },
+      "title": { "fr": "Le trône financier de Don Salvatore", "en": "Don Salvatore's financial throne", "es": "El trono financiero de Don Salvatore", "it": "Il trono finanziario di Don Salvatore", "ar": "العرش المالي لدون سالفاتوري" },
+      "media": { "referenceTag": "NAPLES · FINANCE", "image": "./assets/decors/decor_naples_villa_terrasse.jpg" },
+      "rivalEvent": {
+        "fr": "Votre sœur Elena signe des réquisitions bancaires à deux kilomètres d'ici.",
+        "en": "Your sister Elena is signing bank subpoenas two kilometers away.",
+        "es": "Tu hermana Elena firma requerimientos bancarios a dos kilómetros de aquí.",
+        "it": "Tua sorella Elena firma sequestri bancari a due chilometri da qui.",
+        "ar": "شقيقتك إيلينا توقّع أوامر تجميد بنكية على بُعد كيلومترين فقط."
+      },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "salvatore",
+          "speaker": { "fr": "Don Salvatore (Parrain)", "en": "Don Salvatore (Boss)", "es": "Don Salvatore (Padrino)", "it": "Don Salvatore (Padrino)", "ar": "دون سالفاتوري (العرّاب)" },
+          "text": {
+            "fr": "Ta sœur magistrate nous coûte cher, {playerName}. Transfère 12 millions vers Tokyo via Malik ce soir et ta famille ne manquera plus jamais de rien.",
+            "en": "Your magistrate sister is costing us dearly, {playerName}. Route 12 million to Tokyo through Malik tonight and your family will never want again.",
+            "es": "Tu hermana magistrada nos cuesta caro, {playerName}. Mueve 12 millones a Tokio con Malik esta noche y tu familia será rica.",
+            "it": "Tua sorella magistrata ci costa cara, {playerName}. Sposta 12 milioni a Tokyo con Malik stasera e la tua famiglia sarà al sicuro.",
+            "ar": "شقيقتك القاضية تكلفنا الكثير يا {playerName}. حوّلي 12 مليوناً إلى طوكيو عبر مالك الليلة ولن تحتاج عائلتك شيئاً بعد اليوم."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "nap_nadia_route",
+          "label": { "fr": "Valider le circuit Naples–Tokyo et prendre 5 % (+420 €, -20% Énergie)", "en": "Approve the Naples–Tokyo route and take 5% (+€420, -20% Energy)", "es": "Aprobar la ruta Nápoles–Tokio y cobrar el 5% (+420 €, -20% Energía)", "it": "Approvare la rotta Napoli–Tokyo e prendere il 5% (+420 €, -20% Energia)", "ar": "اعتماد مسار نابولي–طوكيو وأخذ 5% عمولة (+420 €، -20% طاقة)" },
+          "effects": { "money": 420, "energy": -20, "worldBalance": -10, "setFlags": { "salvatorePact": true } },
+          "nextScene": "naples_climax_evil"
+        },
+        {
+          "id": "nap_nadia_protect_elena",
+          "label": { "fr": "Exiger l'immunité absolue pour Elena avant tout transfert (+280 €, -15% Énergie)", "en": "Demand total immunity for Elena before transferring (+€280, -15% Energy)", "es": "Exigir inmunidad total para Elena antes de transferir (+280 €, -15% Energía)", "it": "Esigere immunità totale per Elena prima del bonifico (+280 €, -15% Energia)", "ar": "اشتراط حماية كاملة لإيلينا قبل أي تحويل (+280 €، -15% طاقة)" },
+          "effects": { "money": 280, "energy": -15, "worldBalance": -4, "setFlags": { "salvatorePact": true } },
+          "nextScene": "naples_climax_evil"
+        }
+      ]
+    },
+    "naples_climax_evil": {
+      "chapter": { "fr": "Scène 2 · Alerte sur les Quais", "en": "Scene 2 · Dockside Alert", "es": "Escena 2 · Alerta en los Muelles", "it": "Scena 2 · Allarme sui Moli", "ar": "المشهد 2 · إنذار في الأرصفة" },
+      "location": { "fr": "Naples — Terminal Sud", "en": "Naples — South Terminal", "es": "Nápoles — Terminal Sur", "it": "Napoli — Terminal Sud", "ar": "نابولي — المحطة الجنوبية" },
+      "title": { "fr": "Le double jeu de Malik", "en": "Malik's double game", "es": "El doble juego de Malik", "it": "Il doppio gioco di Malik", "ar": "اللعبة المزدوجة لمالك" },
+      "media": { "referenceTag": "NAPLES · CLIMAX", "image": "./assets/decors/decor_naples_hangar_nuit.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "malik",
+          "speaker": { "fr": "Malik (Hacker)", "en": "Malik (Hacker)", "es": "Malik (Hacker)", "it": "Malik (Hacker)", "ar": "مالك (هاكر)" },
+          "text": {
+            "fr": "Les sirènes arrivent ! J'ai brouillé les radars douaniers pour 90 secondes. On s'envole vers Tokyo ou on rachète le silence du Juge Valenti ?",
+            "en": "Sirens incoming! I jammed customs radar for 90 seconds. Do we fly to Tokyo or buy Judge Valenti's silence?",
+            "es": "¡Vienen las sirenas! Bloqueé el radar 90 segundos. ¿Volamos a Tokio o compramos al Juez Valenti?",
+            "it": "Arrivano le sirene! Ho oscurato i radar per 90 secondi. Voliamo a Tokyo o compriamo il Giudice Valenti?",
+            "ar": "صفارات الشرطة تقترب! عطّلت رادار الجمارك لـ 90 ثانية. هل نطير إلى طوكيو أم نشتري صمت القاضي فالينتي؟"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "nap_evil_tokyo",
+          "label": { "fr": "Verrouiller les serveurs et ouvrir la route de Tokyo (+180 €, -6 Équilibre)", "en": "Lock the servers and open the Tokyo route (+€180, -6 Balance)", "es": "Bloquear servidores y abrir la ruta de Tokio (+180 €)", "it": "Bloccare i server e aprire la rotta di Tokyo (+180 €)", "ar": "تأمين الخوادم وفتح طريق طوكيو (+180 €)" },
+          "effects": { "money": 180, "worldBalance": -6 },
+          "nextScene": "naples_secret_flip"
+        },
+        {
+          "id": "nap_evil_valenti",
+          "label": { "fr": "Payer le Juge Valenti pour enterrer le mandat (-100 €, -4 Équilibre)", "en": "Pay Judge Valenti to bury the warrant (-€100, -4 Balance)", "es": "Pagar al Juez Valenti para enterrar la orden (-100 €)", "it": "Pagare il Giudice Valenti per seppellire il mandato (-100 €)", "ar": "دفع رشوة للقاضي فالينتي لدفن المذكرة (-100 €)" },
+          "requires": { "minMoney": 100 },
+          "effects": { "money": -100, "worldBalance": -4 },
+          "nextScene": "naples_secret_flip"
+        }
+      ]
+    },
+
+    "naples_secret_flip": {
+      "chapter": { "fr": "Scène 3 · Bascule Secrète", "en": "Scene 3 · Secret Flip", "es": "Escena 3 · Giro Secreto", "it": "Scena 3 · Svolta Segreta", "ar": "المشهد 3 · التحول السري" },
+      "location": { "fr": "Naples — Quai Désert, 04h00", "en": "Naples — Empty Pier, 04:00", "es": "Nápoles — Muelle Desierto, 04:00", "it": "Napoli — Molo Deserto, 04:00", "ar": "نابولي — رصيف خالٍ، الرابعة فجراً" },
+      "title": { "fr": "Infiltrer le camp adverse ?", "en": "Infiltrate the rival camp?", "es": "¿Infiltrarse en el bando rival?", "it": "Infiltrarsi nel campo rivale?", "ar": "هل تخترق المعسكر الخصم؟" },
+      "media": { "referenceTag": "NAPLES · AGENT DOUBLE", "image": "./assets/decors/decor_naples_ruelle_secrete.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "malik",
+          "speaker": { "fr": "Malik (Double-Jeu)", "en": "Malik (Double Agent)", "es": "Malik (Doble Juego)", "it": "Malik (Doppio Gioco)", "ar": "مالك (عميل مزدوج)" },
+          "text": {
+            "fr": "{playerName}, une opportunité unique s'ouvre avant la Mer Rouge : rester fidèle à ton camp, ou devenir Agent Double pour infiltrer le camp adverse jusqu'à Tokyo.",
+            "en": "{playerName}, one unique window opens before the Red Sea: stay loyal to your faction, or go Double Agent to infiltrate the rival side all the way to Tokyo.",
+            "es": "{playerName}, una oportunidad única antes del Mar Rojo: seguir fiel a tu bando o convertirte en Agente Doble hasta Tokio.",
+            "it": "{playerName}, un'occasione unica prima del Mar Rosso: restare fedele o diventare Doppio Gioco fino a Tokyo.",
+            "ar": "{playerName}، فرصة وحيدة قبل البحر الأحمر: البقاء وفياً لمعسكرك أو التحول إلى عميل مزدوج لاختراق الخصم حتى طوكيو."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "nap_stay_loyal",
+          "label": { "fr": "Rester fidèle à son camp et assumer sa ligne", "en": "Stay loyal to your faction and hold the line", "es": "Seguir fiel a tu bando y mantener tu línea", "it": "Restare fedele alla propria fazione", "ar": "البقاء وفياً لمعسكرك ومواجهة المصير" },
+          "effects": { "energy": 5 },
+          "nextScene": "ep02_ending"
+        },
+        {
+          "id": "nap_become_double_agent",
+          "label": { "fr": "Devenir Agent Double (infiltrer le camp adverse · Badge HUD dédié)", "en": "Become a Double Agent (infiltrate rival camp · Dedicated HUD badge)", "es": "Convertirse en Agente Doble (infiltrar al rival · Insignia HUD)", "it": "Diventare Doppio Gioco (infiltrare il rivale · Badge HUD)", "ar": "التحول إلى عميل مزدوج (اختراق الخصم · شارة خاصة)" },
+          "effects": { "money": 120, "setFlags": { "doubleAgent": true } },
+          "nextScene": "ep02_ending"
+        }
+      ]
+    },
+
+    "ep02_ending": {
+      "isEnding": true,
+      "nextEpisodeId": "crisis-redsea",
+      "chapter": { "fr": "Fin de l'Épisode 2", "en": "End of Episode 2", "es": "Fin del Episodio 2", "it": "Fine dell'Episodio 2", "ar": "نهاية الحلقة 2" },
+      "location": { "fr": "Naples — Baie au Lever du Jour", "en": "Naples — Bay at Sunrise", "es": "Nápoles — Bahía al Amanecer", "it": "Napoli — Golfo all'Alba", "ar": "نابولي — الخليج عند الشروق" },
+      "title": { "fr": "L'onde de choc atteint l'Asie", "en": "The shockwave reaches Asia", "es": "La onda expansiva llega a Asia", "it": "L'onda d'urto raggiunge l'Asia", "ar": "الموجة تصل إلى آسيا" },
+      "media": { "referenceTag": "NAPLES · FIN", "image": "./assets/decors/decor_naples_baie_aube.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "narrator",
+          "speaker": { "fr": "Narrateur", "en": "Narrator", "es": "Narrador", "it": "Narratore", "ar": "الراوي" },
+          "text": {
+            "fr": "Naples a basculé. Consultez la Carte du Monde et le Dossier Pays pour voir comment vos choix transforment déjà le Futur de Marseille, de Naples et du monde.",
+            "en": "Naples has shifted. Open the World Map and Country Dossier to see how your choices reshape the Future of Marseille, Naples, and the world.",
+            "es": "Nápoles ha cambiado. Abre el Mapa Mundial y el Dossier País para ver cómo tus actos transforman el Futuro.",
+            "it": "Napoli è cambiata. Apri la Mappa del Mondo e il Dossier Paese per vedere come le tue scelte cambiano il Futuro.",
+            "ar": "تغيّرت نابولي. افتح خريطة العالم وملف الدولة لترى كيف تعيد قراراتك تشكيل مستقبل مرسيليا ونابولي والعالم."
+          }
+        }
+      ],
+      "choices": []
+    }
+  }
+}

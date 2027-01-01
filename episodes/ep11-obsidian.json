@@ -1,0 +1,109 @@
+{
+  "id": "ep11-obsidian",
+  "season": 3,
+  "number": 2,
+  "nextEpisodeId": "ep12-newworld",
+  "title": {
+    "fr": "Saison 3 · Ép. 2 : Le Sommet d'Obsidienne",
+    "en": "Season 3 · Ep. 2: The Obsidian Summit",
+    "es": "Temporada 3 · Ep. 2: La Cumbre de Obsidiana",
+    "it": "Stagione 3 · Ep. 2: Il Vertice d'Ossidiana",
+    "ar": "الموسم 3 · الحلقة 2: قمة الأوبسيديان"
+  },
+  "scenes": {
+    "s3_ep2_summit": {
+      "chapter": { "fr": "Saison 3 · Ép. 2 · Tour d'Obsidienne", "en": "Season 3 · Ep. 2 · Obsidian Tower", "es": "Temporada 3 · Ep. 2 · Torre Obsidiana", "it": "Stagione 3 · Ep. 2 · Torre d'Ossidiana", "ar": "الموسم 3 · الحلقة 2 · برج الأوبسيديان" },
+      "location": { "fr": "Genève — Tour du Conseil d'Obsidienne", "en": "Geneva — Obsidian Council Tower", "es": "Ginebra — Torre del Consejo de Obsidiana", "it": "Ginevra — Torre del Consiglio d'Ossidiana", "ar": "جنيف — برج مجلس الأوبسيديان" },
+      "title": { "fr": "Au cœur du Conseil", "en": "Inside the heart of the Council", "es": "En el corazón del Consejo", "it": "Nel cuore del Consiglio", "ar": "في قلب المجلس" },
+      "media": { "referenceTag": "SAISON 3 · SOMMET", "image": "./assets/decors/decor_tokyo.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "david_park",
+          "speaker": { "fr": "Agent David Park (Interpol)", "en": "Agent David Park (Interpol)", "es": "Agente David Park (Interpol)", "it": "Agente David Park (Interpol)", "ar": "العميل ديفيد بارك (الإنتربول)" },
+          "text": {
+            "fr": "{playerName}, le réseau mondial est centralisé à cet étage. Derrière cette porte, {rivalName} tient les clés de tout ce que nous avons combattu depuis Marseille.",
+            "en": "{playerName}, the entire global network converges on this floor. Behind that door, {rivalName} holds the keys to everything we fought since Marseille.",
+            "es": "{playerName}, toda la red global se concentra en esta planta. Detrás de esa puerta te espera {rivalName}.",
+            "it": "{playerName}, l'intera rete mondiale converge su questo piano. Dietro quella porta ti attende {rivalName}.",
+            "ar": "{playerName}، تتركز الشبكة العالمية كلها في هذا الطابق. خلف هذا الباب يمسك {rivalName} بمفاتيح كل شيء منذ مرسيليا."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "s3_ep2_enter_alone",
+          "label": { "fr": "Entrer seul pour parler à {rivalName} d'ami à ami (+6 Équilibre)", "en": "Walk in alone to face {rivalName} as childhood friends (+6 Balance)", "es": "Entrar solo a hablar con {rivalName} (+6 Equilibrio)", "it": "Entrare da solo per parlare a {rivalName} (+6 Equilibrio)", "ar": "الدخول بمفردك لمواجهة {rivalName} كصديق طفولة (+6 توازن)" },
+          "effects": { "worldBalance": 6 },
+          "nextScene": "s3_ep2_confrontation"
+        },
+        {
+          "id": "s3_ep2_enter_armed",
+          "label": { "fr": "Forcer la salle des serveurs et prendre l'avantage (+200 €, -6 Équilibre)", "en": "Breach the server room and seize leverage (+€200, -6 Balance)", "es": "Forzar la sala de servidores (+200 €, -6 Equilibrio)", "it": "Forzare la sala server (+200 €, -6 Equilibrio)", "ar": "اقتحام غرفة الخوادم والسيطرة على الموقف (+200 €، -6 توازن)" },
+          "effects": { "money": 200, "worldBalance": -6 },
+          "nextScene": "s3_ep2_confrontation"
+        }
+      ]
+    },
+    "s3_ep2_confrontation": {
+      "chapter": { "fr": "Saison 3 · Ép. 2 · Confrontation Ultime", "en": "Season 3 · Ep. 2 · Final Confrontation", "es": "Temporada 3 · Ep. 2 · Confrontación Final", "it": "Stagione 3 · Ep. 2 · Confronto Finale", "ar": "الموسم 3 · الحلقة 2 · المواجهة الأخيرة" },
+      "location": { "fr": "Genève — Salle du Sommet d'Obsidienne", "en": "Geneva — Obsidian Summit Hall", "es": "Ginebra — Sala de la Cumbre", "it": "Ginevra — Sala del Vertice", "ar": "جنيف — قاعة قمة الأوبسيديان" },
+      "title": { "fr": "Face à face avec {rivalName}", "en": "Face to face with {rivalName}", "es": "Cara a cara con {rivalName}", "it": "Faccia a faccia con {rivalName}", "ar": "وجهاً لوجه مع {rivalName}" },
+      "media": { "referenceTag": "SAISON 3 · RIVAL", "image": "./assets/decors/decor_naples_villa.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "rival",
+          "speaker": { "fr": "{rivalName}", "en": "{rivalName}", "es": "{rivalName}", "it": "{rivalName}", "ar": "{rivalName}" },
+          "text": {
+            "fr": "Te souviens-tu de cette rue à Marseille, {playerName} ? On n'avait rien. Aujourd'hui le monde entier tient dans cette clé. Dis-moi qui tu es devenu — et ce que tu comptes faire de moi.",
+            "en": "Remember that street in Marseille, {playerName}? We had nothing. Today the whole world fits on this key. Tell me who you've become — and what you'll do with me.",
+            "es": "¿Recuerdas aquella calle en Marsella, {playerName}? No teníamos nada. Hoy el mundo entero cabe en esta llave. Dime quién eres ahora.",
+            "it": "Ricordi quella strada a Marsiglia, {playerName}? Non avevamo nulla. Oggi il mondo intero sta in questa chiave. Dimmi chi sei diventato.",
+            "ar": "هل تذكر ذلك الشارع في مرسيليا يا {playerName}؟ لم نكن نملك شيئاً. اليوم العالم كله في هذا المفتاح. أخبرني من أصبحت الآن."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "s3_ep2_spare_rival",
+          "label": { "fr": "Tendre la main à {rivalName} pour faire tomber le Conseil ensemble (+10 Équilibre)", "en": "Reach out to {rivalName} to bring down the Council together (+10 Balance)", "es": "Tender la mano a {rivalName} contra el Consejo (+10 Equilibrio)", "it": "Tendere la mano a {rivalName} contro il Consiglio (+10 Equilibrio)", "ar": "مدّ اليد لـ {rivalName} لإسقاط المجلس معاً (+10 توازن)" },
+          "effects": { "worldBalance": 10, "setFlags": { "sparedRival": true, "rivalOutcome": "redeemed" } },
+          "nextScene": "s3_ep2_ending"
+        },
+        {
+          "id": "s3_ep2_double_agent_pact",
+          "label": { "fr": "Activer le protocole fantôme (Agent Double) pour effacer le Conseil de l'intérieur", "en": "Trigger the Ghost Protocol (Double Agent) to erase the Council from within", "es": "Activar el protocolo fantasma (Agente Doble) desde dentro", "it": "Attivare il protocollo fantasma (Doppio gioco) dall'interno", "ar": "تفعيل البروتوكول الشبح (عميل مزدوج) لتدمير المجلس من الداخل" },
+          "effects": { "worldBalance": 0, "setFlags": { "doubleAgent": true, "sparedRival": true, "rivalOutcome": "ghost" } },
+          "nextScene": "s3_ep2_ending"
+        },
+        {
+          "id": "s3_ep2_crush_rival",
+          "label": { "fr": "Écarter {rivalName} et saisir seul la clé maîtresse du Conseil (+500 €, -12 Équilibre)", "en": "Push {rivalName} aside and seize the Council's master key alone (+€500, -12 Balance)", "es": "Apartar a {rivalName} y tomar la llave maestra (+500 €, -12 Equilibrio)", "it": "Eliminare {rivalName} e prendere la chiave maestra (+500 €, -12 Equilibrio)", "ar": "إزاحة {rivalName} والاستيلاء على المفتاح الرئيسي وحدك (+500 €، -12 توازن)" },
+          "effects": { "money": 500, "worldBalance": -12, "setFlags": { "crushedRival": true, "rivalOutcome": "defeated" } },
+          "nextScene": "s3_ep2_ending"
+        }
+      ]
+    },
+    "s3_ep2_ending": {
+      "isEnding": true,
+      "nextEpisodeId": "ep12-newworld",
+      "chapter": { "fr": "Fin · Saison 3 Épisode 2", "en": "End · Season 3 Episode 2", "es": "Fin · Temporada 3 Episodio 2", "it": "Fine · Stagione 3 Episodio 2", "ar": "نهاية · الموسم 3 الحلقة 2" },
+      "location": { "fr": "Genève — Terminal Maître du Conseil", "en": "Geneva — Council Master Terminal", "es": "Ginebra — Terminal Maestro", "it": "Ginevra — Terminale Maestro", "ar": "جنيف — الخادم الرئيسي للمجلس" },
+      "title": { "fr": "Le dernier choix approche", "en": "The final choice approaches", "es": "Se acerca la decisión final", "it": "Si avvicina la scelta finale", "ar": "يقترب القرار الأخير" },
+      "media": { "referenceTag": "SAISON 3 · CLÉ", "image": "./assets/decors/decor_marseille_tribunal.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "narrator",
+          "speaker": { "fr": "Narrateur", "en": "Narrator", "es": "Narrador", "it": "Narratore", "ar": "الراوي" },
+          "text": {
+            "fr": "La confrontation avec {rivalName} est scellée. La clé maîtresse du Conseil d'Obsidienne est entre les mains de {playerName}. Plus qu'une décision pour écrire le Nouveau Monde.",
+            "en": "The confrontation with {rivalName} is sealed. The Obsidian Council's master key rests in {playerName}'s hands. One final decision remains to shape the New World.",
+            "es": "El duelo con {rivalName} ha concluido. La llave maestra está en manos de {playerName} para la decisión final.",
+            "it": "Lo scontro con {rivalName} è compiuto. La chiave maestra è nelle mani di {playerName} per la scelta finale.",
+            "ar": "انتهت المواجهة مع {rivalName}. المفتاح الرئيسي لمجلس الأوبسيديان الآن بين يدي {playerName} للقرار الأخير."
+          }
+        }
+      ],
+      "choices": []
+    }
+  }
+}

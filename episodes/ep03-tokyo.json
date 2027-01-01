@@ -1,0 +1,79 @@
+{
+  "id": "ep03-tokyo",
+  "season": 1,
+  "number": 4,
+  "nextEpisodeId": "ep02-corse",
+  "title": {
+    "fr": "Épisode 4 : Flux Silencieux (Tokyo)",
+    "en": "Episode 4: Silent Flows (Tokyo)",
+    "es": "Episodio 4: Flujos Silenciosos (Tokio)",
+    "it": "Episodio 4: Flussi Silenziosi (Tokyo)",
+    "ar": "الحلقة 4: التدفقات الصامتة (طوكيو)"
+  },
+  "scenes": {
+    "tokyo_intro": {
+      "chapter": { "fr": "Scène 1 · Shinjuku sous la Pluie", "en": "Scene 1 · Shinjuku in the Rain", "es": "Escena 1 · Shinjuku bajo la Lluvia", "it": "Scena 1 · Shinjuku sotto la Pioggia", "ar": "المشهد 1 · شينجوكو تحت المطر" },
+      "location": { "fr": "Tokyo — Tour Financière, Nuit", "en": "Tokyo — Financial Tower, Night", "es": "Tokio — Torre Financiera, Noche", "it": "Tokyo — Torre Finanziaria, Notte", "ar": "طوكيو — البرج المالي، ليلاً" },
+      "title": { "fr": "Le serveur final de la Saison 1", "en": "The Season 1 final server", "es": "El servidor final de la Temporada 1", "it": "Il server finale della Stagione 1", "ar": "الخادم الأخير في الموسم الأول" },
+      "media": { "referenceTag": "TOKYO · FINAL", "image": "./assets/decors/decor_tokyo.jpg" },
+      "rivalEvent": {
+        "fr": "{rivalName} entre dans la salle des serveurs au 42e étage au même instant.",
+        "en": "{rivalName} enters the 42nd-floor server room at the exact same moment.",
+        "es": "{rivalName} entra en la sala de servidores del piso 42 al mismo tiempo.",
+        "it": "{rivalName} entra nella sala server al 42° piano nello stesso istante.",
+        "ar": "يدخل {rivalName} غرفة الخوادم في الطابق 42 في اللحظة نفسها."
+      },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "kenji_takahashi",
+          "speaker": { "fr": "Kenji Takahashi (Kurogane)", "en": "Kenji Takahashi (Kurogane)", "es": "Kenji Takahashi (Kurogane)", "it": "Kenji Takahashi (Kurogane)", "ar": "كينجي تاكاهاشي (كوروغاني)" },
+          "text": {
+            "fr": "{playerName}, les milliards blanchis de Marseille, Naples et la Mer Rouge transitent par ce terminal. Un clic publie tout devant le tribunal international, l'autre verrouille l'empire.",
+            "en": "{playerName}, the laundered billions from Marseille, Naples, and the Red Sea flow through this terminal. One click exposes everything; the other locks in the empire.",
+            "es": "{playerName}, los millones de Marsella, Nápoles y el Mar Rojo pasan por esta terminal. Un clic lo expone todo; el otro sella el imperio.",
+            "it": "{playerName}, i miliardi di Marsiglia, Napoli e Mar Rosso passano da questo terminale. Un clic espone tutto; l'altro blinda l'impero.",
+            "ar": "{playerName}، المليارات القادمة من مرسيليا ونابولي والبحر الأحمر تمر عبر هذا الخادم. نقرة تكشف كل شيء للمحكمة الدولية، والأخرى تحسم الإمبراطورية."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "tok_publish_global",
+          "label": { "fr": "Publier les registres au tribunal international (+300 €, +12 Équilibre)", "en": "Publish all ledgers to the international tribunal (+€300, +12 Balance)", "es": "Publicar los registros ante el tribunal internacional (+300 €)", "it": "Pubblicare i registri al tribunale internazionale (+300 €)", "ar": "نشر السجلات أمام المحكمة الدولية (+300 €)" },
+          "effects": { "money": 300, "worldBalance": 12 },
+          "nextScene": "ep04_ending"
+        },
+        {
+          "id": "tok_seize_empire",
+          "label": { "fr": "Prendre les clés chiffrées et contrôler le réseau mondial (+500 €, -12 Équilibre)", "en": "Seize the encryption keys and rule the global network (+€500, -12 Balance)", "es": "Tomar las claves cifradas y controlar la red global (+500 €)", "it": "Prendere le chiavi cifrate e guidare la rete globale (+500 €)", "ar": "الاستيلاء على المفاتيح المشفرة والسيطرة على الشبكة (+500 €)" },
+          "effects": { "money": 500, "worldBalance": -12 },
+          "nextScene": "ep04_ending"
+        }
+      ]
+    },
+    "ep04_ending": {
+      "isEnding": true,
+      "isSeasonFinale": true,
+      "seasonNumber": 1,
+      "nextEpisodeId": "ep02-corse",
+      "chapter": { "fr": "Bilan de la Saison 1", "en": "Season 1 Finale", "es": "Balance Temporada 1", "it": "Bilancio Stagione 1", "ar": "ختام الموسم الأول" },
+      "location": { "fr": "Tokyo — Aube sur la Ville", "en": "Tokyo — Dawn over the City", "es": "Tokio — Amanecer", "it": "Tokyo — Alba sulla Città", "ar": "طوكيو — الفجر فوق المدينة" },
+      "title": { "fr": "L'Équilibre du Monde — Fin de la Saison 1", "en": "The Balance of the World — End of Season 1", "es": "El Equilibrio del Mundo — Fin Temporada 1", "it": "L'Equilibrio del Mondo — Fine Stagione 1", "ar": "توازن العالم — نهاية الموسم الأول" },
+      "media": { "referenceTag": "SAISON 1 · BILAN", "image": "./assets/decors/decor_tokyo_aube.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "narrator",
+          "speaker": { "fr": "Narrateur", "en": "Narrator", "es": "Narrador", "it": "Narratore", "ar": "الراوي" },
+          "text": {
+            "fr": "De Marseille à Naples, de la Mer Rouge à Tokyo, vos décisions ont redessiné le destin de quatre pays. Ouvrez la Carte du Monde pour découvrir le Bilan final de la Saison 1.",
+            "en": "From Marseille to Naples, from the Red Sea to Tokyo, your choices reshaped four nations. Open the World Map for the final Season 1 report.",
+            "es": "De Marsella a Nápoles, del Mar Rojo a Tokio, tus actos cambiaron cuatro países. Abre el Mapa Mundial para el balance final.",
+            "it": "Da Marsiglia a Napoli, dal Mar Rosso a Tokyo, le tue scelte hanno cambiato quattro paesi. Apri la Mappa per il bilancio finale.",
+            "ar": "من مرسيليا إلى نابولي، ومن البحر الأحمر إلى طوكيو، أعادت قراراتك رسم مصير أربع دول. افتح خريطة العالم لعرض الحصيلة النهائية للموسم الأول."
+          }
+        }
+      ],
+      "choices": []
+    }
+  }
+}

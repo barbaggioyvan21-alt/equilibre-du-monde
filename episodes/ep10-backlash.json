@@ -1,0 +1,110 @@
+{
+  "id": "ep10-backlash",
+  "season": 3,
+  "number": 1,
+  "nextEpisodeId": "ep11-obsidian",
+  "title": {
+    "fr": "Saison 3 · Ép. 1 : Le Retour de Flamme",
+    "en": "Season 3 · Ep. 1: The Backlash",
+    "es": "Temporada 3 · Ep. 1: El Contragolpe",
+    "it": "Stagione 3 · Ep. 1: Il Ritorno di Fiamma",
+    "ar": "الموسم 3 · الحلقة 1: ارتداد النار"
+  },
+  "scenes": {
+    "s3_ep1_return": {
+      "chapter": { "fr": "Saison 3 · Ép. 1 · Retour de Flamme", "en": "Season 3 · Ep. 1 · The Backlash", "es": "Temporada 3 · Ep. 1 · Contragolpe", "it": "Stagione 3 · Ep. 1 · Ritorno di Fiamma", "ar": "الموسم 3 · الحلقة 1 · ارتداد النار" },
+      "location": { "fr": "Marseille — Nuit sous Tension", "en": "Marseille — Night on Edge", "es": "Marsella — Noche en Tensión", "it": "Marsiglia — Notte di Tensione", "ar": "مرسيليا — ليلة متوترة" },
+      "title": { "fr": "Le passé rattrape {playerName}", "en": "The past catches up with {playerName}", "es": "El pasado alcanza a {playerName}", "it": "Il passato raggiunge {playerName}", "ar": "الماضي يلاحق {playerName}" },
+      "media": { "referenceTag": "SAISON 3 · ÉP. 1", "image": "./assets/decors/decor_marseille_panorama_nuit.jpg" },
+      "rivalEvent": {
+        "fr": "Le Conseil d'Obsidienne gèle vos comptes et rappelle toutes vos dettes passées.",
+        "en": "The Obsidian Council freezes your accounts and calls in every past debt.",
+        "es": "El Consejo de Obsidiana congela tus cuentas y reclama cada deuda pasada.",
+        "it": "Il Consiglio d'Ossidiana congela i tuoi conti e richiama ogni debito passato.",
+        "ar": "يجمّد مجلس الأوبسيديان حساباتك ويستدعي كل ديونك السابقة."
+      },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "claire_delacroix",
+          "speaker": { "fr": "Claire Delacroix (Interpol)", "en": "Claire Delacroix (Interpol)", "es": "Claire Delacroix (Interpol)", "it": "Claire Delacroix (Interpol)", "ar": "كلير دولاكروا (الإنتربول)" },
+          "text": {
+            "fr": "{playerName}, toutes les conséquences de Marseille, Naples et la Toile Mondiale vous rattrapent ce soir. Vos dettes, vos épreuves, vos alliés… et surtout {partnerName}, qui vient d'envoyer un signal de détresse.",
+            "en": "{playerName}, every consequence from Marseille, Naples, and the Global Web catches up tonight. Your debts, your trials, your allies… and above all {partnerName}, who just sent a distress signal.",
+            "es": "{playerName}, todas las consecuencias desde Marsella te alcanzan esta noche: tus deudas, tus pruebas y {partnerName}, que acaba de enviar una señal de auxilio.",
+            "it": "{playerName}, tutte le conseguenze da Marsiglia ti raggiungono stanotte: debiti, prove, alleati… e soprattutto {partnerName}, che ha appena inviato un SOS.",
+            "ar": "{playerName}، كل عواقب قراراتك منذ مرسيليا ونابولي والشبكة العالمية تلاحقك الليلة: ديونك، اختباراتك، وقبل كل شيء {partnerName} الذي أرسل نداء استغاثة للتو."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "s3_ep1_rush_partner",
+          "label": { "fr": "Foncer immédiatement protéger {partnerName} (+6 Équilibre, -12% Énergie)", "en": "Rush immediately to protect {partnerName} (+6 Balance, -12% Energy)", "es": "Correr a proteger a {partnerName} (+6 Equilibrio, -12% Energía)", "it": "Correre subito a proteggere {partnerName} (+6 Equilibrio, -12% Energia)", "ar": "الاندفاع فوراً لحماية {partnerName} (+6 توازن، -12% طاقة)" },
+          "effects": { "worldBalance": 6, "energy": -12, "romanceDelta": 12, "setFlags": { "protectedPartner": true } },
+          "nextScene": "s3_ep1_partner"
+        },
+        {
+          "id": "s3_ep1_liquidate_assets",
+          "label": { "fr": "Liquider vos réserves pour acheter une escorte armée (+250 €, -5 Équilibre)", "en": "Liquidate reserves to hire an armed escort (+€250, -5 Balance)", "es": "Liquidar reservas para contratar escolta armada (+250 €, -5 Equilibrio)", "it": "Liquidare le riserve per una scorta armata (+250 €, -5 Equilibrio)", "ar": "تسييل الأصول لاستئجار حراسة مسلحة (+250 €، -5 توازن)" },
+          "effects": { "money": 250, "worldBalance": -5, "romanceDelta": 5, "setFlags": { "protectedPartner": true } },
+          "nextScene": "s3_ep1_partner"
+        }
+      ]
+    },
+    "s3_ep1_partner": {
+      "chapter": { "fr": "Saison 3 · Ép. 1 · Loyauté", "en": "Season 3 · Ep. 1 · Loyalty", "es": "Temporada 3 · Ep. 1 · Lealtad", "it": "Stagione 3 · Ep. 1 · Lealtà", "ar": "الموسم 3 · الحلقة 1 · الولاء" },
+      "location": { "fr": "Clinique Sécurisée — Couloir de Nuit", "en": "Safe Clinic — Midnight Corridor", "es": "Clínica Segura — Pasillo Nocturno", "it": "Clinica Protetta — Corridoio di Notte", "ar": "العيادة الآمنة — الممر الليلي" },
+      "title": { "fr": "Le message de {partnerName}", "en": "{partnerName}'s message", "es": "El mensaje de {partnerName}", "it": "Il messaggio di {partnerName}", "ar": "رسالة {partnerName}" },
+      "media": { "referenceTag": "SAISON 3 · PARTENAIRE", "image": "./assets/decors/decor_hopital_couloir_nuit.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "partner",
+          "speaker": { "fr": "{partnerName}", "en": "{partnerName}", "es": "{partnerName}", "it": "{partnerName}", "ar": "{partnerName}" },
+          "text": {
+            "fr": "{playerName}, je savais que tu viendrais ! Les agents du Conseil voulaient m'utiliser contre toi, mais j'ai copié les coordonnées de leur Sommet d'Obsidienne à Genève. {rivalName} t'y attend.",
+            "en": "{playerName}, I knew you would come! The Council's agents tried to use me against you, but I copied the coordinates of their Obsidian Summit in Geneva. {rivalName} is waiting for you there.",
+            "es": "{playerName}, ¡sabía que vendrías! Copié las coordenadas de la Cumbre de Obsidiana en Ginebra. {rivalName} te espera allí.",
+            "it": "{playerName}, sapevo che saresti venuto! Ho copiato le coordinate del Vertice d'Ossidiana a Ginevra. {rivalName} ti aspetta lì.",
+            "ar": "{playerName}، كنت أعلم أنك ستأتي! حاول عملاء المجلس استخدامي ضدك، لكنني نسخت إحداثيات قمة الأوبسيديان في جنيف. {rivalName} ينتظرك هناك."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "s3_ep1_promise_return",
+          "label": { "fr": "Promettre à {partnerName} d'en finir une fois pour toutes (+15% Énergie, +5 Équilibre)", "en": "Promise {partnerName} to end this once and for all (+15% Energy, +5 Balance)", "es": "Prometer a {partnerName} acabar con esto para siempre (+15% Energía, +5 Equilibrio)", "it": "Promettere a {partnerName} di chiudere i conti per sempre (+15% Energia, +5 Equilibrio)", "ar": "وعد {partnerName} بإنهاء الأمر إلى الأبد (+15% طاقة، +5 توازن)" },
+          "effects": { "energy": 15, "worldBalance": 5, "romanceDelta": 10 },
+          "nextScene": "s3_ep1_ending"
+        },
+        {
+          "id": "s3_ep1_shadow_vow",
+          "label": { "fr": "Jurer de faire payer {rivalName} et le Conseil au prix fort (+15% Énergie, -6 Équilibre)", "en": "Swear to make {rivalName} and the Council pay dearly (+15% Energy, -6 Balance)", "es": "Jurar hacer pagar caro a {rivalName} y al Consejo (+15% Energía, -6 Equilibrio)", "it": "Giurare di farla pagare cara a {rivalName} e al Consiglio (+15% Energia, -6 Equilibrio)", "ar": "القسم بجعل {rivalName} والمجلس يدفعان الثمن غالياً (+15% طاقة، -6 توازن)" },
+          "effects": { "energy": 15, "worldBalance": -6, "romanceDelta": -4 },
+          "nextScene": "s3_ep1_ending"
+        }
+      ]
+    },
+    "s3_ep1_ending": {
+      "isEnding": true,
+      "nextEpisodeId": "ep11-obsidian",
+      "chapter": { "fr": "Fin · Saison 3 Épisode 1", "en": "End · Season 3 Episode 1", "es": "Fin · Temporada 3 Episodio 1", "it": "Fine · Stagione 3 Episodio 1", "ar": "نهاية · الموسم 3 الحلقة 1" },
+      "location": { "fr": "Marseille — Départ pour Genève", "en": "Marseille — Departure for Geneva", "es": "Marsella — Rumbo a Ginebra", "it": "Marsiglia — Partenza per Ginevra", "ar": "مرسيليا — الانطلاق نحو جنيف" },
+      "title": { "fr": "Cap sur le Sommet d'Obsidienne", "en": "Heading to the Obsidian Summit", "es": "Rumbo a la Cumbre de Obsidiana", "it": "Rotta sul Vertice d'Ossidiana", "ar": "نحو قمة الأوبسيديان" },
+      "media": { "referenceTag": "SAISON 3 · GENÈVE", "image": "./assets/decors/decor_marseille_port.jpg" },
+      "subtitles": [
+        {
+          "start": 0, "end": 14, "speakerId": "narrator",
+          "speaker": { "fr": "Narrateur", "en": "Narrator", "es": "Narrador", "it": "Narratore", "ar": "الراوي" },
+          "text": {
+            "fr": "{partnerName} est en sécurité. Armé des coordonnées du Conseil, {playerName} quitte Marseille une dernière fois : au sommet de Genève attend {rivalName}.",
+            "en": "{partnerName} is safe. Armed with the Council's coordinates, {playerName} leaves Marseille one last time: at the Geneva summit waits {rivalName}.",
+            "es": "{partnerName} está a salvo. {playerName} parte hacia Ginebra, donde {rivalName} aguarda en la Cumbre de Obsidiana.",
+            "it": "{partnerName} è al sicuro. {playerName} lascia Marsiglia un'ultima volta: al vertice di Ginevra attende {rivalName}.",
+            "ar": "أصبح {partnerName} في أمان. يغادر {playerName} مرسيليا للمرة الأخيرة نحو جنيف، حيث ينتظر {rivalName} في قمة الأوبسيديان."
+          }
+        }
+      ],
+      "choices": []
+    }
+  }
+}
