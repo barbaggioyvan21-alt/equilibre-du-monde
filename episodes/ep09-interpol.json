@@ -58,11 +58,11 @@
           "start": 0, "end": 14, "speakerId": "david_park",
           "speaker": { "fr": "Agent David Park (Interpol)", "en": "Agent David Park (Interpol)", "es": "Agente David Park (Interpol)", "it": "Agente David Park (Interpol)", "ar": "العميل ديفيد بارك (الإنتربول)" },
           "text": {
-            "fr": "{playerName}, arrêtez tout ! Un dossier secret vient de tomber : {rivalName}, votre ami d'enfance de Marseille, est relié au sommet du Conseil d'Obsidienne — et leurs hommes encerclent {partnerName} en ce moment même !",
+            "fr": "{playerName}, arrêtez tout ! Un dossier secret vient de tomber : {rivalName}, votre {rivalFriend_fr} de Marseille, est {rivalLinked_fr} au sommet du Conseil d'Obsidienne — et leurs hommes encerclent {partnerName} en ce moment même !",
             "en": "{playerName}, stop everything! A classified file just broke: {rivalName}, your childhood friend from Marseille, is tied to the top of the Obsidian Council — and their men are closing in on {partnerName} right now!",
-            "es": "{playerName}, ¡detén todo! Un archivo secreto prueba que {rivalName} está ligado a la cúpula del Consejo de Obsidiana — ¡y {partnerName} corre peligro ahora mismo!",
-            "it": "{playerName}, ferma tutto! Un fascicolo segreto prova che {rivalName} è legato al vertice del Consiglio d'Ossidiana — e {partnerName} è in pericolo proprio ora!",
-            "ar": "{playerName}، أوقف كل شيء! كشف ملف سري للتو أن {rivalName} مرتبط بقمة مجلس الأوبسيديان — وأن رجالهم يحاصرون {partnerName} في هذه اللحظة!"
+            "es": "{playerName}, ¡detén todo! Un archivo secreto prueba que {rivalName} está {rivalLinked_es} a la cúpula del Consejo de Obsidiana — ¡y {partnerName} corre peligro ahora mismo!",
+            "it": "{playerName}, ferma tutto! Un fascicolo segreto prova che {rivalName} è {rivalLinked_it} al vertice del Consiglio d'Ossidiana — e {partnerName} è in pericolo proprio ora!",
+            "ar": "{playerName}، أوقف كل شيء! كشف ملف سري للتو أن {rivalName} {rivalLinked_ar} بقمة مجلس الأوبسيديان — وأن رجالهم يحاصرون {partnerName} في هذه اللحظة!"
           }
         }
       ],

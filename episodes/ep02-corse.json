@@ -189,11 +189,11 @@
           "start": 0, "end": 14, "speakerId": "narrator",
           "speaker": { "fr": "Narrateur", "en": "Narrator", "es": "Narrador", "it": "Narratore", "ar": "الراوي" },
           "text": {
-            "fr": "La Corse a parlé. Les dossiers des clans Santoni-Valli et Rocca-Nera révèlent un premier lien entre {rivalName}, votre ami d'enfance de Marseille, et le Conseil d'Obsidienne. Pendant que {partnerName} s'inquiète de votre silence, la piste mène à New York et Miami.",
+            "fr": "La Corse a parlé. Les dossiers des clans Santoni-Valli et Rocca-Nera révèlent un premier lien entre {rivalName}, votre {rivalFriend_fr} de Marseille, et le Conseil d'Obsidienne. Pendant que {partnerName} s'inquiète de votre silence, la piste mène à New York et Miami.",
             "en": "Corsica has spoken. The Santoni-Valli and Rocca-Nera files uncover a first link between {rivalName}, your childhood friend from Marseille, and the Obsidian Council. While {partnerName} worries over your silence, the trail leads to New York and Miami.",
-            "es": "Córcega ha hablado. Los expedientes revelan el primer vínculo entre {rivalName}, tu amigo de Marsella, y el Consejo de Obsidiana. Mientras {partnerName} teme por ti, la pista lleva a Nueva York y Miami.",
-            "it": "La Corsica ha parlato. I fascicoli svelano il primo legame tra {rivalName}, il tuo amico di Marsiglia, e il Consiglio d'Ossidiana. Mentre {partnerName} teme per te, la pista porta a New York e Miami.",
-            "ar": "قالت كورسيكا كلمتها. تكشف الملفات أول رابط بين {rivalName}، صديق طفولتك في مرسيليا، ومجلس الأوبسيديان. وبينما يقلق {partnerName} عليك، يقود الخيط إلى نيويورك وميامي."
+            "es": "Córcega ha hablado. Los expedientes revelan el primer vínculo entre {rivalName}, {rivalFriend_es} de Marsella, y el Consejo de Obsidiana. Mientras {partnerName} teme por ti, la pista lleva a Nueva York y Miami.",
+            "it": "La Corsica ha parlato. I fascicoli svelano il primo legame tra {rivalName}, {rivalFriend_it} di Marsiglia, e il Consiglio d'Ossidiana. Mentre {partnerName} teme per te, la pista porta a New York e Miami.",
+            "ar": "قالت كورسيكا كلمتها. تكشف الملفات أول رابط بين {rivalName}، {rivalFriend_ar} في مرسيليا، ومجلس الأوبسيديان. وبينما {partnerWorries_ar} {partnerName} عليك، يقود الخيط إلى نيويورك وميامي."
           }
         }
       ],

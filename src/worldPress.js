@@ -1,8 +1,9 @@
 // World Press ("Le Journal du Monde"), Moral Reputation Nuance, and Season 1 Finale Statistics (5 languages, 0 credits)
 import { pickText, t, escapeHtml } from './i18n.js';
-import { interpolateText } from './creator.js';
+import { interpolateText, getSaveGenders } from './creator.js';
 
 export function computeReputationNuance(save) {
+  const { playerIsF } = getSaveGenders(save);
   if (save?.flags?.doubleAgent) {
     return {
       id: 'double_agent',
@@ -12,7 +13,7 @@ export function computeReputationNuance(save) {
         en: 'Double Agent',
         es: 'Agente doble',
         it: 'Doppio gioco',
-        ar: 'عميل مزدوج'
+        ar: playerIsF ? 'عميلة مزدوجة' : 'عميل مزدوج'
       }
     };
   }
@@ -24,20 +25,38 @@ export function computeReputationNuance(save) {
     return {
       id: 'upright',
       tone: 'good',
-      label: { fr: 'Intègre', en: 'Upright', es: 'Íntegro', it: 'Integro', ar: 'نزيه' }
+      label: {
+        fr: 'Intègre',
+        en: 'Upright',
+        es: playerIsF ? 'Íntegra' : 'Íntegro',
+        it: playerIsF ? 'Integra' : 'Integro',
+        ar: playerIsF ? 'نزيهة' : 'نزيه'
+      }
     };
   }
   if (!isGood && balance <= 38) {
     return {
       id: 'ruthless',
       tone: 'evil',
-      label: { fr: 'Sans pitié', en: 'Ruthless', es: 'Despiadado', it: 'Spietato', ar: 'بلا رحمة' }
+      label: {
+        fr: 'Sans pitié',
+        en: 'Ruthless',
+        es: playerIsF ? 'Despiadada' : 'Despiadado',
+        it: playerIsF ? 'Spietata' : 'Spietato',
+        ar: 'بلا رحمة'
+      }
     };
   }
   return {
     id: 'pragmatic',
     tone: 'amber',
-    label: { fr: 'Pragmatique', en: 'Pragmatic', es: 'Pragmático', it: 'Pragmatico', ar: 'براغماتي' }
+    label: {
+      fr: 'Pragmatique',
+      en: 'Pragmatic',
+      es: playerIsF ? 'Pragmática' : 'Pragmático',
+      it: playerIsF ? 'Pragmatica' : 'Pragmatico',
+      ar: playerIsF ? 'براغماتية' : 'براغماتي'
+    }
   };
 }
 
@@ -342,6 +361,7 @@ export function renderPreviouslyOnHtml(targetSeason, save, lang) {
   const isS3 = targetSeason === 3;
   const campText = t(save?.camp === 'evil' ? 'campEvilLabel' : 'campGoodLabel', lang);
   const nuance = computeReputationNuance(save);
+  const { rivalIsF, partnerIsF } = getSaveGenders(save);
   const partnerAff = save?.romance?.affection ?? 50;
   const partnerLine =
     partnerAff >= 70
@@ -350,23 +370,23 @@ export function renderPreviouslyOnHtml(targetSeason, save, lang) {
           en: '{partnerName} remains your fiercest anchor through the storm.',
           es: '{partnerName} sigue siendo tu mayor apoyo en plena tormenta.',
           it: '{partnerName} resta la tua ancora più fedele nella tempesta.',
-          ar: 'يبقى {partnerName} سندك الأوفى رغم العاصفة.'
+          ar: `${partnerIsF ? 'تبقى' : 'يبقى'} {partnerName} سندك الأوفى رغم العاصفة.`
         }
       : {
-          fr: 'La distance pèse sur votre lien avec {partnerName}, aujourd’hui pris pour cible.',
+          fr: `La distance pèse sur votre lien avec {partnerName}, aujourd’hui ${partnerIsF ? 'prise pour cible' : 'pris pour cible'}.`,
           en: 'Distance weighs on your bond with {partnerName}, now caught in the crosshairs.',
           es: 'La distancia pesa sobre tu vínculo con {partnerName}, ahora en la mira.',
           it: 'La distanza pesa sul tuo legame con {partnerName}, ora nel mirino.',
-          ar: 'يثقل البُعد علاقتك بـ {partnerName} الذي بات الآن في دائرة الخطر.'
+          ar: `يثقل البُعد علاقتك بـ {partnerName} ${partnerIsF ? 'التي باتت' : 'الذي بات'} الآن في دائرة الخطر.`
         };
 
   const rivalLine = isS3
     ? {
-        fr: "Le dossier secret d'Interpol vient de tomber : {rivalName}, votre ami d'enfance de Marseille, est relié au sommet du Conseil d'Obsidienne.",
+        fr: `Le dossier secret d'Interpol vient de tomber : {rivalName}, votre ${rivalIsF ? "amie d'enfance" : "ami d'enfance"} de Marseille, est ${rivalIsF ? 'reliée' : 'relié'} au sommet du Conseil d'Obsidienne.`,
         en: "Interpol's classified file just broke: {rivalName}, your childhood friend from Marseille, is tied to the summit of the Obsidian Council.",
-        es: 'El archivo secreto de Interpol confirma que {rivalName}, tu amigo de Marsella, está ligado a la cúpula del Consejo de Obsidiana.',
-        it: "Il fascicolo segreto dell'Interpol prova che {rivalName}, il tuo amico di Marsiglia, è legato al vertice del Consiglio d'Ossidiana.",
-        ar: 'أثبت ملف الإنتربول السري أن {rivalName}، صديق طفولتك من مرسيليا، مرتبط بقمة مجلس الأوبسيديان.'
+        es: `El archivo secreto de Interpol confirma que {rivalName}, ${rivalIsF ? 'tu amiga' : 'tu amigo'} de Marsella, está ${rivalIsF ? 'ligada' : 'ligado'} a la cúpula del Consejo de Obsidiana.`,
+        it: `Il fascicolo segreto dell'Interpol prova che {rivalName}, ${rivalIsF ? 'la tua amica' : 'il tuo amico'} di Marsiglia, è ${rivalIsF ? 'legata' : 'legato'} al vertice del Consiglio d'Ossidiana.`,
+        ar: `أثبت ملف الإنتربول السري أن {rivalName}، ${rivalIsF ? 'صديقة طفولتك' : 'صديق طفولتك'} من مرسيليا، ${rivalIsF ? 'مرتبطة' : 'مرتبط'} بقمة مجلس الأوبسيديان.`
       }
     : {
         fr: "Depuis Marseille, Naples, la Mer Rouge et Tokyo, l'ombre de {rivalName} plane sur chaque piste financière menant au Conseil d'Obsidienne.",
@@ -379,7 +399,8 @@ export function renderPreviouslyOnHtml(targetSeason, save, lang) {
   const summaryTitle = isS3 ? t('season3Name', lang) : t('season2Name', lang);
   const voiceScript = interpolateText(
     `${t('recapEyebrow', lang)} ${pickText(rivalLine, lang)} ${pickText(partnerLine, lang)}`,
-    save
+    save,
+    lang
   );
 
   return {
@@ -398,8 +419,8 @@ export function renderPreviouslyOnHtml(targetSeason, save, lang) {
           <div class="death-stat"><span>${t('hudMoney', lang)}</span><strong>${save?.money ?? 0} €</strong></div>
         </div>
         <div class="cliffhanger-box">
-          <p>${escapeHtml(interpolateText(pickText(rivalLine, lang), save))}</p>
-          <p style="margin-top:0.45rem;opacity:0.9">${escapeHtml(interpolateText(pickText(partnerLine, lang), save))}</p>
+          <p>${escapeHtml(interpolateText(pickText(rivalLine, lang), save, lang))}</p>
+          <p style="margin-top:0.45rem;opacity:0.9">${escapeHtml(interpolateText(pickText(partnerLine, lang), save, lang))}</p>
         </div>
         <div class="death-actions">
           <button id="btn-recap-continue" class="btn-primary ${isS3 ? 'btn-season3-finale' : 'btn-season2-premium'}" type="button">${t('recapContinueBtn', lang)}</button>
@@ -413,24 +434,34 @@ export function computeTrilogyEnding(save) {
   const flags = save?.flags || {};
   const bal = save?.worldBalance ?? 50;
   const energy = save?.energy ?? 50;
+  const { playerIsF } = getSaveGenders(save);
   const criticalCollapse =
     flags.finalChoice === 'fall' ||
     (save?.alive === false) ||
     (!save?.billsPaid && (save?.money ?? 0) < 50 && energy <= 15);
 
   if (criticalCollapse) {
+    const hasDebtCrisis = !save?.billsPaid && (save?.money ?? 0) < 250;
     return {
       num: 4,
       id: 'fall',
       tone: 'evil',
       title: { fr: 'FIN 4 — LA CHUTE', en: 'ENDING 4 — THE FALL', es: 'FINAL 4 — LA CAÍDA', it: 'FINALE 4 — LA CADUTA', ar: 'النهاية 4 — السقوط' },
-      epilogue: {
-        fr: "Épuisé par les dettes et les blessures, {playerName} tombe lors du dernier assaut. L'exil ou la prison referment le chapitre, tandis que le monde continue de tourner.",
-        en: 'Exhausted by debts and scars, {playerName} falls in the final assault. Exile or prison closes the chapter while the world turns on.',
-        es: 'Agotado por las deudas y las heridas, {playerName} cae en el último asalto. El exilio o la prisión cierran el capítulo.',
-        it: "Stremato da debiti e ferite, {playerName} cade nell'ultimo assalto. Esilio o prigione chiudono il capitolo.",
-        ar: 'منهكاً بالديون والجراح، يسقط {playerName} في الهجوم الأخير. يغلق المنفى أو السجن هذا الفصل بينما يستمر العالم.'
-      }
+      epilogue: hasDebtCrisis
+        ? {
+            fr: `${playerIsF ? 'Épuisée' : 'Épuisé'} par les dettes et les blessures, {playerName} tombe lors du dernier assaut. L'exil ou la prison referment le chapitre, tandis que le monde continue de tourner.`,
+            en: 'Exhausted by debts and scars, {playerName} falls in the final assault. Exile or prison closes the chapter while the world turns on.',
+            es: `${playerIsF ? 'Agotada' : 'Agotado'} por las deudas y las heridas, {playerName} cae en el último asalto. El exilio o la prisión cierran el capítulo.`,
+            it: `${playerIsF ? 'Stremata' : 'Stremato'} da debiti e ferite, {playerName} cade nell'ultimo assalto. Esilio o prigione chiudono il capitolo.`,
+            ar: `${playerIsF ? 'منهكةً بالديون والجراح، تسقط' : 'منهكاً بالديون والجراح، يسقط'} {playerName} في الهجوم الأخير. يغلق المنفى أو السجن هذا الفصل بينما يستمر العالم.`
+          }
+        : {
+            fr: `${playerIsF ? 'Rattrapée' : 'Rattrapé'} par ses ennemis et les blessures du dernier assaut, {playerName} tombe malgré ses réserves. L'exil ou la prison referment le chapitre, tandis que le monde continue de tourner.`,
+            en: 'Overtaken by enemies and the wounds of the final assault, {playerName} falls despite their reserves. Exile or prison closes the chapter while the world turns on.',
+            es: `${playerIsF ? 'Alcanzada' : 'Alcanzado'} por sus enemigos y las heridas del último asalto, {playerName} cae pese a sus recursos. El exilio o la prisión cierran el capítulo.`,
+            it: `${playerIsF ? 'Raggiunta' : 'Raggiunto'} dai nemici e dalle ferite dell'ultimo assalto, {playerName} cade nonostante le risorse. Esilio o prigione chiudono il capitolo.`,
+            ar: `${playerIsF ? 'تلاحقها الأعداء وجراح الهجوم الأخير، فتسقط' : 'يلاحقه الأعداء وجراح الهجوم الأخير، فيسقط'} {playerName} رغم ما تبقى من مال. يغلق المنفى أو السجن هذا الفصل بينما يستمر العالم.`
+          }
     };
   }
 
@@ -444,8 +475,8 @@ export function computeTrilogyEnding(save) {
         fr: "En agent double, {playerName} a déclenché l'autodestruction du Conseil d'Obsidienne de l'intérieur avant d'effacer toutes ses traces pour refaire sa vie loin du chaos avec {partnerName}.",
         en: 'As a double agent, {playerName} triggered the Obsidian Council’s collapse from within before erasing every trace to start a new life far from the chaos with {partnerName}.',
         es: 'Como agente doble, {playerName} destruyó el Consejo de Obsidiana desde dentro y desapareció para rehacer su vida con {partnerName}.',
-        it: "Da doppiogiochista, {playerName} ha distrutto il Consiglio d'Ossidiana dall'interno ed è sparito per ricominciare con {partnerName}.",
-        ar: 'كعميل مزدوج، دمّر {playerName} مجلس الأوبسيديان من الداخل ثم اختفى ليعيد بناء حياته بعيداً عن الفوضى مع {partnerName}.'
+        it: `Da doppiogiochista, {playerName} ha distrutto il Consiglio d'Ossidiana dall'interno ed è ${playerIsF ? 'sparita' : 'sparito'} per ricominciare con {partnerName}.`,
+        ar: `${playerIsF ? 'كعميلة مزدوجة، دمّرت' : 'كعميل مزدوج، دمّر'} {playerName} مجلس الأوبسيديان من الداخل ثم ${playerIsF ? 'اختفت لتعيد بناء حياتها' : 'اختفى ليعيد بناء حياته'} بعيداً عن الفوضى مع {partnerName}.`
       }
     };
   }
@@ -461,7 +492,7 @@ export function computeTrilogyEnding(save) {
         en: '{playerName} seizes the master key and takes command of the global shadow network. Absolute power across five continents, bought at the price of total solitude.',
         es: '{playerName} toma la llave maestra y domina la red mundial. Poder absoluto, pero en soledad total.',
         it: '{playerName} prende la chiave maestra e guida la rete mondiale. Potere assoluto, ma solitudine totale.',
-        ar: 'يستولي {playerName} على المفتاح الرئيسي ويقود الشبكة العالمية. سلطة مطلقة عبر خمس قارات، لكن بثمن العزلة التامة.'
+        ar: `${playerIsF ? 'تستولي' : 'يستولي'} {playerName} على المفتاح الرئيسي و${playerIsF ? 'تقود' : 'يقود'} الشبكة العالمية. سلطة مطلقة عبر خمس قارات، لكن بثمن العزلة التامة.`
       }
     };
   }
@@ -496,20 +527,124 @@ export function renderTrilogyFinaleHtml(save, lang) {
   const name = save?.profile?.name || save?.protagonist || t('heroFallback', lang);
   const nuance = computeReputationNuance(save);
   const flags = save?.flags || {};
+  const { playerIsF, rivalIsF, partnerIsF } = getSaveGenders(save);
 
-  const rivalFate =
-    flags.rivalOutcome === 'redeemed'
-      ? { fr: '{rivalName} a choisi la rédemption et témoigne à vos côtés.', en: '{rivalName} chose redemption and testifies beside you.', es: '{rivalName} eligió la redención junto a ti.', it: '{rivalName} ha scelto la redenzione al tuo fianco.', ar: 'اختار {rivalName} التكفير عن ماضيه والشهادة إلى جانبك.' }
-      : flags.rivalOutcome === 'ghost'
-        ? { fr: '{rivalName} a disparu dans la brume après le protocole fantôme.', en: '{rivalName} vanished into the mist after the Ghost Protocol.', es: '{rivalName} desapareció tras el protocolo fantasma.', it: '{rivalName} è sparito dopo il protocollo fantasma.', ar: 'اختفى {rivalName} بعد تفعيل البروتوكول الشبح.' }
-        : { fr: '{rivalName} a payé le prix de son ambition au Sommet d’Obsidienne.', en: '{rivalName} paid the price of ambition at the Obsidian Summit.', es: '{rivalName} pagó el precio de su ambición en la Cumbre.', it: '{rivalName} ha pagato il prezzo della sua ambizione.', ar: 'دفع {rivalName} ثمن طموحه في قمة الأوبسيديان.' };
+  // Distinct, non-contradictory rival fate for EACH of the 4 endings
+  let rivalFate;
+  if (ending.num === 4) {
+    rivalFate =
+      flags.rivalOutcome === 'redeemed'
+        ? {
+            fr: `{rivalName} a tenté de vous couvrir jusqu'au bout avant d'être ${rivalIsF ? 'contrainte' : 'contraint'} à la fuite face au Conseil.`,
+            en: '{rivalName} tried to cover your retreat until the end before being forced to flee the Council.',
+            es: `{rivalName} intentó cubrir tu retirada hasta el final antes de verse ${rivalIsF ? 'obligada' : 'obligado'} a huir del Consejo.`,
+            it: '{rivalName} ha tentato di coprirti le spalle fino alla fine prima di dover fuggire dal Consiglio.',
+            ar: `${rivalIsF ? 'حاولت' : 'حاول'} {rivalName} حمايتك حتى اللحظة الأخيرة قبل أن ${rivalIsF ? 'تضطر' : 'يضطر'} للفرار من المجلس.`
+          }
+        : {
+            fr: '{rivalName} profite de votre chute pour reprendre la main sur les réseaux de Marseille à Genève.',
+            en: '{rivalName} seizes on your fall to reclaim control over the networks from Marseille to Geneva.',
+            es: '{rivalName} aprovecha tu caída para retomar el control de las redes de Marsella a Ginebra.',
+            it: '{rivalName} approfitta della tua caduta per riprendere il controllo delle reti da Marsiglia a Ginevra.',
+            ar: `${rivalIsF ? 'تستغل' : 'يستغل'} {rivalName} سقوطك لاستعادة السيطرة على الشبكات من مرسيليا إلى جنيف.`
+          };
+  } else if (ending.num === 3) {
+    rivalFate =
+      flags.rivalOutcome === 'redeemed'
+        ? {
+            fr: "{rivalName} a respecté votre pacte silencieux et a disparu de son côté après l'effondrement du Conseil.",
+            en: '{rivalName} honored your silent pact and vanished on their own after the Council’s collapse.',
+            es: '{rivalName} respetó tu pacto silencioso y desapareció por su cuenta tras la caída del Consejo.',
+            it: `{rivalName} ha rispettato il vostro patto silenzioso ed è ${rivalIsF ? 'sparita' : 'sparito'} dopo il crollo del Consiglio.`,
+            ar: `${rivalIsF ? 'احترمت' : 'احترم'} {rivalName} اتفاقكما الصامت و${rivalIsF ? 'اختفت' : 'اختفى'} بعد انهيار المجلس.`
+          }
+        : {
+            fr: "{rivalName} n'a jamais su qui avait activé l'autodestruction : votre trace s'est effacée à jamais.",
+            en: '{rivalName} never discovered who triggered the self-destruct: your trail vanished forever.',
+            es: '{rivalName} nunca supo quién activó la autodestrucción: tu rastro se borró para siempre.',
+            it: "{rivalName} non ha mai scoperto chi abbia attivato l'autodistruzione: le tue tracce sono sparite per sempre.",
+            ar: `لم ${rivalIsF ? 'تعرف' : 'يعرف'} {rivalName} أبداً من فعّل التدمير الذاتي، فقد اختفى أثرك إلى الأبد.`
+          };
+  } else if (ending.num === 2) {
+    rivalFate =
+      flags.rivalOutcome === 'redeemed'
+        ? {
+            fr: `{rivalName} refuse votre règne et coupe tout lien, vous laissant ${playerIsF ? 'seule' : 'seul'} au sommet.`,
+            en: '{rivalName} rejects your reign and severs all ties, leaving you alone at the summit.',
+            es: `{rivalName} rechaza tu reinado y rompe todo vínculo, dejándote ${playerIsF ? 'sola' : 'solo'} en la cima.`,
+            it: `{rivalName} rifiuta il tuo regno e tronca ogni legame, lasciandoti ${playerIsF ? 'sola' : 'solo'} in cima.`,
+            ar: `${rivalIsF ? 'ترفض' : 'يرفض'} {rivalName} حكمك و${rivalIsF ? 'تقطع' : 'يقطع'} كل صلة بك، لتبقى ${playerIsF ? 'وحيدة' : 'وحيداً'} على القمة.`
+          }
+        : {
+            fr: "{rivalName} s'efface devant votre empire : au sommet du Conseil, il n'y a plus d'alliés, seulement des sujets.",
+            en: '{rivalName} yields to your empire: at the top of the Council, there are no allies left, only subjects.',
+            es: '{rivalName} se inclina ante tu imperio: en la cima del Consejo ya no hay aliados, solo súbditos.',
+            it: '{rivalName} si piega al tuo impero: in cima al Consiglio non ci sono più alleati, solo sudditi.',
+            ar: `${rivalIsF ? 'تنحني' : 'ينحني'} {rivalName} أمام إمبراطوريتك: في قمة المجلس لا يبقى حلفاء، بل تابعون فقط.`
+          };
+  } else {
+    // FIN 1 — LA JUSTICE
+    rivalFate =
+      flags.rivalOutcome === 'redeemed'
+        ? {
+            fr: '{rivalName} a choisi la rédemption et témoigne à vos côtés devant le tribunal international.',
+            en: '{rivalName} chose redemption and testifies beside you before the international court.',
+            es: '{rivalName} eligió la redención y testifica a tu lado ante el tribunal internacional.',
+            it: '{rivalName} ha scelto la redenzione e testimonia al tuo fianco davanti al tribunale internazionale.',
+            ar: `${rivalIsF ? 'اختارت' : 'اختار'} {rivalName} التكفير عن ${rivalIsF ? 'ماضيها' : 'ماضيه'} والشهادة إلى جانبك أمام المحكمة الدولية.`
+          }
+        : flags.rivalOutcome === 'ghost'
+          ? {
+              fr: `{rivalName} s'est ${rivalIsF ? 'volatilisée' : 'volatilisé'} avant l'arrivée d'Interpol après le protocole fantôme.`,
+              en: '{rivalName} vanished before Interpol arrived after the Ghost Protocol.',
+              es: '{rivalName} desapareció antes de la llegada de Interpol tras el protocolo fantasma.',
+              it: `{rivalName} è ${rivalIsF ? 'sparita' : 'sparito'} prima dell'arrivo dell'Interpol dopo il protocollo fantasma.`,
+              ar: `${rivalIsF ? 'اختفت' : 'اختفى'} {rivalName} قبل وصول الإنتربول بعد تفعيل البروتوكول الشبح.`
+            }
+          : {
+              fr: '{rivalName} répond de ses actes devant la justice internationale après la chute du Conseil.',
+              en: '{rivalName} answers for their actions before international justice after the Council’s fall.',
+              es: '{rivalName} responde por sus actos ante la justicia internacional tras la caída del Consejo.',
+              it: '{rivalName} risponde delle proprie azioni davanti alla giustizia internazionale dopo la caduta del Consiglio.',
+              ar: `${rivalIsF ? 'تحاسَب' : 'يحاسَب'} {rivalName} أمام العدالة الدولية بعد سقوط المجلس.`
+            };
+  }
 
-  const partnerFate =
-    ending.num === 3
-      ? { fr: '{partnerName} commence une nouvelle vie libre loin des réseaux avec {playerName}.', en: '{partnerName} starts a new, free life far from the networks with {playerName}.', es: '{partnerName} inicia una nueva vida libre junto a {playerName}.', it: '{partnerName} inizia una nuova vita libera con {playerName}.', ar: 'يبدأ {partnerName} حياة جديدة حرة بعيداً عن الشبكات مع {playerName}.' }
-      : ending.num === 2
-        ? { fr: '{partnerName} s’éloigne de l’empire glacé que vous avez bâti.', en: '{partnerName} walks away from the cold empire you built.', es: '{partnerName} se aleja del imperio frío que construiste.', it: '{partnerName} si allontana dal freddo impero che hai costruito.', ar: 'يبتعد {partnerName} عن الإمبراطورية الباردة التي بنيتها.' }
-        : { fr: '{partnerName} est sain et sauf et garde vivant le souvenir de votre combat.', en: '{partnerName} is safe and keeps the memory of your fight alive.', es: '{partnerName} está a salvo y honra tu lucha.', it: '{partnerName} è al sicuro e custodisce la tua lotta.', ar: '{partnerName} بأمان ويحفظ ذكرى معركتك.' };
+  // Distinct, non-contradictory partner fate for EACH of the 4 endings
+  let partnerFate;
+  if (ending.num === 4) {
+    partnerFate = {
+      fr: `{partnerName} est ${partnerIsF ? 'saine et sauve' : 'sain et sauf'}, mais doit reconstruire sa vie loin de vous pendant votre exil ou votre détention.`,
+      en: '{partnerName} is safe, but must rebuild a life apart from you during your exile or imprisonment.',
+      es: '{partnerName} está a salvo, pero debe rehacer su vida lejos de ti durante tu exilio o prisión.',
+      it: '{partnerName} è al sicuro, ma deve ricostruire la propria vita lontano da te durante il tuo esilio o detenzione.',
+      ar: `{partnerName} بأمان، لكن ${partnerIsF ? 'عليها إعادة بناء حياتها' : 'عليه إعادة بناء حياته'} بعيداً عنك أثناء نفيك أو سجنك.`
+    };
+  } else if (ending.num === 3) {
+    partnerFate = {
+      fr: '{partnerName} commence une nouvelle vie libre loin des réseaux avec {playerName}.',
+      en: '{partnerName} starts a new, free life far from the networks with {playerName}.',
+      es: '{partnerName} inicia una nueva vida libre junto a {playerName}.',
+      it: '{partnerName} inizia una nuova vita libera con {playerName}.',
+      ar: `${partnerIsF ? 'تبدأ' : 'يبدأ'} {partnerName} حياة جديدة حرة بعيداً عن الشبكات مع {playerName}.`
+    };
+  } else if (ending.num === 2) {
+    partnerFate = {
+      fr: "{partnerName} s'éloigne de l'empire glacé que vous avez bâti.",
+      en: '{partnerName} walks away from the cold empire you built.',
+      es: '{partnerName} se aleja del imperio frío que construiste.',
+      it: '{partnerName} si allontana dal freddo impero che hai costruito.',
+      ar: `${partnerIsF ? 'تبتعد' : 'يبتعد'} {partnerName} عن الإمبراطورية الباردة التي بنيتها.`
+    };
+  } else {
+    partnerFate = {
+      fr: `{partnerName} est ${partnerIsF ? 'saine et sauve' : 'sain et sauf'} et reste à vos côtés pour tourner la page.`,
+      en: '{partnerName} is safe and stands beside you to turn the page.',
+      es: '{partnerName} está a salvo y permanece a tu lado para pasar página.',
+      it: '{partnerName} è al sicuro e resta al tuo fianco per voltare pagina.',
+      ar: `{partnerName} بأمان و${partnerIsF ? 'تبقى' : 'يبقى'} إلى جانبك لبدء صفحة جديدة.`
+    };
+  }
 
   const badgeText = t('endingUnlockedBadge', lang).replace('{num}', String(ending.num));
 
@@ -523,17 +658,17 @@ export function renderTrilogyFinaleHtml(save, lang) {
 
       <div class="cliffhanger-box">
         <strong>${escapeHtml(name)} — ${escapeHtml(pickText(nuance.label, lang))}</strong>
-        <p>${escapeHtml(interpolateText(pickText(ending.epilogue, lang), save))}</p>
+        <p>${escapeHtml(interpolateText(pickText(ending.epilogue, lang), save, lang))}</p>
       </div>
 
       <div class="death-stats-grid">
         <div class="death-stat">
-          <span>${escapeHtml(interpolateText(t('fateOfRival', lang), save))}</span>
-          <strong style="font-size:0.78rem;line-height:1.25">${escapeHtml(interpolateText(pickText(rivalFate, lang), save))}</strong>
+          <span>${escapeHtml(interpolateText(t('fateOfRival', lang), save, lang))}</span>
+          <strong style="font-size:0.78rem;line-height:1.25">${escapeHtml(interpolateText(pickText(rivalFate, lang), save, lang))}</strong>
         </div>
         <div class="death-stat">
-          <span>${escapeHtml(interpolateText(t('fateOfPartner', lang), save))}</span>
-          <strong style="font-size:0.78rem;line-height:1.25">${escapeHtml(interpolateText(pickText(partnerFate, lang), save))}</strong>
+          <span>${escapeHtml(interpolateText(t('fateOfPartner', lang), save, lang))}</span>
+          <strong style="font-size:0.78rem;line-height:1.25">${escapeHtml(interpolateText(pickText(partnerFate, lang), save, lang))}</strong>
         </div>
         <div class="death-stat">
           <span>${t('hudBalance', lang)}</span>

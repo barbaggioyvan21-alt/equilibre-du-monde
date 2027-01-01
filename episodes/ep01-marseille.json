@@ -121,19 +121,18 @@
           "start": 0, "end": 14, "speakerId": "landlord",
           "speaker": { "fr": "M. Rossi (Propriétaire)", "en": "Mr. Rossi (Landlord)", "es": "Sr. Rossi (Propietario)", "it": "Sig. Rossi (Proprietario)", "ar": "السيد روسي (المالك)" },
           "text": {
-            "fr": "420 € ce soir, {playerName}, sinon je change la serrure. Et j'ai vu une convocation pour Naples dans ta boîte aux lettres.",
-            "en": "€420 tonight, {playerName}, or I change the locks. And I saw a court summons for Naples in your mailbox.",
-            "es": "420 € esta noche, {playerName}, o cambio la cerradura. Además llegó una citación de Nápoles a tu buzón.",
-            "it": "420 € stasera, {playerName}, o cambio la serratura. E c'è una convocazione per Napoli nella tua cassetta.",
-            "ar": "420 يورو الليلة يا {playerName} وإلا سأغيّر القفل. وهناك استدعاء رسمي إلى نابولي في صندوق بريدك."
+            "fr": "{billsDue} € ce soir, {playerName}, sinon je change la serrure. Et j'ai vu une convocation pour Naples dans ta boîte aux lettres.",
+            "en": "€{billsDue} tonight, {playerName}, or I change the locks. And I saw a court summons for Naples in your mailbox.",
+            "es": "{billsDue} € esta noche, {playerName}, o cambio la cerradura. Además llegó una citación de Nápoles a tu buzón.",
+            "it": "{billsDue} € stasera, {playerName}, o cambio la serratura. E c'è una convocazione per Napoli nella tua cassetta.",
+            "ar": "{billsDue} يورو الليلة يا {playerName} وإلا سأغيّر القفل. وهناك استدعاء رسمي إلى نابولي في صندوق بريدك."
           }
         }
       ],
       "choices": [
         {
           "id": "leo_pay_bills",
-          "label": { "fr": "Régler le loyer et les factures (420 €)", "en": "Pay rent and bills in full (€420)", "es": "Pagar alquiler y facturas (420 €)", "it": "Pagare affitto e bollette (420 €)", "ar": "دفع الإيجار والفواتير بالكامل (420 €)" },
-          "requires": { "minMoney": 420 },
+          "label": { "fr": "Régler le loyer et les factures ({billsDue} €)", "en": "Pay rent and bills in full (€{billsDue})", "es": "Pagar alquiler y facturas ({billsDue} €)", "it": "Pagare affitto e bollette ({billsDue} €)", "ar": "دفع الإيجار والفواتير بالكامل ({billsDue} €)" },
           "effects": { "payBills": true, "worldBalance": 4, "energy": 10 },
           "nextScene": "ep01_ending"
         },
@@ -163,11 +162,11 @@
           "start": 0, "end": 14, "speakerId": "elena",
           "speaker": { "fr": "{playerName}", "en": "{playerName}", "es": "{playerName}", "it": "{playerName}", "ar": "{playerName}" },
           "text": {
-            "fr": "460 € à avancer pour les soins de maman cette semaine. Et sur les comptes offshore du port, je viens de reconnaître l'écriture financière de ma sœur Nadia.",
-            "en": "€460 due for Mom's hospital care this week. And on the harbor's offshore ledgers, I just recognized my own sister Nadia's financial footprint.",
-            "es": "460 € para los cuidados de mamá esta semana. Y en las cuentas offshore del puerto acabo de reconocer la huella de mi hermana Nadia.",
-            "it": "460 € per le cure di mamma questa settimana. E sui conti offshore del porto ho appena riconosciuto la mano di mia sorella Nadia.",
-            "ar": "460 يورو لعلاج أمي هذا الأسبوع. وفي حسابات الميناء السرية تعرّفت للتو على بصمة شقيقتي نادية."
+            "fr": "{billsDue} € à avancer pour les soins de maman cette semaine. Et sur les comptes offshore du port, je viens de reconnaître l'écriture financière de ma sœur Nadia.",
+            "en": "€{billsDue} due for Mom's hospital care this week. And on the harbor's offshore ledgers, I just recognized my own sister Nadia's financial footprint.",
+            "es": "{billsDue} € para los cuidados de mamá esta semana. Y en las cuentas offshore del puerto acabo de reconocer la huella de mi hermana Nadia.",
+            "it": "{billsDue} € per le cure di mamma questa settimana. E sui conti offshore del porto ho appena riconosciuto la mano di mia sorella Nadia.",
+            "ar": "{billsDue} يورو لعلاج أمي هذا الأسبوع. وفي حسابات الميناء السرية تعرّفت للتو على بصمة شقيقتي نادية."
           }
         }
       ],
@@ -248,8 +247,7 @@
       "choices": [
         {
           "id": "elena_pay_clinic",
-          "label": { "fr": "Régler les soins de maman et le loyer (460 €)", "en": "Pay Mom's clinic bills and rent (€460)", "es": "Pagar la clínica de mamá y el alquiler (460 €)", "it": "Pagare la clinica di mamma e l'affitto (460 €)", "ar": "دفع تكاليف علاج أمي والإيجار (460 €)" },
-          "requires": { "minMoney": 460 },
+          "label": { "fr": "Régler les soins de maman et le loyer ({billsDue} €)", "en": "Pay Mom's clinic bills and rent (€{billsDue})", "es": "Pagar la clínica de mamá y el alquiler ({billsDue} €)", "it": "Pagare la clinica di mamma e l'affitto ({billsDue} €)", "ar": "دفع تكاليف علاج أمي والإيجار ({billsDue} €)" },
           "effects": { "payBills": true, "worldBalance": 4, "energy": 12, "setFlags": { "savedMother": true } },
           "nextScene": "ep01_ending"
         },
@@ -359,19 +357,18 @@
           "start": 0, "end": 14, "speakerId": "landlord",
           "speaker": { "fr": "M. Rossi (Propriétaire)", "en": "Mr. Rossi (Landlord)", "es": "Sr. Rossi (Propietario)", "it": "Sig. Rossi (Proprietario)", "ar": "السيد روسي (المالك)" },
           "text": {
-            "fr": "{playerName}, 420 € de loyer en retard. Si tu pars sans payer, je donne ton nom aux flics qui rôdent dans la rue.",
-            "en": "{playerName}, €420 overdue. Leave without paying and I hand your name to the cops patrolling the block.",
-            "es": "{playerName}, 420 € atrasados. Si te vas sin pagar, doy tu nombre a la policía.",
-            "it": "{playerName}, 420 € di arretrati. Se sparisci senza pagare, faccio il tuo nome alla polizia.",
-            "ar": "{playerName}، عليك 420 يورو متأخرة. إن غادرت دون دفع فسأعطي اسمك للشرطة."
+            "fr": "{playerName}, {billsDue} € de loyer en retard. Si tu pars sans payer, je donne ton nom aux flics qui rôdent dans la rue.",
+            "en": "{playerName}, €{billsDue} overdue. Leave without paying and I hand your name to the cops patrolling the block.",
+            "es": "{playerName}, {billsDue} € atrasados. Si te vas sin pagar, doy tu nombre a la policía.",
+            "it": "{playerName}, {billsDue} € di arretrati. Se sparisci senza pagare, faccio il tuo nome alla polizia.",
+            "ar": "{playerName}، عليك {billsDue} يورو متأخرة. إن غادرت دون دفع فسأعطي اسمك للشرطة."
           }
         }
       ],
       "choices": [
         {
           "id": "karim_pay_bills",
-          "label": { "fr": "Payer 420 € en liquide pour rester invisible", "en": "Pay €420 in cash to stay clean", "es": "Pagar 420 € en efectivo para no dejar rastro", "it": "Pagare 420 € in contanti per sparire pulito", "ar": "دفع 420 € نقداً للبقاء خفياً" },
-          "requires": { "minMoney": 420 },
+          "label": { "fr": "Payer {billsDue} € en liquide pour rester invisible", "en": "Pay €{billsDue} in cash to stay clean", "es": "Pagar {billsDue} € en efectivo para no dejar rastro", "it": "Pagare {billsDue} € in contanti per sparire pulito", "ar": "دفع {billsDue} € نقداً للبقاء خفياً" },
           "effects": { "payBills": true, "energy": 10 },
           "nextScene": "ep01_ending"
         },
@@ -401,11 +398,11 @@
           "start": 0, "end": 14, "speakerId": "nadia",
           "speaker": { "fr": "{playerName}", "en": "{playerName}", "es": "{playerName}", "it": "{playerName}", "ar": "{playerName}" },
           "text": {
-            "fr": "Elena croit que la justice va payer les 460 € de clinique de maman. Moi, j'ai trois sociétés écrans prêtes et le hacker Malik en ligne pour faire passer les fonds de Naples.",
-            "en": "Elena thinks justice will pay Mom's €460 clinic bill. I have three shell companies ready and hacker Malik online to route Naples money.",
-            "es": "Elena cree que la justicia pagará los 460 € de mamá. Yo tengo tres empresas pantalla listas con Malik.",
-            "it": "Elena crede che la giustizia pagherà i 460 € di mamma. Io ho tre società pronte con l'hacker Malik.",
-            "ar": "تظن إيلينا أن العدالة ستدفع 460 يورو لعلاج أمي. لديّ ثلاث شركات وهمية والهاكر مالك جاهز لتمرير أموال نابولي."
+            "fr": "Elena croit que la justice va payer les {billsDue} € de clinique de maman. Moi, j'ai trois sociétés écrans prêtes et le hacker Malik en ligne pour faire passer les fonds de Naples.",
+            "en": "Elena thinks justice will pay Mom's €{billsDue} clinic bill. I have three shell companies ready and hacker Malik online to route Naples money.",
+            "es": "Elena cree que la justicia pagará los {billsDue} € de mamá. Yo tengo tres empresas pantalla listas con Malik.",
+            "it": "Elena crede che la giustizia pagherà i {billsDue} € di mamma. Io ho tre società pronte con l'hacker Malik.",
+            "ar": "تظن إيلينا أن العدالة ستدفع {billsDue} يورو لعلاج أمي. لديّ ثلاث شركات وهمية والهاكر مالك جاهز لتمرير أموال نابولي."
           }
         }
       ],
@@ -467,19 +464,18 @@
           "start": 0, "end": 14, "speakerId": "nadia",
           "speaker": { "fr": "{playerName}", "en": "{playerName}", "es": "{playerName}", "it": "{playerName}", "ar": "{playerName}" },
           "text": {
-            "fr": "Don Salvatore m'attend à Naples demain matin. Je règle les 460 € de maman anonymement ou je garde le capital pour prendre la tête des comptes ?",
-            "en": "Don Salvatore expects me in Naples tomorrow morning. Do I settle Mom's €460 anonymously or keep the capital to run the books?",
-            "es": "Don Salvatore me espera en Nápoles mañana. ¿Pago los 460 € de mamá anónimamente o guardo el capital?",
-            "it": "Don Salvatore mi aspetta a Napoli domani. Pago i 460 € di mamma in anonimo o tengo il capitale?",
-            "ar": "ينتظرني دون سالفاتوري في نابولي صباح الغد. هل أدفع 460 يورو لأمي بسرية أم أحتفظ برأس المال؟"
+            "fr": "Don Salvatore m'attend à Naples demain matin. Je règle les {billsDue} € de maman anonymement ou je garde le capital pour prendre la tête des comptes ?",
+            "en": "Don Salvatore expects me in Naples tomorrow morning. Do I settle Mom's €{billsDue} anonymously or keep the capital to run the books?",
+            "es": "Don Salvatore me espera en Nápoles mañana. ¿Pago los {billsDue} € de mamá anónimamente o guardo el capital?",
+            "it": "Don Salvatore mi aspetta a Napoli domani. Pago i {billsDue} € di mamma in anonimo o tengo il capitale?",
+            "ar": "ينتظرني دون سالفاتوري في نابولي صباح الغد. هل أدفع {billsDue} يورو لأمي بسرية أم أحتفظ برأس المال؟"
           }
         }
       ],
       "choices": [
         {
           "id": "nadia_pay_clinic",
-          "label": { "fr": "Payer anonymement les 460 € de soins de maman", "en": "Anonymously pay Mom's €460 clinic bill", "es": "Pagar anónimamente los 460 € de mamá", "it": "Pagare in anonimo i 460 € per mamma", "ar": "دفع 460 € لعلاج أمي بشكل سري" },
-          "requires": { "minMoney": 460 },
+          "label": { "fr": "Payer anonymement les {billsDue} € de soins de maman", "en": "Anonymously pay Mom's €{billsDue} clinic bill", "es": "Pagar anónimamente los {billsDue} € de mamá", "it": "Pagare in anonimo i {billsDue} € per mamma", "ar": "دفع {billsDue} € لعلاج أمي بشكل سري" },
           "effects": { "payBills": true, "energy": 12, "worldBalance": 2, "setFlags": { "savedMother": true } },
           "nextScene": "ep01_ending"
         },

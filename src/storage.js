@@ -1,4 +1,4 @@
-import { getProfession, generateSupportingNames, getPortraitPath } from './creator.js';
+import { getProfession, generateSupportingNames, getPortraitPath, inferGenderFromName } from './creator.js';
 
 const STORAGE_PREFIX = 'edm_save_slot_';
 const PHOTO_MIGRATION_KEY = 'edm_cleared_old_custom_photo_v3';
@@ -57,6 +57,16 @@ export function loadSlot(slotId) {
         partnerGender: 'female'
       };
     }
+    if (!parsed.profile.rivalGender) {
+      parsed.profile.rivalGender = parsed.profile.rivalName
+        ? inferGenderFromName(parsed.profile.rivalName)
+        : (parsed.profile.gender === 'female' ? 'female' : 'male');
+    }
+    if (!parsed.profile.partnerGender) {
+      parsed.profile.partnerGender = parsed.profile.partnerName
+        ? inferGenderFromName(parsed.profile.partnerName)
+        : 'female';
+    }
     const catalogPortrait = getPortraitPath(parsed.profile.origin, parsed.profile.gender, null, null);
     if (!parsed.profile.portraitPath || String(parsed.profile.portraitPath).startsWith('data:')) {
       parsed.profile.portraitPath = catalogPortrait;
@@ -92,7 +102,7 @@ export function deleteSlot(slotId) {
 export function createNewSave(slotId, creatorInput) {
   const camp = creatorInput.camp === 'evil' ? 'evil' : 'good';
   const prof = getProfession(camp, creatorInput.profession);
-  const { rivalName, partnerName, partnerGender } = generateSupportingNames(creatorInput);
+  const { rivalName, rivalGender, partnerName, partnerGender } = generateSupportingNames(creatorInput);
   const cleanName = (creatorInput.name || '').trim() || (camp === 'good' ? 'Léo' : 'Karim');
 
   const resolvedGender = creatorInput.gender === 'female' ? 'female' : 'male';
@@ -113,6 +123,7 @@ export function createNewSave(slotId, creatorInput) {
     customPhoto: creatorInput.customPhoto || null,
     portraitPath: resolvedPortrait,
     rivalName,
+    rivalGender,
     partnerName,
     partnerGender
   };

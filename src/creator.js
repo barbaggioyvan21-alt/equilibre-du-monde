@@ -205,6 +205,32 @@ export function suggestName(originId, gender, currentName = '') {
   return pool[(idx + 1) % pool.length];
 }
 
+export function inferGenderFromName(name) {
+  if (!name || typeof name !== 'string') return 'male';
+  const norm = name.trim().toLowerCase();
+  for (const origin of ORIGINS) {
+    if ((origin.names?.female || []).some((n) => n.toLowerCase() === norm)) {
+      return 'female';
+    }
+  }
+  return 'male';
+}
+
+export function getSaveGenders(save) {
+  const playerIsF = save?.profile?.gender === 'female';
+  const rivalGender =
+    save?.profile?.rivalGender ||
+    (save?.profile?.rivalName ? inferGenderFromName(save.profile.rivalName) : (playerIsF ? 'female' : 'male'));
+  const partnerGender =
+    save?.profile?.partnerGender ||
+    (save?.profile?.partnerName ? inferGenderFromName(save.profile.partnerName) : (playerIsF ? 'male' : 'female'));
+  return {
+    playerIsF,
+    rivalIsF: rivalGender === 'female',
+    partnerIsF: partnerGender === 'female'
+  };
+}
+
 export function generateSupportingNames(profile) {
   const otherOrigins = ORIGINS.filter((o) => o.id !== profile.origin);
   const rivalOrigin = otherOrigins[0] || ORIGINS[1];
@@ -219,18 +245,56 @@ export function generateSupportingNames(profile) {
   else partnerGender = profile.gender;
 
   const partnerName = partnerOrigin.names[partnerGender][1] || partnerOrigin.names[partnerGender][0];
-  return { rivalName, partnerName, partnerGender };
+  return { rivalName, rivalGender, partnerName, partnerGender };
 }
 
-export function interpolateText(text, save) {
+function escapeRegExp(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function startsWithFrenchElisionVowel(name) {
+  if (!name) return false;
+  return /^[aeiouyàâäéèêëîïôöùûü]|^h[aeiouyàâäéèêëîïôöùûü]/i.test(name.trim());
+}
+
+export function interpolateText(text, save, lang = null) {
   if (!text || typeof text !== 'string') return text || '';
   const playerName = save?.profile?.name || save?.protagonist || 'Léo';
   const rivalName = save?.profile?.rivalName || (save?.camp === 'good' ? 'Karim' : 'Léo');
   const partnerName = save?.profile?.partnerName || 'Sofia';
-  return text
+  const billsDue = String(save?.billsDue ?? 420);
+  const { playerIsF, rivalIsF, partnerIsF } = getSaveGenders(save);
+
+  let out = text
     .replaceAll('{playerName}', playerName)
     .replaceAll('{rivalName}', rivalName)
-    .replaceAll('{partnerName}', partnerName);
+    .replaceAll('{partnerName}', partnerName)
+    .replaceAll('{billsDue}', billsDue)
+    .replaceAll('{rivalFriend_fr}', rivalIsF ? "amie d'enfance" : "ami d'enfance")
+    .replaceAll('{rivalLinked_fr}', rivalIsF ? 'reliée' : 'relié')
+    .replaceAll('{rivalFriend_es}', rivalIsF ? 'tu amiga' : 'tu amigo')
+    .replaceAll('{rivalLinked_es}', rivalIsF ? 'ligada' : 'ligado')
+    .replaceAll('{rivalFriend_it}', rivalIsF ? 'la tua amica' : 'il tuo amico')
+    .replaceAll('{rivalLinked_it}', rivalIsF ? 'legata' : 'legato')
+    .replaceAll('{rivalFriend_ar}', rivalIsF ? 'صديقة طفولتك' : 'صديق طفولتك')
+    .replaceAll('{rivalLinked_ar}', rivalIsF ? 'مرتبطة' : 'مرتبط')
+    .replaceAll('{partnerWorries_ar}', partnerIsF ? 'تقلق' : 'يقلق')
+    .replaceAll('{partnerSafe_ar}', partnerIsF ? 'أصبحت' : 'أصبح')
+    .replaceAll('{playerArmed_fr}', playerIsF ? 'Armée' : 'Armé')
+    .replaceAll('{playerLeaves_ar}', playerIsF ? 'تغادر' : 'يغادر')
+    .replaceAll('{rivalWaits_ar}', rivalIsF ? 'تنتظر' : 'ينتظر');
+
+  const activeLang = lang || (typeof document !== 'undefined' ? document.documentElement?.lang : 'fr') || 'fr';
+  if (activeLang === 'fr') {
+    for (const n of [playerName, rivalName, partnerName]) {
+      if (startsWithFrenchElisionVowel(n)) {
+        const re = new RegExp(`\\b([Dd])e\\s+(?=${escapeRegExp(n)})`, 'g');
+        out = out.replace(re, "$1'");
+      }
+    }
+  }
+
+  return out;
 }
 
 export function renderAvatarSvg({ gender = 'male', origin = 'european', name = '', customPhoto = null, portraitPath = null }) {

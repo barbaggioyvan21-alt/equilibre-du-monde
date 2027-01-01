@@ -36,6 +36,9 @@ export function clamp(val, min, max) {
 
 export function canAffordChoice(save, choice) {
   const req = choice.requires || {};
+  if (choice.effects?.payBills === true && save.money < (save.billsDue ?? 0)) {
+    return { ok: false, reasonKey: 'insufficientMoney' };
+  }
   if (typeof req.minMoney === 'number' && save.money < req.minMoney) {
     return { ok: false, reasonKey: 'insufficientMoney' };
   }

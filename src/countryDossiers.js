@@ -346,20 +346,20 @@ export function getDynamicFutureText(zoneId, save, lang) {
   const flags = save?.flags || {};
   if (zoneId === 'ep01-marseille' && flags.exposedValenti) {
     const addendum = {
-      fr: " [Impact : l'enquête sur le Juge Valenti a déjà fissuré la protection judiciaire des réseaux.]",
-      en: ' [Impact: the probe into Judge Valenti has already cracked the syndicates’ courtroom shield.]',
-      es: ' [Impacto: la investigación al Juez Valenti ya ha agrietado el escudo judicial de las redes.]',
-      it: ' [Impatto: l’inchiesta sul Giudice Valenti ha già incrinato lo scudo giudiziario dei clan.]',
-      ar: ' [الأثر: التحقيق مع القاضي فالينتي أحدث شرخاً بالفعل في الغطاء القضائي للشبكات.]'
+      fr: " L'enquête sur le Juge Valenti a déjà fissuré la protection judiciaire des réseaux.",
+      en: ' The probe into Judge Valenti has already cracked the syndicates’ courtroom shield.',
+      es: ' La investigación al Juez Valenti ya ha agrietado el escudo judicial de las redes.',
+      it: ' L’inchiesta sul Giudice Valenti ha già incrinato lo scudo giudiziario dei clan.',
+      ar: ' وقد أحدث التحقيق مع القاضي فالينتي شرخاً بالفعل في الغطاء القضائي للشبكات.'
     };
     text += addendum[lang] || addendum.fr;
   } else if (zoneId === 'ep02-naples' && flags.salvatorePact) {
     const addendum = {
-      fr: " [Impact : votre pacte avec Don Salvatore ouvre un couloir direct Marseille–Naples.]",
-      en: ' [Impact: your pact with Don Salvatore opens a direct Marseille–Naples corridor.]',
-      es: ' [Impacto: tu pacto con Don Salvatore abre un corredor directo Marsella–Nápoles.]',
-      it: ' [Impatto: il tuo patto con Don Salvatore apre un corridoio diretto Marsiglia–Napoli.]',
-      ar: ' [الأثر: اتفاقك مع دون سالفاتوري يفتح ممراً مباشراً بين مرسيليا ونابولي.]'
+      fr: ' Votre pacte avec Don Salvatore ouvre désormais un couloir direct entre Marseille et Naples.',
+      en: ' Your pact with Don Salvatore now opens a direct corridor between Marseille and Naples.',
+      es: ' Tu pacto con Don Salvatore abre ahora un corredor directo entre Marsella y Nápoles.',
+      it: ' Il tuo patto con Don Salvatore apre ora un corridoio diretto tra Marsiglia e Napoli.',
+      ar: ' ويفتح اتفاقك مع دون سالفاتوري الآن ممراً مباشراً بين مرسيليا ونابولي.'
     };
     text += addendum[lang] || addendum.fr;
   }

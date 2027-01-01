@@ -96,11 +96,11 @@
           "start": 0, "end": 14, "speakerId": "narrator",
           "speaker": { "fr": "Narrateur", "en": "Narrator", "es": "Narrador", "it": "Narratore", "ar": "الراوي" },
           "text": {
-            "fr": "{partnerName} est en sécurité. Armé des coordonnées du Conseil, {playerName} quitte Marseille une dernière fois : au sommet de Genève attend {rivalName}.",
+            "fr": "{partnerName} est en sécurité. {playerArmed_fr} des coordonnées du Conseil, {playerName} quitte Marseille une dernière fois : au sommet de Genève attend {rivalName}.",
             "en": "{partnerName} is safe. Armed with the Council's coordinates, {playerName} leaves Marseille one last time: at the Geneva summit waits {rivalName}.",
             "es": "{partnerName} está a salvo. {playerName} parte hacia Ginebra, donde {rivalName} aguarda en la Cumbre de Obsidiana.",
             "it": "{partnerName} è al sicuro. {playerName} lascia Marsiglia un'ultima volta: al vertice di Ginevra attende {rivalName}.",
-            "ar": "أصبح {partnerName} في أمان. يغادر {playerName} مرسيليا للمرة الأخيرة نحو جنيف، حيث ينتظر {rivalName} في قمة الأوبسيديان."
+            "ar": "{partnerSafe_ar} {partnerName} في أمان. {playerLeaves_ar} {playerName} مرسيليا للمرة الأخيرة نحو جنيف، حيث {rivalWaits_ar} {rivalName} في قمة الأوبسيديان."
           }
         }
       ],

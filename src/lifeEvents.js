@@ -285,11 +285,11 @@ export function getLifeEventScene(sceneId, save) {
                   ar: '{playerName}، من أين يأتي كل هذا المال؟ أحبك وسأتقاسم معك الإيجار (-120 €)، لكن أخبرني الحقيقة عن حياتك المزدوجة…'
                 }
               : {
-                  fr: "{playerName}, tu rentres épuisé(e) chaque soir. On partage le loyer (-120 €) et on reste soudés — même si mes proches travaillent dans l'autre camp ?",
+                  fr: `{playerName}, tu rentres ${save?.profile?.gender === 'female' ? 'épuisée' : 'épuisé'} chaque soir. On partage le loyer (-120 €) et on reste soudés — même si mes proches travaillent dans l'autre camp ?`,
                   en: '{playerName}, you come home exhausted every night. Let’s split rent (-€120) and stay together — even if my family is tied to the other side?',
-                  es: '{playerName}, vuelves agotado cada noche. Compartamos el alquiler (-120 €) aunque mi entorno esté en el otro bando.',
-                  it: '{playerName}, torni esausto ogni sera. Dividiamo l’affitto (-120 €) anche se il mio ambiente è dall’altra parte?',
-                  ar: '{playerName}، تعود منهكاً كل ليلة. لنتقاسم الإيجار (-120 €) ونبقَ معاً رغم أن محيطي ينتمي للمعسكر الآخر؟'
+                  es: `{playerName}, vuelves ${save?.profile?.gender === 'female' ? 'agotada' : 'agotado'} cada noche. Compartamos el alquiler (-120 €) aunque mi entorno esté en el otro bando.`,
+                  it: `{playerName}, torni ${save?.profile?.gender === 'female' ? 'esausta' : 'esausto'} ogni sera. Dividiamo l’affitto (-120 €) anche se il mio ambiente è dall’altra parte?`,
+                  ar: `{playerName}، ${save?.profile?.gender === 'female' ? 'تعودين منهكةً' : 'تعود منهكاً'} كل ليلة. لنتقاسم الإيجار (-120 €) ونبقَ معاً رغم أن محيطي ينتمي للمعسكر الآخر؟`
                 }
         }
       ],
