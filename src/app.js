@@ -51,6 +51,7 @@ import {
   renderHelpModalContent,
   stopHelpSpeech
 } from './helpModal.js';
+import { renderChoiceTreeView } from './choiceTree.js';
 
 const state = {
   lang: getLang(),
@@ -71,6 +72,7 @@ const state = {
   triggeredCues: new Set(),
   lastSpokenCueIndex: -1,
   dossierModalZoneId: 'ep01-marseille',
+  treeEpisodeId: 'ep01-marseille',
   familiesTabId: 'heroes',
   helpStepIndex: 0,
   creatorDraft: {
@@ -98,6 +100,7 @@ const els = {
   trailerVideo: document.getElementById('trailer-video'),
   btnTrailerClose: document.getElementById('btn-trailer-close'),
   btnFamiliesNav: document.getElementById('btn-families-nav'),
+  btnTreeNav: document.getElementById('btn-tree-nav'),
   btnDossierNav: document.getElementById('btn-dossier-nav'),
   btnWorldMapNav: document.getElementById('btn-worldmap-nav'),
   btnSoundToggle: document.getElementById('btn-sound-toggle'),
@@ -126,6 +129,7 @@ const els = {
   viewNewspaper: document.getElementById('view-newspaper'),
   viewRecap: document.getElementById('view-recap'),
   viewSeasonStats: document.getElementById('view-season-stats'),
+  viewTree: document.getElementById('view-tree'),
 
   cinemaTitleCard: document.getElementById('cinema-title-card'),
   titleCardEyebrow: document.getElementById('title-card-eyebrow'),
@@ -917,6 +921,7 @@ function showView(viewName) {
   els.viewNewspaper.classList.toggle('hidden', viewName !== 'newspaper');
   els.viewRecap?.classList.toggle('hidden', viewName !== 'recap');
   els.viewSeasonStats.classList.toggle('hidden', viewName !== 'season-stats');
+  els.viewTree?.classList.toggle('hidden', viewName !== 'tree');
 
   const inSession = Boolean(
     state.save &&
@@ -924,10 +929,12 @@ function showView(viewName) {
         viewName === 'worldmap' ||
         viewName === 'newspaper' ||
         viewName === 'recap' ||
-        viewName === 'season-stats')
+        viewName === 'season-stats' ||
+        viewName === 'tree')
   );
   els.survivalHud.classList.toggle('hidden', !inSession);
   els.hudEpisodeBadge.classList.toggle('hidden', !inSession);
+  els.btnTreeNav?.classList.toggle('hidden', !inSession || viewName === 'tree');
   els.btnDossierNav.classList.toggle('hidden', !inSession);
   els.btnWorldMapNav.classList.toggle('hidden', !inSession || viewName === 'worldmap');
   els.btnReplayVoice.classList.toggle('hidden', viewName !== 'cinema');
@@ -2296,6 +2303,50 @@ function openSeason1Stats(seasonNumber = 1, continueFilmToNext = false) {
   }
 }
 
+async function openChoiceTree(episodeId = null) {
+  if (!state.save || !els.viewTree) return;
+  stopAllAudio();
+  cancelFilmTimers();
+  setFilmMode(false);
+  state.treeEpisodeId = episodeId || state.save.episodeId || 'ep01-marseille';
+  showView('tree');
+  await renderChoiceTreeView({
+    containerEl: els.viewTree,
+    save: state.save,
+    selectedEpisodeId: state.treeEpisodeId,
+    lang: state.lang,
+    onSelectEpisode: (epId) => openChoiceTree(epId),
+    onReplayFromScene: async ({ episodeId: targetEp, sceneId: targetScene }) => {
+      const emptySlot = SLOT_IDS.find((id) => !loadSlot(id));
+      if (!emptySlot) return; // Never overwrite current save
+      const cloned = structuredClone(state.save);
+      cloned.slotId = emptySlot;
+      cloned.alive = true;
+      cloned.episodeId = targetEp;
+      cloned.sceneId = targetScene;
+      cloned.returnSceneId = null;
+      // Trim history at or after this scene in this episode so the branch starts cleanly from this choice
+      const cutIdx = (cloned.history || []).findIndex(
+        (h) => h.episodeId === targetEp && h.sceneId === targetScene
+      );
+      if (cutIdx !== -1) {
+        cloned.history = cloned.history.slice(0, cutIdx);
+      }
+      saveSlot(emptySlot, cloned);
+      await openSlot(emptySlot);
+    },
+    onBack: () => {
+      if (state.save && state.episode) {
+        showView('cinema');
+        renderScene();
+      } else {
+        renderSlots();
+        showView('menu');
+      }
+    }
+  });
+}
+
 async function openWorldMap({ autoAdvanceNext = false } = {}) {
   stopAllAudio();
   const nextEpId = state.save ? getNextSeasonEpisodeId(state.save.episodeId) : 'ep01-marseille';
@@ -2325,6 +2376,7 @@ function bindEvents() {
     if (state.currentView === 'camp') renderCharacterCreator();
     if (state.currentView === 'cinema') renderScene();
     if (state.currentView === 'worldmap') openWorldMap();
+    if (state.currentView === 'tree') openChoiceTree(state.treeEpisodeId);
     if (state.currentView === 'death') openDeathScreen();
     if (!els.dossierModal.classList.contains('hidden')) renderDossierModal();
     if (!els.familiesModal.classList.contains('hidden')) renderFamiliesModal();
@@ -2579,6 +2631,7 @@ function bindEvents() {
     if (e.target === els.familiesModal) closeFamiliesModal();
   });
 
+  els.btnTreeNav?.addEventListener('click', () => openChoiceTree(state.save?.episodeId));
   els.btnDossierNav.addEventListener('click', () => openDossierModal());
   els.btnDossierClose.addEventListener('click', () => closeDossierModal());
   els.dossierModal.addEventListener('click', (e) => {

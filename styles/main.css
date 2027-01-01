@@ -2437,6 +2437,210 @@ html[dir="rtl"] .balance-marker {
   text-align: center;
 }
 
+/* Interactive Episode Choice Tree (desktop + 360px mobile) */
+.choice-tree-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.tree-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tree-header h2 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+}
+
+.tree-counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.tree-episodes-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tree-ep-pill {
+  min-height: 36px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.tree-safety-note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.tree-nodes-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 0.65rem;
+}
+
+.tree-node {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.tree-node.is-current {
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+}
+
+.tree-node.is-ending {
+  border-color: rgba(192, 132, 252, 0.65);
+}
+
+.tree-node.is-locked {
+  background: rgba(17, 21, 31, 0.65);
+  border-style: dashed;
+  border-color: rgba(148, 163, 184, 0.28);
+  opacity: 0.78;
+}
+
+.tree-node-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tree-step-badge {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--amber);
+  background: rgba(245, 158, 11, 0.14);
+  padding: 0.1rem 0.42rem;
+  border-radius: 6px;
+}
+
+.tree-loc-pill {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tree-lock-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.tree-hidden-hint {
+  margin: 0.2rem 0 0;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.tree-node-title {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.tree-choices-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.tree-choice-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  padding: 0.28rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tree-choice-item.is-taken {
+  color: var(--text-primary);
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.tree-choice-marker {
+  color: var(--amber);
+  font-size: 0.72rem;
+}
+
+.tree-choice-arrow {
+  font-size: 0.72rem;
+  color: #7dd3fc;
+  margin-inline-start: auto;
+}
+
+.tree-node-actions {
+  margin-top: auto;
+  padding-top: 0.2rem;
+}
+
+.tree-replay-btn {
+  width: 100%;
+  min-height: 44px;
+  font-size: 0.78rem;
+  padding: 0.35rem 0.65rem;
+}
+
+.tree-footer {
+  display: flex;
+  justify-content: flex-start;
+  padding-bottom: 0.5rem;
+}
+
+.tree-footer button {
+  min-height: 44px;
+}
+
+@media (max-width: 640px) {
+  .tree-nodes-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+  .tree-ep-pill {
+    min-height: 44px;
+    padding: 0.25rem 0.65rem;
+  }
+  .tree-node {
+    padding: 0.65rem 0.72rem;
+  }
+}
+
 /* Mobile 360px - 640px Clean Responsive Layout (44px tap targets, compact top-bar, HUD labels, 0 horizontal overflow) */
 @media (max-width: 640px) {
   html,

@@ -171,7 +171,18 @@ export const UI_TRANSLATIONS = {
     seasonStartEmptySlot: 'Utiliser un emplacement libre (Partie {slot})',
     seasonStartNoEmptySlot: 'Aucun emplacement libre (4/4 utilisés)',
     seasonStartReplace: 'Remplacer la Partie {slot} (nouveau départ)',
-    seasonStartReplaceConfirm: 'Remplacer définitivement la Partie {slot} par un nouveau départ ?'
+    seasonStartReplaceConfirm: 'Remplacer définitivement la Partie {slot} par un nouveau départ ?',
+    treeNav: 'Arbre des choix',
+    treeEyebrow: 'ARBRE DES CHOIX · EXPLORATION',
+    treeScenesCounter: 'Scènes découvertes',
+    treeEpEndingsCounter: 'Fins de l’épisode',
+    treeTrilogyEndingsCounter: 'Fins Trilogie',
+    treeHiddenScene: 'Scène non découverte',
+    treeCurrentScene: 'En cours',
+    treeEndingBadge: 'Fin',
+    treeReplayFromChoice: 'Rejouer depuis ce choix',
+    treeNoEmptySlot: 'Aucun emplacement libre (libérez un slot sur l’accueil)',
+    treeCopyNote: '« Rejouer depuis ce choix » crée une copie dans un emplacement libre sans jamais écraser votre partie en cours.'
   },
   en: {
     gameTitle: 'The Balance of the World',
@@ -334,7 +345,18 @@ export const UI_TRANSLATIONS = {
     seasonStartEmptySlot: 'Use an empty slot (Save {slot})',
     seasonStartNoEmptySlot: 'No empty save slot (4/4 used)',
     seasonStartReplace: 'Replace Save {slot} (fresh start)',
-    seasonStartReplaceConfirm: 'Permanently replace Save {slot} with a fresh start?'
+    seasonStartReplaceConfirm: 'Permanently replace Save {slot} with a fresh start?',
+    treeNav: 'Choice Tree',
+    treeEyebrow: 'CHOICE TREE · BRANCHES',
+    treeScenesCounter: 'Scenes discovered',
+    treeEpEndingsCounter: 'Episode endings',
+    treeTrilogyEndingsCounter: 'Trilogy endings',
+    treeHiddenScene: 'Undiscovered scene',
+    treeCurrentScene: 'Current',
+    treeEndingBadge: 'Ending',
+    treeReplayFromChoice: 'Replay from this choice',
+    treeNoEmptySlot: 'No empty slot (free a slot on Home first)',
+    treeCopyNote: '"Replay from this choice" creates a copy in an empty slot and never overwrites your current game.'
   },
   es: {
     gameTitle: 'El Equilibrio del Mundo',
@@ -497,7 +519,18 @@ export const UI_TRANSLATIONS = {
     seasonStartEmptySlot: 'Usar una ranura libre (Partida {slot})',
     seasonStartNoEmptySlot: 'Sin ranuras libres (4/4 usadas)',
     seasonStartReplace: 'Reemplazar Partida {slot} (nuevo inicio)',
-    seasonStartReplaceConfirm: '¿Reemplazar definitivamente la Partida {slot} por un nuevo inicio?'
+    seasonStartReplaceConfirm: '¿Reemplazar definitivamente la Partida {slot} por un nuevo inicio?',
+    treeNav: 'Árbol de decisiones',
+    treeEyebrow: 'ÁRBOL DE DECISIONES · RAMAS',
+    treeScenesCounter: 'Escenas descubiertas',
+    treeEpEndingsCounter: 'Finales del episodio',
+    treeTrilogyEndingsCounter: 'Finales Trilogía',
+    treeHiddenScene: 'Escena no descubierta',
+    treeCurrentScene: 'Actual',
+    treeEndingBadge: 'Final',
+    treeReplayFromChoice: 'Rejugar desde esta decisión',
+    treeNoEmptySlot: 'Sin ranura libre (libera una en inicio)',
+    treeCopyNote: '«Rejugar desde esta decisión» crea una copia en una ranura libre sin sobrescribir tu partida actual.'
   },
   de: {
     gameTitle: 'Das Gleichgewicht der Welt',
@@ -781,7 +814,18 @@ export const UI_TRANSLATIONS = {
     seasonStartEmptySlot: 'Usa uno slot libero (Partita {slot})',
     seasonStartNoEmptySlot: 'Nessuno slot libero (4/4 usati)',
     seasonStartReplace: 'Sostituisci Partita {slot} (nuovo inizio)',
-    seasonStartReplaceConfirm: 'Sostituire definitivamente la Partita {slot} con un nuovo inizio?'
+    seasonStartReplaceConfirm: 'Sostituire definitivamente la Partita {slot} con un nuovo inizio?',
+    treeNav: 'Albero delle scelte',
+    treeEyebrow: 'ALBERO DELLE SCELTE · RAMI',
+    treeScenesCounter: 'Scene scoperte',
+    treeEpEndingsCounter: 'Finali episodio',
+    treeTrilogyEndingsCounter: 'Finali Trilogia',
+    treeHiddenScene: 'Scena non scoperta',
+    treeCurrentScene: 'Attuale',
+    treeEndingBadge: 'Finale',
+    treeReplayFromChoice: 'Rigioca da questa scelta',
+    treeNoEmptySlot: 'Nessuno slot libero (liberane uno in home)',
+    treeCopyNote: '«Rigioca da questa scelta» crea una copia in uno slot libero senza mai sovrascrivere la partita in corso.'
   },
   pt: {
     gameTitle: 'O Equilíbrio do Mundo',
@@ -1186,7 +1230,18 @@ export const UI_TRANSLATIONS = {
     seasonStartEmptySlot: 'استخدام خانة فارغة (حفظ {slot})',
     seasonStartNoEmptySlot: 'لا توجد خانة فارغة (4/4 مستخدمة)',
     seasonStartReplace: 'استبدال الحفظ {slot} (بداية جديدة)',
-    seasonStartReplaceConfirm: 'هل تريد استبدال الحفظ {slot} نهائياً ببداية جديدة؟'
+    seasonStartReplaceConfirm: 'هل تريد استبدال الحفظ {slot} نهائياً ببداية جديدة؟',
+    treeNav: 'شجرة القرارات',
+    treeEyebrow: 'شجرة القرارات · المسارات',
+    treeScenesCounter: 'المشاهد المكتشفة',
+    treeEpEndingsCounter: 'نهايات الحلقة',
+    treeTrilogyEndingsCounter: 'نهايات الثلاثية',
+    treeHiddenScene: 'مشهد غير مكتشف',
+    treeCurrentScene: 'الحالي',
+    treeEndingBadge: 'نهاية',
+    treeReplayFromChoice: 'إعادة اللعب من هذا القرار',
+    treeNoEmptySlot: 'لا توجد خانة فارغة (حرّر خانة من الرئيسية)',
+    treeCopyNote: '«إعادة اللعب من هذا القرار» ينشئ نسخة في خانة فارغة دون استبدال لعبتك الحالية أبداً.'
   }
 };
 

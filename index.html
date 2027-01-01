@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="Trilogie complète en 3 saisons : choisissez votre héros, votre camp et vos décisions." />
   <meta name="twitter:image" content="https://barbaggioyvan21-alt.github.io/equilibre-du-monde/assets/decors/decor_marseille_panorama_nuit.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23090b10' stroke='%23f59e0b' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%233b82f6'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles/main.css?v=17" />
+  <link rel="stylesheet" href="./styles/main.css?v=18" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -97,6 +97,7 @@
         </select>
         <button id="btn-help-nav" class="btn-ghost" type="button" data-i18n="helpNav">Aide</button>
         <button id="btn-families-nav" class="btn-ghost" type="button" data-i18n="familiesNav">Familles</button>
+        <button id="btn-tree-nav" class="btn-ghost hidden" type="button" data-i18n="treeNav">Arbre des choix</button>
         <button id="btn-dossier-nav" class="btn-ghost hidden" type="button" data-i18n="countryDossier">Dossier Pays</button>
         <button id="btn-worldmap-nav" class="btn-ghost hidden" type="button" data-i18n="worldMap">Carte du Monde</button>
       </div>
@@ -337,6 +338,9 @@
 
       <!-- VIEW 7: SEASON & TRILOGY FINALE STATISTICS -->
       <section id="view-season-stats" class="view view-season-stats hidden"></section>
+
+      <!-- VIEW 8: INTERACTIVE EPISODE CHOICE TREE -->
+      <section id="view-tree" class="view view-tree hidden"></section>
     </main>
 
     <!-- In-Game Country Dossier Modal (Past / Present / Future) -->
@@ -420,6 +424,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=17"></script>
+  <script type="module" src="./src/app.js?v=18"></script>
 </body>
 </html>
